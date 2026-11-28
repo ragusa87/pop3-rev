@@ -1803,3 +1803,18 @@ reading in `commands.tsv`/`functions.tsv`/`cheat.md`: the cheat handlers run onl
 still calling it the cheat flag (ui_cmd 0x3e-0x43, 0x53-0x56, tribe_cmd 0x41/0x44/0x45/0x76, `0x479840`, `0x4abd86`,
 cheat.md's `0x41C140` note) should be re-read with that meaning; the real cheat-enable bit (what Tab+F11 BYRNE
 sets) is still unlocated. Reservoir callers: shaman death and mana discoveries (kind 6) only.
+
+## Minimap (aerial view) rendering (user request, 2026-11-28)
+Not traced yet. The panel's top globe is drawn by its own path, separate from the 3D view. To chase:
+- **Map icons**: things are drawn as their own small icons, not their world sprites. `hfx0-0.dat` 115-150 (huts by
+  rooms and people inside, training huts, totems, prison, boats/balloons per tribe colour) and 59 (fight marker) are
+  the candidate set (sprites.md). Find the draw loop that picks them: grep `dis.txt` for these literal ids (0x73-0x96,
+  0x3B) near a per-thing walk, then read how a thing's class/type/tribe picks its icon and colour.
+- **Fight marker**: hfx 59. What spawns it (a combat coordinator? any person in a fight state?), how long it stays,
+  whether it is merged per area.
+- **Watchtower sight perimeter**: a ring drawn on the globe around each own drum tower / guard post; find its radius
+  (likely the same sentry range as the watchtower scan `0x40BD20`, see pop3-rev-analysis.md "Watchtower sentry scan
+  and alarm") and how it is drawn (dots, line, colour).
+- **Fog of war**: check whether the globe hides enemies/things the player cannot see, or shows everything
+  (expectation: nothing is hidden). Cross-check open-populous `docs/specs/fog-of-war.md`.
+- Also: terrain colouring of the globe, its rotation with the camera, and the camera-view marker.
