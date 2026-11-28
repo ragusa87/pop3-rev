@@ -62,7 +62,7 @@ three looks, they are listed as normal / hover or pressed / selected.
 | Mana bar | `0x49E8B0` | frame 1014-1021; 1 px stripes every 2 px, palette 0x82 / 0xE7 (table `0x5CD2A8`) | 4,190 92x13 |
 | Page parchment | `0x4A1720` | 712, tiled; frame 707-711 plus 559/562/560 | 0,204 100x277 |
 | Spell tiles | `0x49DAF0`, frame pick `0x4A1DD0` | gold 9-slices: normal 821, pressed 839, hovered 830; grey set (normal 510, pressed 528, hovered 519) when the spell is held only through gifted charges, see "Spell tile states" | 31x43, x 2/34/66, rows step 44; single-player top row has 2 tiles at x 18/50 |
-| Spell glyphs | `0x49DAF0`, via spell table `0x5A80E0` (stride 0x3E) | 354-371 dark (castable), 372-389 faded (no charge), 390-407 bright; Shield 408-410, Bloodlust 411-413 | 28x25 |
+| Spell glyphs | `0x49DAF0`, via spell table `0x5A80E0` (stride 0x3E) | 354-371 dark (castable), 372-389 faded (no charge, or tile disabled), 390-407 bright (mouse button held on the tile); Shield 408-410, Bloodlust 411-413 | 28x25 |
 | Charge pips | `0x49DAF0` | see "Charge pips" | 4x6, one per max charge |
 | Charge progress bar under a tile | `0x49DAF0` | frame 1014-1021, palette fill | |
 
