@@ -64,8 +64,10 @@ scroll and turn with the map. With fog on, things on unexplored cells are skippe
   area. Both bits are debug-menu items, "Plan View Hide Enemy People" (0x100) and "Plan View Hide Enemy
   Buildings" (0x200), names read from `LANGUAGE/lang00.dat`. Only the menu sets them: off in normal play.
 - **Trigger targets:** `+0x13` bit 0x40 marks a thing listed by a trigger (scenery 6/6). It is set at level load
-  (`load_level2`) and never cleared, so such persons get no dot even after the trigger releases them (static
-  reading).
+  (`load_level2`) and never cleared. Those flagged things are dormant templates. When the trigger fires
+  (`0x4FB270`, loop at `0x4FBAB3`), it creates a new thing of the same class, type and tribe at the template's
+  position (`alloc_unit`, fields copied by `0x4EDE10`). The copy has no flag, so released units do get dots.
+  Confirmed live by the user.
 - **No icons on the panel minimap:** apart from the fight swords and the shaman's disc, everything is a coloured
   pixel.
 
@@ -269,12 +271,12 @@ Camera yaw was set by `scripts/cam_yaw.py`; things were edited with `scripts/pok
 - **Unexplained orange line:** in the Wine rig, a 1 px orange line runs from the minimap centre to the right edge
   of the circle, the same at every yaw. It is not in the user's own screenshot, so it may be a Wine/D3D artefact
   of one of the overlay draws.
+- **Minimap in the planet view (user check):** shown but not clickable.
+- **Released trigger units (user check):** they appear on the minimap (see "Trigger targets").
 - **Side effect:** starting a new game rewrote `SAVE/SAVGAM00.HDR` and deleted `SAVGAM00.L23`. Both were restored
   from a backup taken before launch.
 
 ## Open
-- Whether released trigger persons stay off the panel minimap (live check).
-- Whether the minimap can still be clicked in the planet view.
 - The exact tower-disc alpha.
 - The orange line on the minimap in the Wine rig.
 - The fog variant of the globe texture (`0x4BF1B0`) is not read.
