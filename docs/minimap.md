@@ -250,10 +250,31 @@ N = ¾ of the frame rate, rounded down to even, clamped to 8..32 frames (`0x4174
   site search). The plan id is in `cell+0x8`; the cell is drawn in the plan owner's colour.
 - No selection highlight, flags or discovery markers are drawn.
 
+## Live check (2026-11-28, Docker rig, level 1)
+Camera yaw was set by `scripts/cam_yaw.py`; things were edited with `scripts/poke_thing.py`.
+- **Minimap rotation:** the map turns with the yaw (0, 256, 512, 1024, 1536 tried).
+- **White triangle:** turns with the map, so it is a north needle, not the view direction. Confirmed.
+- **Corners at 45°:** only the circle shows; the rocky frame covers everything outside it. Confirmed.
+- **Planet view basics:** one Enter opens it and another closes it. The panel and its minimap stay on screen. The
+  globe radius is about 190 px and its centre is x 370, y 240 at 640x480 (0.4·H, panel 100 px). Confirmed.
+- **Planet view drawing:** trees as green triangles, prayer heads as white icons, the reincarnation site as a ringed
+  disc. Followers are small blue shapes, the shaman is a bigger disc, red's buildings show icons on red footprints.
+  Matches the trace.
+- **Spin after a drag:** a 60 px left drag made the globe keep turning at a steady 30 cells/s with no slowdown over
+  15 s. A plain left click stopped it. Writing the camera focus has no effect in the planet view, because the
+  globe overwrites it each frame; it does work in the 3D view, and re-entering then centres the globe there.
+- **Tower disc:** one of my huts was temporarily set to type 4 (empty tower). It showed a faint, see-through
+  bluish disc about 3 cells in radius (2 cells plus a height bonus). Footprints show as see-through squares in the
+  same way. The exact alpha was not measured.
+- **Unexplained orange line:** in the Wine rig, a 1 px orange line runs from the minimap centre to the right edge
+  of the circle, the same at every yaw. It is not in the user's own screenshot, so it may be a Wine/D3D artefact
+  of one of the overlay draws.
+- **Side effect:** starting a new game rewrote `SAVE/SAVGAM00.HDR` and deleted `SAVGAM00.L23`. Both were restored
+  from a backup taken before launch.
+
 ## Open
-- Live checks of static findings: the minimap triangle as a north needle, the frictionless spin after a drag, the
-  19% disc alpha, and whether the minimap frame's corners hide the undefined corner texels at 45°.
-- Whether trigger targets are really off the map until released, and whether released trigger persons stay off the
-  panel minimap (live check).
-- Whether the minimap widget is still shown and clickable in the planet view.
+- Whether released trigger persons stay off the panel minimap (live check).
+- Whether the minimap can still be clicked in the planet view.
+- The exact tower-disc alpha.
+- The orange line on the minimap in the Wine rig.
 - The fog variant of the globe texture (`0x4BF1B0`) is not read.
