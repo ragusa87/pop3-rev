@@ -95,7 +95,7 @@ sound_id	name	priority	volume	sync_frame	feature_area	status	trigger	role
 0x5D	(no sample)	0xFF	127	-	other	orphan	-	SILENT placeholder: no sample, no call site.
 0x5E	(no sample)	0xFF	127	-	other	orphan	-	SILENT placeholder: no sample, no call site.
 0x5F	(no sample)	0xFF	127	-	other	orphan	-	SILENT placeholder: no sample, no call site.
-0x60	Sel_bldg [146]	0xFF	63	-	other	traced	0x44C430	GUI click 'Sel_bldg': an in-game GUI-dialog widget of kind 2-6 activated (building-panel buttons; meaning named only).
+0x60	Sel_bldg [146]	0xFF	63	-	other	traced	0x44C430	GUI click 'Sel_bldg': click on a GUI widget whose tag (`+0x0`) is 2-0xA (switch `0x44C407`; tags 0xB/0xC and others play 0x6A instead, only when the widget's `+0x14` click-sound flag is set).
 0x61	(no sample)	0xFF	127	-	other	orphan	-	SILENT placeholder: no sample, no call site.
 0x62	(no sample)	0xFF	127	-	other	traced	0x47A6AB	SILENT (no sample): pointer mode reset to 0xC.
 0x63	Snapshot [9]	0xFF	63	-	other	orphan	-	ORPHAN: 'Snapshot' (camera shutter), no call site.
@@ -114,7 +114,7 @@ sound_id	name	priority	volume	sync_frame	feature_area	status	trigger	role
 0x70	discosky [169]	0xFF	127	-	worship	traced	0x4FAFB4, 0x4FBBB9	Discovery claimed (UI, 'discosky'): a person reaches a discovery (0x4FACF0), or a trigger hands a discovery straight to a tribe (0x4FB270).
 0x71	discopop [168]	0xFF	127	-	worship	traced	0x4815AE, 0x4841BB	Discovery cinematic starts ('discopop'): spell discovery (0x4841B0, the spell cinematic's only sound), or a discovery of any kind other than building/spell (0x4815A0, swirl).
 0x72	discoend [167]	0xFF	127	-	worship	traced	0x48276B (stop 0x483296)	Swirl cinematic (0x482290) kind-5 arrival stage ('discoend'), stopped in kind 10: the non-building/non-spell discovery swirl and the soul swirl; the spell path's swirl (kinds 7/8) never plays it.
-0x73	Sel_spel [145]	0xFF	63	-	other	traced	0x44C446	GUI click 'Sel_spel': a GUI-dialog widget of kind 9-0x21 activated (spell-panel buttons).
+0x73	Sel_spel [145]	0xFF	63	-	other	traced	0x44C446	GUI click 'Sel_spel': click on a GUI widget whose tag (`+0x0`) is 0xD-0x21 (switch `0x44C407`).
 0x74	Sv_dance..Sv_dance2 [225-226]	0x80	100	-	spells	orphan	-	ORPHAN: shout slot for spell type 0 (none) of the local shaman table; never reached.
 0x75	Sv_blast..Sv_blast2 [219-220]	0x80	100	-	spells	traced	0x4C1BFC, 0x4C1CE6 (0x4C1B80)	Local player shaman cast shout for spell type 1 (burn): 0x74 + spell type, played when the spell is launched (0x4C1B80), on the shaman, or as a 2D sound if the tribe has no shaman and flag +0x93F bit 8 is set. Not replayed while another 0x74-0x86 shout is still playing on the same shaman.
 0x76	Sv_blast..Sv_blast2 [219-220]	0x80	100	-	spells	traced	0x4C1BFC, 0x4C1CE6 (0x4C1B80)	Local player shaman cast shout for spell type 2 (blast): 0x74 + spell type, played when the spell is launched (0x4C1B80), on the shaman, or as a 2D sound if the tribe has no shaman and flag +0x93F bit 8 is set. Not replayed while another 0x74-0x86 shout is still playing on the same shaman.
