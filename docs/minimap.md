@@ -3,7 +3,7 @@
 The game has two map views, drawn by separate code:
 - **Panel minimap:** a flat 2D map in the round window at the top of the side panel (`docs/panel.md`, widget kind 2
   at 0,0 100x96).
-- **Planet view:** the full-screen 3D globe, opened by right-clicking the minimap (draw mode 2, `0x89C6C1` == 2).
+- **Planet view:** the full-screen 3D globe, opened by right-clicking the minimap or pressing Enter (draw mode 2, `0x89C6C1` == 2).
   The icons, the fight marker and the watchtower discs live here.
 
 Everything here is static analysis; nothing is checked live yet. Function rows are in `functions.tsv`.
@@ -23,7 +23,10 @@ Everything here is static analysis; nothing is checked live yet. Function rows a
     (`0x89C6F5`).
 - **When the base image is rebuilt:** only when the dirty bit (`0x64F470` bit 0x2, set by `0x4206D0`) is set. That
   happens on level load, on any height change (`notify_area_bitmask` `0x44F2F0`), and on exploration (`reveal` ->
-  `0x4BDD40`, only when `0x5D45A8` == 3).
+  `0x4BDD40`, only when the landscape mode `0x5D45A8` is 3).
+- **Landscape mode `0x5D45A8`:** 3 is normal play (`0x4BD230`, per-cell texture cache allocated). 2 is set while the
+  debug item "Island Level" is on, or for level number 0x36 (`0x4BD170`, no texture cache). 1 is set when leaving the
+  game view (`0x4BD440`). So in normal play exploration always refreshes the image.
 - **Every frame:**
   - `0x420100` copies the base image into a 256x256 work texture, wrapped so the camera focus is at the centre.
   - `0x4202D0` draws the dots into that texture and uploads it. The texture is the smallest power of two above the
@@ -35,6 +38,12 @@ Everything here is static analysis; nothing is checked live yet. Function rows a
     - `a = 0x7FF − yaw` (tribe `+0x32`; 2048 steps per turn)
   - So the map is centred on the camera focus, turns with the camera, and is magnified 1.2x: about 107 of the 128
     cells span the widget. There is no zoom control.
+  - The quad's corners are screen (0,0) to (w,h); the rect's x/y are ignored, which works because the widget sits at
+    the screen's top-left. Texture address mode is WRAP, point filtering, opaque (flags 0xA0).
+  - **Corners at 45°:** the image fills only the top-left w x h of the T x T texture. At 45° the corners sample about
+    0.09w outside the image on each side; WRAP lands in the unused part of the texture, not on the far edge of the
+    map, so the corners show undefined texels. Inside the click circle every sample stays inside the image at any
+    angle, so the round frame hides this as long as its corners are opaque.
 
 ### Dots (`0x4202D0`)
 One pass over the global thing list `0x890324`. Each dot is placed by its cell relative to the camera cell, so dots
@@ -43,7 +52,7 @@ scroll and turn with the map. With fog on, things on unexplored cells are skippe
 | Thing | Mark |
 |---|---|
 | Wildman | 1 px, palette 0xBF |
-| Tribe person | 2x2 px, tribe colour byte 1 (`0x5A89C8` + tribe·5 + 1); skipped when `+0x13` bit 0x40 is set |
+| Tribe person | 2x2 px, tribe colour byte 1 (`0x5A89C8` + tribe·5 + 1); skipped when `+0x13` bit 0x40 is set (a trigger target) |
 | Shaman | filled disc (hfx 1500+size, size 3, or 2 at low detail) in tribe colour, ringed in near-black |
 | Building | 2x2 px, tribe colour byte 2 |
 | Discovery (general type 2) | 1 px near-black |
@@ -52,7 +61,11 @@ scroll and turn with the map. With fog on, things on unexplored cells are skippe
 
 - **Enemy dots** are always drawn, except when `level_flags_2` bit 0x100 (persons) or 0x200 (buildings) is set.
   Then an enemy thing needs `0x4F1370`: its cell must lie in one of your towers' sight discs or in your settlement
-  area. Both bits are probably debug-menu items; their names are not identified.
+  area. Both bits are debug-menu items, "Plan View Hide Enemy People" (0x100) and "Plan View Hide Enemy
+  Buildings" (0x200), names read from `LANGUAGE/lang00.dat`. Only the menu sets them: off in normal play.
+- **Trigger targets:** `+0x13` bit 0x40 marks a thing listed by a trigger (scenery 6/6). It is set at level load
+  (`load_level2`) and never cleared, so such persons get no dot even after the trigger releases them (static
+  reading).
 - **No icons on the panel minimap:** apart from the fight swords and the shaman's disc, everything is a coloured
   pixel.
 
@@ -61,8 +74,12 @@ At the widget centre (the camera focus):
 - a 32-segment circle outline of radius w/16+2 px (about 8 px) in your tribe colour;
 - a filled white triangle with its tip at r+4 and its base at radius r, angles A±0x50.
 
-The triangle's angle uses the same yaw term as the map, so it looks fixed relative to the map. Which screen direction
-it shows is still to be checked live.
+The triangle is a north needle, not a view-direction arrow:
+- Its tip is at screen direction (right, up) = (−sin yaw, cos yaw).
+- The map is drawn forward-up: screen up on the minimap is world (sin yaw, cos yaw), the camera's forward direction
+  (the click mapping and the texture rotation agree, and `0x4E6A70` moves the camera forward along it).
+- So the tip always points to world +z. It points straight up only at yaw 0, and turns the other way as the camera
+  turns. Static reading; a live check would confirm the forward sign.
 
 While a spell tile is hovered or a spell is armed, a pulsing range circle is drawn around the shaman. Strictly,
 that circle belongs to the planet view's draw (`0x41D8AA`, see below), not this pass.
@@ -79,8 +96,9 @@ that circle belongs to the planet view's draw (`0x41D8AA`, see below), not this 
 - **Right click** (`0x418890`, shared with `process_cmd`):
   - It first cancels an armed action: mode 9 sends command 0x6C, mode 7 drops building placement.
   - It then starts transition 0xB (`0x418950`), which zooms out to the planet view.
-  - A right click in the planet view goes back.
-  - It is blocked while `0x895DA8` bit 0x8 is set (meaning unknown).
+  - Pressed in the planet view, it zooms back in. Enter (ui_cmd 0x15) does the same as this right click.
+  - It is blocked while `level_flags` bit 0x8 is set: the debug-menu item "Island Level", which also turns the
+    sea off and switches the landscape to mode 2. Off in normal play.
 
 The info-strip globe toggle (tribe `+0x93D` bit 0x80) does not change the minimap. It limits the followers-panel
 unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
@@ -91,6 +109,70 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
 - `draw_persons_and_buildings_globe` (`0x41D730`) fills them: tower discs and the spell ring, then a walk over the
   cells round the globe centre, then icons from the thing list.
 - `draw_polygons_globe` (`0x41E5B0`) draws the buckets.
+
+### Sphere and projection
+- **Disc:** centre x = `0x59CD7C` + (W − `0x59CD7C`)/2, y = H/2; radius R = 0.4·H. There is no zoom.
+- **Map position to screen** (`0x42DAE0`, used by the mesh and by every icon, disc and ring). Height is ignored.
+  - d = map offset from the globe centre in cells, taken as signed 16-bit, so the map wraps.
+  - screen = centre + d·80R/(|d|² + 1600), then y is flipped.
+  - This is the flat map wrapped onto a sphere by inverse stereographic projection with a 40-cell scale, seen head-on:
+    r = R·sin θ with |d| = 40·tan(θ/2).
+  - The rim is at 40 cells. Only offsets under 40 cells are drawn (`0x42DAA0`): an 80-cell-wide front hemisphere.
+  - Map +x is right and +z is up: the globe is always north-up and does not follow the camera yaw.
+- **Inverse** (`0x42DE90`), for the cursor: ρ = |screen − centre|/80R. The pointer is off the sphere when
+  1 − 6400ρ² < 0; otherwise |d| = (1 − √(1 − 6400ρ²))/(2ρ) cells, along the pointer's direction.
+- **Mesh** (`0x42EA10`): a 4-cell grid over the whole 128x128 map, each quad split into two triangles with the
+  diagonal alternating like a checkerboard. A triangle is kept when any corner is within 40 cells.
+  `0x42DF80` splits triangles further where `0x42D940` marked cells: 80 points round the rim and a 10x10-cell
+  patch near the centre. The sphere is smooth: no relief.
+- **Texture:** the globe texture `0x5D45B0`, 16 pages of 256x256, 8 texels per cell. Each cell's 8x8 block
+  (`0x4BEE20`, fog variant `0x4BF1B0`) interpolates the corner heights and slope light with the terrain noise,
+  through the land colour table, so the globe shows the real terrain colours. A cell is regenerated when it changes
+  (`0x4BDFF0`). Mesh mode `0x59C96C` is forced to 0 (8 texels per cell); modes 1/2 are unused here.
+- **Lighting**, per vertex, from its screen position n = (screen − centre)/R with y down:
+  - L = 0.8·√(1.05 − |n|²) − 0.4·n_y + 0.4·n_x;
+  - shade = max(0.4L, −0.2) + max(2(|n|² − 0.9), 0) + 0.2·L⁴ + 0.4, times 16, clamped to 20..63 (32 = neutral).
+  - So the light comes from the upper right, the rim brightens like an atmosphere, and there is a small highlight.
+- **Stars** (`0x42EDB0`): 1000 points from a fixed seed (123456789), so the same sky every time.
+  - Positions are kept out of the central square and spread radially (`0x42DBF0`).
+  - Colours come from 8 whites, greys and blues (`0x59C970`).
+  - They are spread over 16 layers that scroll at 1/8 to about 1/2 of the globe's spin, giving parallax. They never
+    move on their own.
+
+### Rotation and input
+- **Camera link:** each frame the globe centre is written into the camera focus (`0x41ECC0`). Spinning the globe
+  moves the camera, and leaving the view zooms in wherever the globe centre is.
+- **No auto-rotation.** The globe starts centred on the camera focus with no spin.
+- **Left drag** (`0x41CE30` → `0x42D1F0`/`0x42D240`): a press on the sphere grabs it, and the surface follows the
+  pointer at 25/R cells per pixel.
+  - The spin speed is this frame's move, capped at 4 cells per frame.
+  - On release the speed is kept, with no friction: a flick keeps the globe turning until the next press (static
+    reading).
+- **Right click on the sphere** (`0x41D2E0`) jumps to that point:
+  - The globe spins the shortest way to the clicked cell in N frames (N below).
+  - Half-way, the morph back to the flat map starts. Then the camera zooms back in there.
+- **Leaving without moving:** right click on the minimap or Enter (`0x418890` → `0x41D450`).
+- **Instant toggle:** Shift+Enter or Ctrl+Enter (ui_cmd 0xC5, `0x41D4B0`) switches with no animation.
+- The cursor cell under the pointer is set from the inverse projection, so other cursor-cell users see the
+  globe point.
+
+### Transition (`0x418950`, state `0x89CE36`)
+N = ¾ of the frame rate, rounded down to even, clamped to 8..32 frames (`0x417470`): about 0.75 s.
+- **0xB**, started by right click or Enter:
+  - pauses the music and stops all sounds;
+  - saves the camera preset slot and yaw;
+  - starts a linear blend of the 3D camera to preset slot 4 of the current row (the highest view, `0x417510`) and a
+    yaw ease to 0, both over N frames. Facing +z matches the north-up globe.
+- **0xC:** when the blend ends, switches to draw mode 2 and starts the morph.
+- **Morph:** every projected point is blended between the sphere and a flat map centred on the globe centre:
+  `p = ((256 − t)·sphere + t·flat)/256`.
+  - In: t goes 256 → 0 over 6 frames, flat scale 21 px per cell.
+  - Out: t goes 0 → 256, flat scale 18 px per cell. It runs over 6 frames, or N/2 after a jump.
+  - The terrain shading also fades to neutral at t = 256.
+- **0xE**, when the out-morph ends: back to draw mode 0, then the camera blends back to the saved preset and the
+  yaw eases back to the saved yaw over N frames.
+- **0xF** waits for that blend. **0x10** resumes the music.
+- The game is not paused by any of this; no pause bit is set (static reading).
 
 ### What is drawn
 - **People: shapes, not icons** (`0x41F680`). The fill is tribe shade 0 (wildmen dark grey, spies by the spy colour
@@ -103,6 +185,8 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
   - shaman: 7 px disc
   - Angel of Death: 11 px disc
   - Your own ghost-army units (`+0x11` bit 0x8) are drawn translucent.
+  - Persons inside a building (`+0xC` bit 0x800000, set on entering a hut or tower by `0x4D80E0`) are not drawn.
+  - A trigger target (`+0x13` bit 0x40) gets no icon while it is not linked into the map (`+0xE` bit 0x2 clear).
 - **Buildings:** every footprint cell is coloured in the owner's shade 2 (`0x41EDB0`). A finished building
   (state 2) with a footprint cell drawn this frame also gets an icon:
   - **Huts:** hfx 134 / 138 / 143 plus the occupant count, but only for your own huts. Enemy huts always show the
@@ -133,7 +217,11 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
 - The panel minimap shows the same swords (see above).
 
 ### Watchtower perimeter
-- **Your own towers:** a filled 32-triangle disc (probably translucent) in shade 2 (`0x41F160`).
+- **Your own towers:** a filled 32-triangle disc in shade 2 (`0x41F160`), alpha-blended at about 19%:
+  - `0x41F510` uses the low nibble of the colour byte as alpha (×16), and shade 2 is 0x?3 for every tribe, so
+    alpha = 0x30.
+  - It is queued as translucent (flag 0x40): blending on, z-write off, dest INVSRCALPHA.
+  - The building footprint cells (`0x42D390`) and enemy discs use the same packing, so they are 19% too.
   - Radius = `tower_detection_radius` × 512 world units. This is the same radius as the sentry scan (`0x40BD20`) and
     the coverage map (`0x502090`): the occupant's DT_RADIUS (brave 4, warrior 7, preacher 5, spy 5, firewarrior 8,
     shaman 3 cells) plus a height bonus, or 2 cells when the tower is empty.
@@ -155,15 +243,17 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
 - Building icons need a drawn footprint cell, so spy towers hide buildings too. Vehicles escape that rule.
 
 ### Cell overlays
-- Cell flag 0x80 is drawn in the viewer's colour, blinking light grey when 0x100 is also set. The meaning of both
-  flags is unknown.
-- Cell flag 0x400 colours the owner of the thing on that cell.
+- Cell flag 0x80 is the building-placement ghost: the footprint under the pointer while placing a building
+  (`0x4B9190` mode 0, erased by mode 1). It is drawn in the viewer's colour.
+- Cell flag 0x100 is a ghost cell where the building cannot go; it blinks light grey.
+- Cell flag 0x400 is a laid-out building plan (`0x4B9190` mode 2, by the player's place-building command or the AI
+  site search). The plan id is in `cell+0x8`; the cell is drawn in the plan owner's colour.
 - No selection highlight, flags or discovery markers are drawn.
 
 ## Open
-- Which direction the minimap's white triangle shows (live check).
-- Placement of the minimap quad and corner sampling at 45° (`0x42FE70`/`0x509B10`).
-- Unknown flags: `0x5D45A8` == 3, `0x895DA8` bit 0x8, `level_flags_2` bits 0x100/0x200, cell flags 0x80/0x100/0x400,
-  person `+0xC` bit 0x800000, icon skip `+0x13` bit 0x40.
-- Whether the tower disc is really translucent.
-- The planet view's own sphere projection and camera (`0x42EA10`, `0x418950` transition states).
+- Live checks of static findings: the minimap triangle as a north needle, the frictionless spin after a drag, the
+  19% disc alpha, and whether the minimap frame's corners hide the undefined corner texels at 45°.
+- Whether trigger targets are really off the map until released, and whether released trigger persons stay off the
+  panel minimap (live check).
+- Whether the minimap widget is still shown and clickable in the planet view.
+- The fog variant of the globe texture (`0x4BF1B0`) is not read.
