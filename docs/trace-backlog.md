@@ -1818,3 +1818,9 @@ Not traced yet. The panel's top globe is drawn by its own path, separate from th
 - **Fog of war**: check whether the globe hides enemies/things the player cannot see, or shows everything
   (expectation: nothing is hidden). Cross-check open-populous `docs/specs/fog-of-war.md`.
 - Also: terrain colouring of the globe, its rotation with the camera, and the camera-view marker.
+- Leads found 2026-11-28 (panel hover pass):
+  - The minimap's circle primitive is `0x41F370`. Its other caller, `add_tribe_unit_to_globe` `0x41F358`, draws a
+    ring for a thing linked at `+0x86` of type 4 (radius 0x500) or 6 (radius `0x5200F0()` * 256). That is the first
+    place to check for the watchtower ring.
+  - open-populous pop3-rev-analysis.md (around "minimap / globe") already notes that unexplored cells are drawn in a
+    flat dark colour with no unit dots (`0x4207B2`, `0x41D8BA`, `0x4203D3`), so some fog handling does exist.
