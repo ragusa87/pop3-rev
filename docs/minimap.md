@@ -272,9 +272,17 @@ Camera yaw was set by `scripts/cam_yaw.py`; things were edited with `scripts/pok
 - **Spin after a drag:** a 60 px left drag made the globe keep turning at a steady 30 cells/s with no slowdown over
   15 s. A plain left click stopped it. Writing the camera focus has no effect in the planet view, because the
   globe overwrites it each frame; it does work in the 3D view, and re-entering then centres the globe there.
-- **Tower disc:** one of my huts was temporarily set to type 4 (empty tower). It showed a faint, see-through
-  bluish disc about 3 cells in radius (2 cells plus a height bonus). Footprints show as see-through squares in the
-  same way. The exact alpha was not measured.
+- **Tower disc:** one of my huts was temporarily set to type 4 (tower). It showed a faint, see-through blue disc.
+  Footprints show as see-through squares in the same way.
+  - **Measured (second session):** the same globe pixels were captured with the disc on and off (hut type
+    toggled 1/4, three pairs, the globe still). Pixels stable across repeats were fitted per channel as
+    on = (1 − α)·off + α·C, keeping only the ring 15-45 px from the disc centre, without the icon and footprint
+    (about 5500 pixels per channel).
+  - Result: **α ≈ 0.16** (R 0.156, G 0.169, B 0.150; the same on the inner and outer ring), C ≈ RGB(35, 55, 224).
+    The static reading gives 48/255 ≈ 0.19, so the measurement is close but a little lower; Wine's blending may
+    differ slightly.
+  - **Radius:** 46 px at the globe centre (9.6 px a cell), about 4.8 cells, bigger than an empty tower's 2. The hut's
+    residents probably count as garrison (a brave's DT_RADIUS is 4, plus the height bonus). Not traced.
 - **Orange line:** in the Wine rig, a 1 px orange-brown line runs from the minimap centre to the right edge of the
   circle, the same at every yaw. It is not in the user's own screenshot. Explained below ("Frame artefact").
 - **Minimap in the planet view (user check):** shown but not clickable.
@@ -298,4 +306,4 @@ Camera yaw was set by `scripts/cam_yaw.py`; things were edited with `scripts/pok
   Medium-high confidence (geometry and colours match; the atlas layout was not read).
 
 ## Open
-- The exact tower-disc alpha.
+- Whether a hut's residents really count as tower occupants for the disc radius (seen only with a poked hut).
