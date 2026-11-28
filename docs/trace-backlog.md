@@ -1805,6 +1805,10 @@ cheat.md's `0x41C140` note) should be re-read with that meaning; the real cheat-
 sets) is still unlocated. Reservoir callers: shaman death and mana discoveries (kind 6) only.
 
 ## Minimap (aerial view) rendering (user request, 2026-11-28)
+**LARGELY RESOLVED 2026-11-28** (static): see `docs/minimap.md`. The panel minimap and the full-screen planet
+view are separate renderers. The icons, the watchtower disc and the fight marker are on the planet view; the fight
+swords also show on the minimap. Left open: the live checks and the unknown flags listed in minimap.md "Open".
+
 Not traced yet. The panel's top globe is drawn by its own path, separate from the 3D view. To chase:
 - **Map icons**: things are drawn as their own small icons, not their world sprites. `hfx0-0.dat` 115-150 (huts by
   rooms and people inside, training huts, totems, prison, boats/balloons per tribe colour) and 59 (fight marker) are
