@@ -56,7 +56,7 @@ three looks, they are listed as normal / hover or pressed / selected.
 | Followers row (all + 5 types) | `0x4A0800` / `0x4A0510` | frames 1005 / 1014 / 996; figures 666-675 (+1 hover); counts drawn as font text `%02d`/`%03d` | y 153, x step 16, 15x36 |
 | Mana bar | `0x49E8B0` | frame 1014-1021; 1 px stripes every 2 px, palette 0x82 / 0xE7 (table `0x5CD2A8`) | 4,190 92x13 |
 | Page parchment | `0x4A1720` | 712, tiled; frame 707-711 plus 559/562/560 | 0,204 100x277 |
-| Spell tiles | `0x49DAF0` | 9-slices 821 / 839 / 830; grey set 510 / 528 / 519 (condition not fully read) | 31x43, x 2/34/66, rows step 44; single-player top row has 2 tiles at x 18/50 |
+| Spell tiles | `0x49DAF0`, frame pick `0x4A1DD0` | gold 9-slices: normal 821, pressed 839, hovered 830; grey set (normal 510, pressed 528, hovered 519) when the spell is held only through gifted charges, see "Spell tile states" | 31x43, x 2/34/66, rows step 44; single-player top row has 2 tiles at x 18/50 |
 | Spell glyphs | `0x49DAF0`, via spell table `0x5A80E0` (stride 0x3E) | 354-371 dark (castable), 372-389 faded (no charge), 390-407 bright; Shield 408-410, Bloodlust 411-413 | 28x25 |
 | Charge pips | `0x49DAF0` | 54 charge held, 55 empty; 65 replaces 54 under `0x89D17C & 0x20`; 66-68 other states | 4x6, one per max charge |
 | Charge progress bar under a tile | `0x49DAF0` | frame 1014-1021, palette fill | |
@@ -65,6 +65,57 @@ Parts not visible on the Spells tab:
 - Build tiles: frames 794 / 812 / 803.
 - Chat panel frames: 487-500.
 - Frames not yet placed: 557, 565, 573, 581, 591, 599, 607.
+
+## Spell tile states
+Each frame, the tile's update callback (`0x49E800`) asks `0x4C3110` for the state of the spell in its slot. The
+answer goes in widget `+0x5A`:
+
+| State | Condition | Look |
+|---|---|---|
+| 0 | not learned, no charge | empty slot, unless the spell is discoverable (`0x4C31E0`, mask `0x96AA82`): then state 4 |
+| 1 | learned, no charge | gold tile, faded glyph (372+) |
+| 3 | at least one charge, learned or not | tile with dark glyph (354+) |
+| 4 | discoverable | the "?" |
+
+- **Learned** means the spell's bit is set in the per-player learned mask `0x96070A` (stride 0x38). That is the
+  permanent knowledge.
+- **Gifted charges** are the high nibble of the per-spell charge byte. A spell can hold charges without being learned:
+  a totem's one-shot gift.
+- **Grey tile:** the draw routine picks the grey frame set when the slot holds a spell (`+0x4F`), is not "?", and the
+  learned bit is clear (`0x49DDAA`). So a grey tile is a spell held only through gifted charges, as opposed to one
+  known for good. Not yet seen live.
+- **Computer-player branch:** when `0x89D17C` bit 0x20 is set, the state is 3 if the spell has a charge and the CP
+  max-charges table allows it, else 0.
+- **`+0x57`:** a word from the spell table, `+0x16` or `+0x18` depending on the same flag; 834 for a "?". Probably
+  the tooltip string id (the Build buttons use 900 for their "?").
+
+## Hover
+`0x44B130` picks the topmost widget under the pointer and sets its `+0xC` (hovered). It then calls the widget's hover
+callback. Frame pickers (`0x4A1DD0`) draw the pressed table while a mouse button is held on the widget, the hover
+table while `+0xC` is set, and the normal table otherwise. When the widget is disabled (`+0x8` = 0), the global
+sprite flag `0x5DA074` bit 8 darkens it.
+
+Hover callbacks publish what is under the pointer to the rest of the game. The root panel's tick (`0x49D040`) clears
+all three bytes every frame.
+
+| Widget | Callback | Byte | Read by |
+|---|---|---|---|
+| Spell tile | `0x49E7D0` | `0x5CAE78` = hovered spell (only for a real, non-"?" spell) | `render_halo_shaman` (`0x475AB3`): the spell's range halo around the shaman in the 3D view. `draw_persons_and_buildings_globe` (`0x41D8AA`): its range circle on the minimap, in the tribe colour, radius from `0x4C2E30`, drawn by `0x41F370`. While a spell is armed (pointer mode `0x89C6E7` = 0xD) both draw the armed spell (`0x89CE81`) instead. Spells with flag bit 0x80 at spell table `+0x1B` get no halo. |
+| Tribe colour button | `0x49D5F0` | `0x5CAE80` = that tribe (0xFF none) | cursor-context bit 0x2000 (`0x437010`); the armed-action check `0x4385DA` targets that tribe (the spy disguise picks its tribe this way); the mouse handler `0x4AA433` lets the click reach `process_cmd` instead of the panel swallowing it |
+| Build button | `0x49DA20` | `0x5CAE74` = hovered building type | cursor-context bit 0x400000; `0x4385FC` makes it a pointer target; `0x4AA44E` passes the click through when `0x98E909` bit 4 is set |
+
+The tribe colour buttons stand for the other tribes in tribe-index order, with your own tribe skipped. Their update
+callback `0x49D630` hides a button whose tribe is not in play (`0x419480`).
+
+## Other pages
+- **Build page:** list `0x5CC458`, 9 buttons of 46x52 at x 3/49, y 3 + 54·row. Reading order (left to right, top to bottom): hut 1,
+  drum tower 4, warrior 7, temple 5, spy 6, firewarrior 8, boat hut 13, airship hut 15, guard post 17 (building type
+  ids; sprites 1028, 1029, 1030, 1032, 1033, 1031, 1034, 1035, 1036). Hover `0x49DA20`, left click `0x49D9B0`, right click `0x49DA00`.
+- **Followers page:** list `0x5CC6F0`.
+  - A 6x4 grid of 15x34 cells. Column 0 holds the row icons 639/641/643/645, drawn by `0x4A0200`. The cells hold
+    counts, drawn by `0x4A0E70`.
+  - Two more rows at y 190 and 231 (draw `0x4A1580`): first icon 653 (boat), then 647.
+  - Clicks: `0x4A1240`/`0x4A1340` for the grid, `0x4A13C0`/`0x4A14B0` for the bottom rows.
 
 ## Corrections to the open-populous sprite notes
 `open-populous` `docs/specs/sprites.md` has three things wrong or missing:
@@ -82,7 +133,6 @@ used by the in-game panel either.
   how they are recoloured.
 - **Followers cells:** in the screenshot they look like parchment, not flat gold 1005. One draw condition is unread.
 - **Charge pips:** how each pip's sprite is chosen from its state.
-- **Grey spell-tile condition:** when the 510 set is used.
 - **Unread flags:** widget flags `+0x59` / `+0x14`, and what tribe_cmd 0x49 does from the multiplayer colour buttons.
 - **Panel 7:** what opens it.
 - **Strip at (97,194):** a 6x287 strip that nothing draws.
