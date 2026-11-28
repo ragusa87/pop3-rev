@@ -126,6 +126,13 @@ Charging progress and pause do not change the pips. Progress is the bar under th
   - n = 6 otherwise: the same digits 4 px wide.
   - n + 1 (f00t5, f00t7) while the Commandee toggle (tribe `+0x93D` bit 0x80) is on: the same glyphs in a cyan
     tint. The counts then come from a second array, tribe `+0xA39`.
+- **The two count arrays** are rebuilt every pass by `init_tribe_struct` (`0x4ECAC0`), 9 words by person type:
+  - `+0xA27`: every person of the tribe, except wildmen and ghost-army units.
+  - `+0xA39`: only for your own tribe, only while the Commandee toggle is on: the same persons, but only those within
+    24 cells (squared distance 0x2400000, wrapping round the map, `0x450450`) of your camera focus (tribe
+    `+0x24`/`+0x26`).
+  - So with the toggle on, the row shows the followers near the view, and the picks are limited to the same 24 cells
+    (`0x4518C0`). The followers page has the same pair of grids (`+0xAA5` and `+0xB11`).
   - No recolouring: the white and gold of the digits is in the font. The text colour byte `0x98489C` is set to 0.
 - **"All" cell** (`0x4A0800`): the total is the sum of the five type counts, with the same font rule. It also draws a
   vertical housing bar (thin frame 1014-1021, inset 4 px). The bar is split at population / capacity into palette
@@ -151,10 +158,15 @@ all three bytes every frame.
 The tribe colour buttons stand for the other tribes in tribe-index order, with your own tribe skipped. Their update
 callback `0x49D630` hides a button whose tribe is not in play (`0x419480`).
 
-**Alliances:** in multiplayer only, a left click on a colour button with Shift held (or keys `0x69`/`0xE9`, probably
-Alt) queues tribe_cmd 0x49 for that tribe (`0x49D540`). The command toggles the target's bit in your relation mask
-`0x9608B6`: set means allied. It is one-sided and announces "%s has allied with %s" or "%s has broken an alliance
+**Alliances:** in multiplayer only, a left click on a colour button with Shift or Alt held queues tribe_cmd 0x49 for
+that tribe (`0x49D540`). The command toggles the target's bit in your relation mask `0x9608B6`: set means allied. It is one-sided and announces "%s has allied with %s" or "%s has broken an alliance
 with %s" (strings 292, 293). Details in `commands.tsv`.
+
+The key test (`0x49D540`) reads two per-key tables indexed by DirectInput scan code, written by the keyboard
+handler `0x4A9D90`: `0x984591` + code is set on press and cleared on release, `0x984691` + code is set on release and
+cleared on press. A key counts as held when the first is set and the second is not. The bytes read are LShift 0x2A
+(`0x9845BB`), RShift 0x36 (`0x9845C7`), LAlt 0x38 (`0x9845C9`) and RAlt 0xB8 (`0x984649`); the twins 0x100 higher
+are their release flags.
 
 ## Tooltips and help
 - **Text:** every string comes from the language file `language\lang%02d.dat`. It is UTF-16, the strings are
@@ -211,6 +223,4 @@ used by the in-game panel either.
   data table. The 1023-1025 values in `0x59D7F4` are Encyclopaedia entry ids, not sprites.
 
 ## Open
-- The second follower-count array (tribe `+0xA39`, shown under the Commandee toggle): which followers it counts.
-- Whether `0x9845C9`/`0x984649` are the Alt keys, and what the twin key bytes 0x100 higher mean.
 - **Minimap contents:** see `docs/minimap.md`.

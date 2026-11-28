@@ -131,6 +131,13 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
   (`0x4BEE20`, fog variant `0x4BF1B0`) interpolates the corner heights and slope light with the terrain noise,
   through the land colour table, so the globe shows the real terrain colours. A cell is regenerated when it changes
   (`0x4BDFF0`). Mesh mode `0x59C96C` is forced to 0 (8 texels per cell); modes 1/2 are unused here.
+- **Fog** (`0x4BF1B0`, used instead of `0x4BEE20` while fog is on, `level_flags` bit 0x4):
+  - Each corner of the cell gets a fade level: 32 when that cell is explored (cell flag 0x8), else 0.
+  - The level is interpolated across the 8x8 block like the heights, then floored.
+  - Each texel is then remapped through the fade table `0x96EAE0`, loaded from `fade0-X.dat`: 64 rows of 256 colours,
+    row 32 is the identity and row 0 the darkest, about a quarter of normal brightness.
+  - So unexplored land and sea are near-black on the globe, and the edge of the explored area fades over one cell.
+    Icons on unexplored cells are hidden too (see "Visibility").
 - **Lighting**, per vertex, from its screen position n = (screen − centre)/R with y down:
   - L = 0.8·√(1.05 − |n|²) − 0.4·n_y + 0.4·n_x;
   - shade = max(0.4L, −0.2) + max(2(|n|² − 0.9), 0) + 0.2·L⁴ + 0.4, times 16, clamped to 20..63 (32 = neutral).
@@ -268,15 +275,27 @@ Camera yaw was set by `scripts/cam_yaw.py`; things were edited with `scripts/pok
 - **Tower disc:** one of my huts was temporarily set to type 4 (empty tower). It showed a faint, see-through
   bluish disc about 3 cells in radius (2 cells plus a height bonus). Footprints show as see-through squares in the
   same way. The exact alpha was not measured.
-- **Unexplained orange line:** in the Wine rig, a 1 px orange line runs from the minimap centre to the right edge
-  of the circle, the same at every yaw. It is not in the user's own screenshot, so it may be a Wine/D3D artefact
-  of one of the overlay draws.
+- **Orange line:** in the Wine rig, a 1 px orange-brown line runs from the minimap centre to the right edge of the
+  circle, the same at every yaw. It is not in the user's own screenshot. Explained below ("Frame artefact").
 - **Minimap in the planet view (user check):** shown but not clickable.
 - **Released trigger units (user check):** they appear on the minimap (see "Trigger targets").
 - **Side effect:** starting a new game rewrote `SAVE/SAVGAM00.HDR` and deleted `SAVGAM00.L23`. Both were restored
   from a backup taken before launch.
 
+### Frame artefact (the orange line)
+- The round frame is drawn after the map and the view marker, by the 9-slice drawer (`0x4A1F50`, table `0x5CAB30`).
+  At 640x480 the widget is 100x96 and the corners are 50x49 (top) and 50x50 (bottom), drawn at native size, so the
+  edges have no room and only the four corner sprites are drawn.
+- The bottom-right corner (sprite 693) sits at (50, 46). The line in the rig screenshot is exactly its top row:
+  y 46, x 50 to 99, so it starts at the widget centre and stops at the frame's rock on the right.
+- That sprite row is transparent except its last 3 pixels, so the line is not in the image. Its colours
+  (AD5521, BD7510, 8C4521) are palette 0x96-0x98, the rock browns of the frame sprites.
+- So the quad samples one texel row outside the sprite's own rectangle in its texture page: a half-texel offset or
+  atlas bleed on the sprite quad (`0x5162E0` -> `0x4F95A0`). It is screen-space because the frame does not rotate.
+- The other overlay draws are ruled out: the circle (`0x516790`) draws 32 closed segments and skips its first,
+  uninitialised point; lines and the triangle are thin quads (`0x516500`), not line primitives.
+- Likely a Wine/D3D texel-centre difference, not in the original on Windows. Our reimplementation should not draw it.
+  Medium-high confidence (geometry and colours match; the atlas layout was not read).
+
 ## Open
 - The exact tower-disc alpha.
-- The orange line on the minimap in the Wine rig.
-- The fog variant of the globe texture (`0x4BF1B0`) is not read.
