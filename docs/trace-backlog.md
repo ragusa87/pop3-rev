@@ -1394,7 +1394,7 @@ in `docs/commands.tsv` (`ui_cmd` rows `0x6e`/`0x6f`, `0x71`-`0x78`; `tribe_cmd` 
   `functions.tsv` (`0x47ae00`, `0x4ba6b0`). Still open: `tribe_cmd 0x69` and `0x62`'s handlers, the option bit
   `0x89C663` `0x20`, and whether `tribe_cmd 0x11` (`ui_cmd 0x79`) is plan removal; the building-icon Shift+click
   dispatch (`0x4A1240`, callback of a 24-entry widget list at `0x5CC6F0`; its Shift branch queues `tribe_cmd
-  0x54`/`0x55`, the rest unread) is the next lead for "send them to the nearest building of that type".
+  0x54`/`0x55`, the rest unread) is the next lead for "send them to the nearest building of that type". **Resolved 2026-11-29: `0x4A1240` is not a building icon. It is the Followers page grid's left click (`0x5CC6F0` is the Followers page), and 0x54/0x55 select every follower of a page row, see docs/panel.md "Followers page".** Still open there: what sets tribe `+0x941` bits 0x100/0x200 (the boat/balloon rows' visibility), the vehicle commands 0x7F/0x80/0x81, the right-click camera cycle `0x4DE810`/`0x4DEB40`, and a live check of persons in states 11/12/14 counting in the Selected row.
 
 ## HUD widget dispatch, round 2: spell tab resolved, building tab clarified, disguise icon still not found (later session)
 

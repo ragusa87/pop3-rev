@@ -197,11 +197,82 @@ are their release flags.
 - **Build page:** list `0x5CC458`, 9 buttons of 46x52 at x 3/49, y 3 + 54·row. Reading order (left to right, top to bottom): hut 1,
   drum tower 4, warrior 7, temple 5, spy 6, firewarrior 8, boat hut 13, airship hut 15, guard post 17 (building type
   ids; sprites 1028, 1029, 1030, 1032, 1033, 1031, 1034, 1035, 1036). Hover `0x49DA20`, left click `0x49D9B0`, right click `0x49DA00`.
-- **Followers page:** list `0x5CC6F0`.
-  - A 6x4 grid of 15x34 cells. Column 0 holds the row icons 639/641/643/645, drawn by `0x4A0200`. The cells hold
-    counts, drawn by `0x4A0E70`.
-  - Two more rows at y 190 and 231 (draw `0x4A1580`): first icon 653 (boat), then 647.
-  - Clicks: `0x4A1240`/`0x4A1340` for the grid, `0x4A13C0`/`0x4A14B0` for the bottom rows.
+- **Followers page:** see "Followers page" below.
+
+## Followers page
+Panel 4, widget list `0x5CC6F0`: 36 cells of 15x34, all kind 1, help id 1056 (the Encyclopaedia's "Followers
+Panel" entry, which names the rows). Coordinates are relative to the page (0,204). Hovering the tab shows text 756
+"Follower Panel: Shows your Followers and their tasks."; that is the text over the info strip in a screenshot
+taken with the pointer on the tab.
+
+- **Layout.** Six columns at x 0/16/32/48/64/80: the row's own icon cell, then brave, warrior, firewarrior,
+  preacher, spy. They line up with the followers row above. There is no header row. Four rows at y 6/47/88/129,
+  then a boat row at y 190 and a balloon row at y 231.
+- **Rows** (text ids, English): 777-782 "Currently selected ...", 783-788 "Idle ...", 789-794 "Housed ...",
+  795-800 "Busy ...", 801-806 "Total Boats Occupied" / "Boats With Braves" ..., 807-812 the same for balloons.
+  The grid rows hold text "{}select. Ctrl+{}select 5. Shift+{}select all. |}zoom.". The Selected row's text is
+  "{}deselect. Shift+{}deselect all. |}zoom.".
+- **Cell slot** (`+0x63`): grid cells use type x 5 + row (row 0-3, type 0 for the icon column, else 2 brave,
+  3 warrior, 6 firewarrior, 4 preacher, 5 spy). Vehicle cells use row x 8 + type (row 0 boat, 1 balloon).
+- **Icon column** (draw `0x4A0200`, no update callback, so always on): frame 1005 / 1014 / 996 (same tables as the
+  followers row), icon 639 / 641 / 643 / 645 (+1 while pressed) for Selected / Idle / Housed / Busy, and below
+  it the row total, the sum over the five types. The same font rule as the followers row applies: f00t4 or f00t6
+  by size, +1 (cyan) and the second grid under the Commandee toggle. A total of 0 draws no number.
+- **Type cells** (update `0x4A11E0`, draw `0x4A0E70` through the shared cell drawer `0x4A0BF0`): always visible.
+  They are enabled, and get their tooltip, only while the tribe has at least one of that type (`+0xA27`[type]).
+  Otherwise they are translucent with no tooltip. Each draws its frame, then a figure centred in it: hfx 1084
+  Selected, 1085 Idle, 1086 Housed, 1087 Busy (`0x21D8` / 8 + row + 1). On top goes the count, if not 0.
+- **Vehicle rows** (update `0x4A14E0`, draw `0x4A1580`): the icon cell shows 653 (boat) or 647 (balloon), +1
+  while pressed. The type cells show figure 655 (boat) or 1088 (balloon). A whole row is visible only while the
+  local tribe's `+0x941` bit 0x100 (boats) or 0x200 (balloons) is set. No setter was found by static search: no
+  direct write to `+0x941` sets either bit. The "all" cell is always enabled. The type cells are enabled while the
+  tribe has that type. A count of 0 shows no tooltip.
+- **The grids.** These are rebuilt every pass by `init_tribe_struct` (`0x4ECAC0`), for the local tribe only:
+  - `+0xAA5`: 9 types x 6 words. For each person: word [type][category]++, where category comes from `0x4513E0`
+    (below). Then, if the person is selected (`+0x7A` bit 0x80), word [type][1]++. The page shows words 1-4.
+  - `+0xB11`: the same, but only for persons within 24 cells of the camera focus. Read while the Commandee toggle
+    is on.
+  - Vehicles: `+0xBD7` (boats) and `+0xBFB` (balloons), 9 words each, plus `+0xBE9` / `+0xC0D` within 24 cells.
+    For each vehicle the local tribe owns (`+0xA1`) that has passengers (`+0x9E`): word 0++, and word [t]++ for
+    each person type t with at least one passenger aboard. So the cells count **vehicles**, not people. Boat or
+    balloon is vehicle type table `0x5A794D` bit 1. Passenger slots are `+0x7A`.., their count is `0x5A7940`[type].
+- **Row category** (`0x4513E0(person)`): 1 Selected, 2 Idle, 3 Housed, 4 Busy, 5 aboard a vehicle, 0 counted in
+  no row. The rules, in order:
+  - Aboard a vehicle (`+0x9F` set): 5, except that a state whose table byte is 1 stays 1.
+  - State 10 (carrying out an order): byte 0 of the order-kind record (`0x5A7DB8` + kind x 22) for the current
+    order kind `+0xA7`. All real kinds 3-34 give 4 (Busy), except 12, 18, 20 and 24, which give 0.
+  - State 21 with `+0xE` bit 0x80 (inside a building): byte `+0x32` of the building type record (`0x5A7228`,
+    stride 0x4C) for the building on the person's cell. Huts 1-3: 3 (Housed). Wall/gate 10-12: 3. Tower, temple,
+    spy, warrior, firewarrior and reconversion huts (4-9), boat and balloon huts (13-16), library and prison
+    (18-19): 4 (Busy). Guard post 17: 0. State 21 otherwise falls to the table below (3).
+  - Every other state: byte 0 of the person-state record `0x5A6F78` + state x 5.
+    - 2 Idle: states 1, 4, 13, 17, 18, 19, 24, 26, 30, 33, 41.
+    - 4 Busy: states 10, 20, 23, 25, 29, 31, 35, 36, 38, 39, 40, 43.
+    - 3 Housed: state 21.
+    - 1: states 11, 12, 14 (see open point).
+    - 0: the rest (0, 2, 3, 5-9, 15, 16, 22, 27, 28, 32, 34, 37, 42, 44).
+  - Then a preacher (type 4) outside any building, without `+0x76` bit 0x40, whose live order is kind 17, 31 or
+    32 (`0x4DF0E0`, state 10 or 33) counts as 2 (Idle).
+  - **Open:** category 1 is the Selected word. Persons in states 11/12/14 therefore add to the Selected row's count
+    even when not selected. A selected one in those states counts twice. Not checked live.
+- **Left click** (`0x4A1240`, grid; ignored while `0x89C6C1` == 2). It calls `0x450F30(variant, 0, type,
+  row + 1)`. The command carries type << 16 | row + 1 and the camera cell.
+  - Plain: tribe_cmd 0x7D (one).
+  - Ctrl (scan 0x1D / 0x9D): 0x72 (five).
+  - Shift: 0x55 for a type cell, 0x54 for the icon column (all types).
+  - In 0x7D and 0x72 a nonzero row sends the pick to `0x4518C0(tribe, type, row, cell, 0, 0)`: the nearest
+    person (to the camera cell, within 24 cells under the Commandee toggle) of that type and category. Row 1
+    instead takes the nearest *selected* one. 0x7D then toggles that person: a selected one is deselected,
+    which gives the Selected row's "click = deselect".
+  - 0x54 / 0x55 walk every person of the tribe (0x55: of that type) and select each one of that category,
+    within the Commandee range, that `can_select(unit, 1)` accepts. Passengers of a picked person's vehicle come
+    along. With row 1 they deselect every selected one instead.
+- **Right click** (`0x4A1340`): `0x4DE810(type, row + 1, shift held)`. The camera jumps to the next person of
+  that type and row after the last one it showed, in `person_units` order, wrapping round, with a `0x4518C0`
+  fallback ("zoom to and cycle through"). What Shift changes is unread.
+- **Vehicle rows:** left click `0x4A13C0` calls `0x451080(variant, 0, 1 boat / 3 balloon, type)`. Plain gives
+  tribe_cmd 0x81, Shift 0x7F, Ctrl 0x80. The handlers are not read; 0x80 and 0x81 share a case. Right click
+  `0x4A14B0` calls `0x4DEB40(1 or 3, type)`, not read.
 
 ## Corrections to the open-populous sprite notes
 `open-populous` `docs/specs/sprites.md` has three things wrong or missing:
