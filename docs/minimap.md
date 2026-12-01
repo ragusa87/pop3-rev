@@ -68,6 +68,15 @@ scroll and turn with the map. With fog on, things on unexplored cells are skippe
   (`0x4FB270`, loop at `0x4FBAB3`), it creates a new thing of the same class, type and tribe at the template's
   position (`alloc_unit`, fields copied by `0x4EDE10`). The copy has no flag, so released units do get dots.
   Confirmed live by the user.
+- **Placement** (base-image pixels, before the quad's 5/6 magnification): bytes `tx = (pos.x >> 8) & 0xFE`,
+  `tz = (pos.z >> 8) & 0xFE` (2 per cell), camera bytes from the player tribe `+0x24/+0x26` the same way;
+  `px = ((tx - cx + 0x80) & 0xFF) * w >> 8`, `py = h - (((tz - cz + 0x80 + 6) & 0xFF) * h >> 8)`, with `w, h` the
+  widget's pixel size from `0x44B770`. 2x2 marks are four `0x527D10` plots (one pixel each, renderer vtable) at
+  (px, py), (px+1, py+1), (px+1, py), (px, py+1). The shaman disc is `0x5255B0` filled (size `(2 >> detail
+  0x89C67D) + 1`), then a ring of the same size in `0x89C6F5`. The `+6` (3 cells toward +z) is only in the marks:
+  the base-image copy `0x420100` has none; whether the base rows are offset to match is unchecked.
+- Fog skip: with `0x895DA8` bit 0x4 on, a thing on a cell without bit 0x8 (`0x8A03E4` cell flags, explored) gets
+  no mark. The enemy-hiding debug bits are read from `0x895DA5` bits 0x1 / 0x2 (`level_flags_2` 0x100 / 0x200).
 - **No icons on the panel minimap:** apart from the fight swords and the shaman's disc, everything is a coloured
   pixel.
 
