@@ -203,7 +203,9 @@ are their release flags.
   1036 (the cursor's order, not the slot's; exe id = file entry, the frame corners 794-797 confirm it), +18 while
   pressed, +9 discoverable (gold, "?" 1055 over it), centred in the box (sizes 35-38 x 43-47 by building). Frame
   794 set (mid gold, raised) idle, 803 set (lighter fill, raised) hovered, 812 set (lighter, sunken) with the white
-  picture while a button is held: a render from these rules matches in-game hover and press screenshots. Always visible: an unknown building keeps its empty frame. Hover `0x49DA20`, left click `0x49D9B0`,
+  picture while a button is held: a render from these rules matches in-game hover and press screenshots. Always visible, but a disabled button (unknown or discoverable) draws its frame with blend flag `0x5DA074`
+  bit 8 and no frame shows on screen (screenshot: only parchment colours), while its pictures (gold 1037+k, "?")
+  stay opaque. Hover `0x49DA20`, left click `0x49D9B0`,
   right click `0x49DA00`, both only when enabled.
 - **Followers page:** see "Followers page" below.
 
