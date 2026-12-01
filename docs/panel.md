@@ -194,9 +194,13 @@ are their release flags.
   1052 Enemy Tribes Icons, 1053 Total Followers, 1054 / 1055 / 1056 Buildings / Spells / Followers Panel.
 
 ## Other pages
-- **Build page:** list `0x5CC458`, 9 buttons of 46x52 at x 3/49, y 3 + 54·row. Reading order (left to right, top to bottom): hut 1,
-  drum tower 4, warrior 7, temple 5, spy 6, firewarrior 8, boat hut 13, airship hut 15, guard post 17 (building type
-  ids; sprites 1028, 1029, 1030, 1032, 1033, 1031, 1034, 1035, 1036). Hover `0x49DA20`, left click `0x49D9B0`, right click `0x49DA00`.
+- **Build page:** list `0x5CC458`, page origin (0,204), 9 buttons of 46x52 at x 3/49, y 3 + 54·row (screen y 207 +
+  54·row); no widget right of the last one. Reading order (left to right, top to bottom): hut 1, drum tower 4,
+  warrior 7, temple 5, spy 6, firewarrior 8, boat hut 13, airship hut 15, type 17 (camp-fire picture; "guard" in
+  `unit_types`). Each record's `+0x25` is its absolute idle sprite: 1028, 1029, 1030, 1032, 1033, 1031, 1034, 1035,
+  1036 (the cursor's order, not the slot's), +18 while pressed, +9 discoverable (gold, "?" 1055 over it), centred
+  in the box. Always visible: an unknown building keeps its empty frame. Hover `0x49DA20`, left click `0x49D9B0`,
+  right click `0x49DA00`, both only when enabled.
 - **Followers page:** see "Followers page" below.
 
 ## Followers page
