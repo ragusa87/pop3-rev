@@ -31,7 +31,9 @@ pixel, but no live check has been done. Function rows are in `functions.tsv` (fe
       / 0x40 set live `+0x59` = 1 / 2 / 3, the tooltip format (see "Tooltips and help").
   - The live widget keeps its rect as 16.16 fractions of the screen (x/640, y/480), converted back to pixels by
     `0x44A1F0` and `0x44A210`. The panel therefore scales with resolution, with x and y scaled separately. Its width is
-    100/640 of the screen.
+    100/640 of the screen, its height the full screen. Truncation (fraction, then pixels) can drop a pixel: the build
+    buttons land at x 2 / 48, y 206 at 640x480. Sprites scale by width/640 on both axes (cached ratio `0x5CA948`,
+    recomputed when the width `0x89C6CF` changes); 9-slice pieces and the sparkle 350 (`0x5162E0`) stay native.
 - **Each frame:**
   - `0x44B130` handles input: tick and update callbacks, hit-test, hover, and clicks with auto-repeat.
   - `0x44AC00` draws: each panel's background callback, then each visible widget's draw callback.
@@ -200,8 +202,8 @@ are their release flags.
   `unit_types`). Each record's `+0x25` is its absolute idle sprite: 1028, 1029, 1030, 1032, 1033, 1031, 1034, 1035,
   1036 (the cursor's order, not the slot's; exe id = file entry, the frame corners 794-797 confirm it), +18 while
   pressed, +9 discoverable (gold, "?" 1055 over it), centred in the box (sizes 35-38 x 43-47 by building). Frame
-  794 set (gold, raised) when not pressed, hover included; 812 set (paler, sunken) with the white picture while a
-  button is held: a render from these rules matches in-game hover and press screenshots. Always visible: an unknown building keeps its empty frame. Hover `0x49DA20`, left click `0x49D9B0`,
+  794 set (mid gold, raised) idle, 803 set (lighter fill, raised) hovered, 812 set (lighter, sunken) with the white
+  picture while a button is held: a render from these rules matches in-game hover and press screenshots. Always visible: an unknown building keeps its empty frame. Hover `0x49DA20`, left click `0x49D9B0`,
   right click `0x49DA00`, both only when enabled.
 - **Followers page:** see "Followers page" below.
 
