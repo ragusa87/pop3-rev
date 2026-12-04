@@ -1329,3 +1329,101 @@ new `scripts/pick.py` (cell and thing under the cursor). zsh: pass `"X Y"` pairs
 
 State in the save (turn ~7 100): blue shaman at (9.9, 122.7) beside the second head, one brave with her, the land
 bridge blue → vault island, vault gone, red untouched on its island (x 125-12, z 5-16, people around (2-5, 10-14)) with 2 warriors.
+
+## Level 1 from save "3": warrior hut build, training, Lightning on red (2026-12-04)
+Continues the save above. Logger: new `scripts/watch_live.py` (read only; per turn, around a centre: every person's
+state/sub-state/life/wood/flags/draw object, every turn while airborne with position and `+0x49/+0x4B/+0x4D`; every
+building, wood stock, effect and non-tree scenery born/changed/gone; ground height changes). Its `AIR` tag compares
+with the cell's corner height, so people on a raised Land Bridge show as `AIR` too: ignore those. The draw object
+`+0x33` is a u16 = VSTART x 8 (first logs printed only its low byte: 152 = VSTART 19, 8 = VSTART 97).
+
+### Warrior hut built by 6 braves (`mesurements/build_level1_part0.log` + `build_level1.log`)
+Plan placed at turn 9198 on cell (124.5, 103.5) (yellow footprint only there: the reincarnation-site area and the
+coast were red). Nobody was ordered: **6 idle braves standing near the site took the plan by themselves**; the 6
+housed braves stayed inside. Per brave, person state 10 (order) sub-states:
+- 19 idle → 19/1, 19/2, 19/4 at 9254-9258 (56-60 turns after the plan), then **10/1 walk** (9254-9262), arriving at
+  9324-9330 (about 65 turns).
+- **10/8 levelling**: anim cycles 48 → 96 (VSTART 12, the jump) → 48 → 40, one jump every ~25 turns per brave; each
+  footprint cell was set straight to 64 by one jump (seen: (125,105) 57 → 64, (125,103) 82 → 64, (125,104) 47 → 64,
+  (125,102) 62 → 64; three more in the gap of the logs). Levelling ran 9326-9476.
+- One brave (#1532) skipped levelling and went to **10/7 wood**: at a tree (125.5, 100.5), axe (VSTART 11) about
+  19 turns, wood 0 → 100 (VSTART 10/9 holding/walking with wood).
+- **10/2, 10/3** after levelling (9454-9484: building work at the plan), **10/9** at 9573 for all six together
+  (and again at 9813), 10/2 again from 9605 when the building record appeared.
+- Building: plan `9/1` (#628) state 1 stock 100 from placement; at 9605 it turned to state 2 and a class-2 building
+  #618 (type 7) appeared, state 1, stage 0, draw class 10 (construction look). Stock +100 per delivered load: 200
+  (9653), 300 (9667), 400 (9688), 500 (9707), 600 (9763), 700 (9765), 800 (9798). Stage 1 at 9653, 2 at 9688, 3 at
+  9763, built (state 2, stage 4, draw class 5) at 9798: **600 turns (50 s) from placement**, 193 from the building
+  record. Deliveries: brave at a wood pile (5/0x0B, four already lay at (124.5-125.5, 101.5-102)) or a tree, 10/7
+  with wood 100, walks to the plan, 10/2 with VSTART 10 for ~7 turns then wood 0 and VSTART 11 (hammering, axe).
+- All six left the order at 9877 (state 17, then 19 idle), 79 turns after the building was done.
+
+### Training (`mesurements/train_level1.log`)
+8 braves clicked into the new hut one by one (click brave, click the hut's cell; the house and its occupant icons
+above it do NOT send housed people: housed braves stayed in). Warriors came out at 11077, then 12829, 12929, 13029,
+13129, 13229, 13329, 13425: **100 turns apart** after the second (as in the earlier run), but 1752 turns between the
+first and the second (not explained; hut mana is the likely cause). The brave's record goes and a warrior record
+appears on the same turn, often under another thing id.
+**Guard the shaman**: clicking the shaman with a warrior selected only selects her. What works: click the warrior,
+then **G** (`ui_cmd 0xc1`); every one went to state 10/1 at once and walked to her. The panel's "idle warriors" cell
+did not select them (the panel flips back to Spells whenever a head prayer grants a charge).
+
+### Red, before the attack
+11 braves (6 idle all in cell (2, 10) at (2.3-2.7, 10.2-10.8), 4 housed in the large hut, 1 more later), warrior
+#1813 walking around (5.6, 9.9) ↔ (3.4, 8.8), a second warrior housed, shaman idle at (4.5, 14.5).
+Second Land Bridge: the vault island ends at cells (2-3, 1-2) (heights 15-70); red's island starts at z 7, so the
+gap is 4 cells. Shaman to (3, 1), bridge cast on (2, 7): heights rose +1 a turn. The bridge alone made red do nothing
+but the free warrior's patrol (as in the earlier run).
+
+### Lightning, run 1: on the 6-brave group (`mesurements/lightning_level1.log`, turns 20002-20492)
+Cast by clicking ON brave #1530; shaman at (3.6, 1.1), target (1280, 5516), 9.6 cells.
+| turn | what |
+|---|---|
+| 20002 | spell shot 8/1 born at the shaman (h 90) |
+| 20003-20006 | 72 effects 7/0x04 born along the straight line shaman → target (20 a turn), height rising 2 per element |
+| 20006 | lightning bolt 7/0x11 at the target, h = ground + 1024; the shot is gone |
+| 20007 | strike 7/0x1E and a flash 7/0x20 (state 36) at the bolt; **the 6 braves: state 44/1, life 0, flag 0x100000** |
+| 20008 | simple blast 7/0x01 on the ground; ground fire 5/0x0A at the cell centre; 8 strands 7/0x2A (state 39) from h 473 to 1369, 128 apart, renewed each turn for 3 turns |
+| 20008 | victims 44/2: draw VSTART 97 (carbonized) for this one turn |
+| 20009 | 44/3: thrown, BLOWN set (flags 0x401a1000), life -100, VSTART 5 for one turn, then VSTART 19 (tumbling) |
+| 20009-20024 | each airborne victim leaves one smoke 7/0x03 and one flame 7/0x0A a turn at its position (+16) |
+| 20024 | 44/17 → state 3 (death), life 0 |
+| 20025 | all 6 removed; 6 corpse controllers 10/0x0C (state 12) born where they were |
+
+- **Flight**: horizontal speed up to 190 a turn per axis (the axis furthest from the strike gets 190, the other
+  scaled), -2 a turn; vertical start +88..+132, -32 a turn; positions moved by about twice the logged velocity a
+  turn. Peak heights 1100-1980 (ground ~345). Run 1 threw all six toward -z (the caster's side) and 0-4 cells sideways
+  by their x offset: 5 landed in the sea between the islands (h 0) 12-16 turns after the strike, one (#1530, right
+  under the bolt) was still at h 982 when it turned to state 3.
+- **Life**: 0 at the strike, then -100/-150/-200/-250 while flying; a -700 drop on touching down for some (2 of 5),
+  none for others. Irrelevant anyway: the state-44 count kills at sub-state 18 whatever happens.
+- **Touch down** (in water here): velocity damped to about 30 % then 0, BLOWN cleared, VSTART 5; **no drowning
+  state** (person state 2 never entered): state 44 just runs out. No splash effect was logged.
+- **Corpses**: died in the water → controller born at 12/3, h 40; 12/4 at +31 turns (h 1280: spirit up), 12/5 and
+  gone at +332. Died in the air / on the bridge → 12/0, 12/1 at +3, 12/2 at +131 (h of the ground), 12/3, 12/4 at
+  +166, gone at +467.
+- No ground height changed. Smoke from the ground fire every ~10 turns.
+- **Red's reaction**: 18 turns after the strike its housed people came out (state 14, then 10/1) and, together with
+  the warrior, gathered round red's shaman at (4.5, 14.5) - right in front of the warrior hut's door - and stayed
+  there. No counter-attack on blue. New braves kept being born into the large hut.
+
+### Lightning, run 2: the warrior hut (`mesurements/lightning_level1_run2.log`)
+Cast with the cursor over the warrior hut #627 (6.4, 12.5); the shaman first walked 3 cells onto the bridge to get
+in range (12 cells was too far, ~9 fine). The bolt fell at (2977, 5416), inside the hut's footprint, not on the
+door. Nobody died (the red group was a cell away). Hut: state 4 (burning) at once and 6 ground fires 5/0x0A around
+it (each within 1-1.5 cells of the hut centre); stage 4 → 3 at +47 turns and a wood stock 9/1 with 700 appeared;
+state 1 (needs wood, draw class 10, the construction look) at +126. On screen: flames on the walls, then the roof
+burnt away to the frame. One red brave was sent out of the large hut and back several times (states 10/1, 10/4,
+10/5, 21) during the fire.
+
+### Lightning, run 3: from save "3", aiming south of the group (`mesurements/lightning_level1_run3.log`)
+Camera turned (yaw 1954) so the cursor could reach ground in cell (2, 10) south of the braves' feet (from the other
+side their sprites cover it and the cursor picks a brave). Shaman at (3.2, 1.2). **The bolt 7/0x11 fell at
+(1459, 3607) h 1110, 3.5 cells SHORT of the target**, and the strands slanted from there down to (1387, 4970) near
+the target - yet the same 6 braves in cell (2, 10) died. So the kill and the throw follow the target point, not the
+visible bolt (in run 1 the two coincided). Throws again toward -z/-x, again into the sea: 2 touched down at turn 14
+(life -900), one at 16, #1530 again in the air at death. Same 44/1 ... 44/17 → 3 timing, same VSTART 6 → 97 → 37
+(one turn) → 19 sequence, same corpse controllers. Lightning charges: 4 → 3 a cast.
+
+Still not seen: a lightning victim landing on dry ground (needs a group standing with land on the caster's side),
+and a kill in a cell holding red's shaman (wins the level: everyone of red dies).
