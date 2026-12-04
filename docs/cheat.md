@@ -1427,3 +1427,35 @@ visible bolt (in run 1 the two coincided). Throws again toward -z/-x, again into
 
 Still not seen: a lightning victim landing on dry ground (needs a group standing with land on the caster's side),
 and a kill in a cell holding red's shaman (wins the level: everyone of red dies).
+
+### Lightning, runs 4-6: strike points around the group (save "3" reloaded each time)
+Each run: `prep.sh` (scratchpad, not kept) reloads "3", starts `watch_live.py` (now also printing an effect's
+stored target `+0x57/+0x59` as `t57`), walks the shaman to (3.3, 1.2) and bridges to red; then one Lightning.
+Aiming: the cursor picks a person when over its sprite, so the ground point is chosen from the side where the
+sprites do not cover it (yaw 930 sees the group's north side below their feet, yaw 1954 its south side).
+Logs `mesurements/lightning_level1_r4.log`, `_r5.log`, `_r6.log`.
+
+| run | target (t57) | where | killed | bolt drawn at |
+|---|---|---|---|---|
+| 4 | (1035, 5356) | cell (2, 10), its west edge | the 6 | (1227, 3832), over red's cliff |
+| 5 | (1184, 5714) | cell (2, 11), just north | none | (1329, 4184) |
+| 6 | (1427, 4940) | cell (2, 9), just south | none | (1507, 3406) |
+
+- **Push direction: straight away from the target point on both axes.** Run 5 (target north): everyone went
+  −z and x-outward. Run 4 (target west): everyone +x, inland.
+- **The "always −z" of runs 3/4/6 is a bounce off red's large hut** (#639, centre (2.5, 12.5)): every person
+  thrown north stopped at z 5624-5630 (just under the cell line z = 11, 5632) on the next turn and came back with
+  its z velocity reversed (e.g. run 6 #1616: z 5236 → 5562 with +162, then 5624 and −190). One thrown higher (run
+  6 #1668, over 1000) passed over it. Run 1 (no bounce) was straight outward too.
+- **Struck body on dry ground** (run 4 #1668): it hit the ground at (4112, 5173), slid 3 turns with the horizontal
+  speed damped (158 → 130 → 115 → 85 → 57), then lay still until its death turn; nothing else happens. The others
+  of run 4 flew 5-6 cells inland and died in the air (state 44 ends at 17 turns), falling on as corpses.
+- **Living people thrown by the strike's blast** (runs 5, 6): state 19 at once, 17 the next turn (as Blast's
+  victims), VSTART 37 then 19 while flying, life −100 on each of the 3 blast turns. Landing:
+  - in the sea (5 of 12): person state 2 (drowning, VSTART 52) and dead 16 turns later at −256, the usual drowning;
+  - on land with a hard fall: dead on touching down (4 of 12, e.g. run 6 #1616 hitting a slope at −280 vertical);
+  - softer landing (3 of 12): state 19 sub 0 → 2 → 4 → 5, standing again; life then heals.
+- The drawn bolt fell short in every ground-aimed cast from the tip (runs 3-6, 3-4 cells short, over the cliff
+  edge at z 7-8); only run 1, aimed at a brave, had the bolt on the target. Likely the shot stops where its
+  straight path meets the cliff (not traced). The kill, fire and blast never moved with it.
+- `SAVE/`: only slot "3" (SAVGAM04) read, nothing written by these runs.

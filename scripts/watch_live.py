@@ -6,7 +6,7 @@ Logs, every simulation turn:
   +0xC 0x80000, or more than 64 above its cell's corner height) with pos/height/velocity +0x49/+0x4B/+0x4D.
 - buildings (class 2) and wood-stock companions (class 9): state, sub-state, stage +0x78, stock +0x96, draw class.
 - every other non-tree thing (effects 7, scenery 5 non-tree, shots 8, ...): born / died / state change, with
-  class/type/state/pos/height/draw object.
+  class/type/state/pos/height/draw object and the stored target point +0x57/+0x59.
 - cell ground heights within RADIUS cells of the centre: every change against the previous turn.
 
 Usage (inside the docker rig):
@@ -118,7 +118,8 @@ def main():
                     if prev.get(i) != key:
                         tag = "born" if i not in prev else "chg"
                         print(f"{turn} {tag} #{i} {cls}/{typ:#x} st {st}/{sub} tr {tribe} pos ({x},{z}) h {h} "
-                              f"obj {b[0x33]} draw {b[0x3A]} life6c {struct.unpack_from('<h', b, 0x6C)[0]}", file=out)
+                              f"obj {b[0x33]} draw {b[0x3A]} life6c {struct.unpack_from('<h', b, 0x6C)[0]} "
+                              f"t57 {struct.unpack_from('<HH', b, 0x57)}", file=out)
             for i in prev.keys() - now.keys():
                 print(f"{turn} gone #{i} {prev[i]}", file=out)
             prev = now
