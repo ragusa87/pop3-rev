@@ -1,0 +1,46 @@
+0.000 turn=0 dlg=0 
+1.907 turn=8 dlg=0 s0 k1 y=0 h=3412 v=1399 f=20050 to=0 txt=525 age=0
+1.933 turn=8 dlg=0 s0 k1 y=1399 h=3412 v=2764 f=20050 to=0 txt=525 age=1
+1.961 turn=8 dlg=0 s0 k1 y=4163 h=3412 v=4129 f=20050 to=0 txt=525 age=1
+1.990 turn=9 dlg=0 s0 k1 y=8292 h=3412 v=5494 f=20050 to=0 txt=525 age=1
+2.021 turn=9 dlg=0 s0 k1 y=13786 h=3412 v=6859 f=20050 to=0 txt=525 age=2
+2.048 turn=9 dlg=0 s0 k1 y=20645 h=3412 v=8224 f=20050 to=0 txt=525 age=2
+2.076 turn=10 dlg=0 s0 k1 y=28869 h=3412 v=9589 f=20050 to=0 txt=525 age=2
+2.106 turn=10 dlg=0 s0 k1 y=38458 h=3412 v=10954 f=20050 to=0 txt=525 age=3
+2.135 turn=10 dlg=0 s0 k1 y=49412 h=3412 v=12319 f=20050 to=0 txt=525 age=3
+2.163 turn=11 dlg=0 s0 k1 y=61731 h=3412 v=13684 f=20050 to=0 txt=525 age=3
+2.194 turn=11 dlg=3 s0 k1 y=62124 h=3412 v=-3980 f=80052 to=0 txt=525 age=4
+2.196 turn=11 dlg=3 s0 k1 y=62124 h=3412 v=-3980 f=80050 to=0 txt=525 age=4
+2.225 turn=11 dlg=3 s0 k1 y=58144 h=3412 v=-2615 f=80050 to=0 txt=525 age=4
+2.257 turn=11 dlg=3 s0 k1 y=55529 h=3412 v=-1250 f=80050 to=0 txt=525 age=4
+2.285 turn=11 dlg=3 s0 k1 y=54279 h=3412 v=115 f=80050 to=0 txt=525 age=4
+2.311 turn=11 dlg=3 s0 k1 y=54394 h=3412 v=1480 f=80050 to=0 txt=525 age=4
+2.340 turn=11 dlg=3 s0 k1 y=55874 h=3412 v=2845 f=80050 to=0 txt=525 age=4
+2.372 turn=11 dlg=2 s0 k1 y=58719 h=3412 v=4210 f=80050 to=0 txt=525 age=4
+2.400 turn=11 dlg=2 s0 k1 y=62124 h=3412 v=-279 f=80050 to=0 txt=525 age=4
+2.426 turn=11 dlg=2 s0 k1 y=61845 h=3412 v=1086 f=80050 to=0 txt=525 age=4
+2.456 turn=11 dlg=2 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=4
+37.453 turn=11 dlg=4 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=4
+37.534 turn=12 dlg=4 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=5
+37.615 turn=13 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=6
+37.710 turn=14 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=7
+37.818 turn=15 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=8
+37.844 turn=16 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=8 | s1 k3 y=0 h=3412 v=1520 f=200d1 to=0 txt=1218 age=0
+37.893 turn=16 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=9 | s1 k3 y=1520 h=3412 v=2885 f=200d1 to=0 txt=1218 age=1
+37.926 turn=17 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=9 | s1 k3 y=4405 h=3412 v=4250 f=200d1 to=0 txt=1218 age=1
+37.953 turn=17 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=10 | s1 k3 y=8655 h=3412 v=5615 f=200d1 to=0 txt=1218 age=2
+38.006 turn=18 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=10 | s1 k3 y=14270 h=3412 v=6980 f=200d1 to=0 txt=1218 age=2
+38.040 turn=18 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=11 | s1 k3 y=21250 h=3412 v=8345 f=200d1 to=0 txt=1218 age=3
+38.071 turn=18 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=11 | s1 k3 y=29595 h=3412 v=9710 f=200d1 to=0 txt=1218 age=3
+38.116 turn=19 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=11 | s1 k3 y=39305 h=3412 v=11075 f=200d1 to=0 txt=1218 age=3
+38.150 turn=19 dlg=0 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=50380 h=3412 v=12440 f=200d1 to=0 txt=1218 age=4
+38.180 turn=19 dlg=3 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=58712 h=3412 v=-3494 f=800d1 to=0 txt=1218 age=4
+38.226 turn=19 dlg=3 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=55218 h=3412 v=-2129 f=800d1 to=0 txt=1218 age=4
+38.255 turn=19 dlg=3 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=53089 h=3412 v=-764 f=800d1 to=0 txt=1218 age=4
+38.283 turn=19 dlg=3 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=52325 h=3412 v=601 f=800d1 to=0 txt=1218 age=4
+38.336 turn=19 dlg=3 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=52926 h=3412 v=1966 f=800d1 to=0 txt=1218 age=4
+38.361 turn=19 dlg=3 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=54892 h=3412 v=3331 f=800d1 to=0 txt=1218 age=4
+38.387 turn=19 dlg=3 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=58223 h=3412 v=4696 f=800d1 to=0 txt=1218 age=4
+38.440 turn=19 dlg=2 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=58712 h=3412 v=-469 f=800d1 to=0 txt=1218 age=4
+38.471 turn=19 dlg=2 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=58243 h=3412 v=896 f=800d1 to=0 txt=1218 age=4
+38.500 turn=19 dlg=2 s0 k1 y=62124 h=3412 v=1365 f=c0050 to=0 txt=525 age=12 | s1 k3 y=58712 h=3412 v=1365 f=c00d1 to=0 txt=1218 age=4
