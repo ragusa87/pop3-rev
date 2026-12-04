@@ -1458,4 +1458,5 @@ Logs `mesurements/lightning_level1_r4.log`, `_r5.log`, `_r6.log`.
 - The drawn bolt fell short in every ground-aimed cast from the tip (runs 3-6, 3-4 cells short, over the cliff
   edge at z 7-8); only run 1, aimed at a brave, had the bolt on the target. Likely the shot stops where its
   straight path meets the cliff (not traced). The kill, fire and blast never moved with it.
-- `SAVE/`: only slot "3" (SAVGAM04) read, nothing written by these runs.
+- `SAVE/`: slot "3" (SAVGAM04) untouched by the reloads, but `SAVGAM00.HDR` (campaign header) was rewritten
+  (last at a reload); the pre-session copy is in the session scratchpad.
