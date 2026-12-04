@@ -17,6 +17,42 @@
 - A dialog with auto-open starts growing at the **first touch**, while the icon is still bouncing.
 - Deleting or expiring a slot re-sorts the list; the icons above then fall onto the gap with the same physics.
 
+### Bounce as a function of the impact speed
+Units: 1/65536 of the screen height per frame (1 px at 480 lines = 136.5 units); `G = 1365` (10 px/frame²),
+`e = k/256` (100, 64 or 32 out of 256). The per-frame rule above gives, exactly (integer maths, `>>8` floors):
+
+```text
+impact speed V (the speed on the frame the icon reaches its floor):
+  if V <= G: rest, done (no sound)
+  else (sound 0xE4):
+    U  = floor(V*k/256) - G          upward speed of the first frame after the bounce (<= 0: no visible lift)
+    peak frame  n* = floor(U/G) + 1
+    peak height H  = n*·U - G·n*(n*-1)/2            (above the floor)
+    frames in the air n = ceil(2U/G) + 1             (the landing frame included)
+    next impact V' = (n-1)·G - U                     (= U plus a rounding of 0..G)
+    repeat with V = V'
+fall of a new icon (start y = 0, speed v0 = 1092..1638) onto a floor F:
+  first n with n·v0 + G·n(n-1)/2 >= F;  V = v0 + (n-1)·G   (about sqrt(v0² + 2·G·F))
+```
+
+Continuous approximation: `V' ≈ e·V - G/2`, so `V_i + c = e^i (V_0 + c)` with `c = G / (2(1 - e))`, and the
+number of bounces is the first `i` with `V_i <= G`. Peak height `≈ U²/(2G) + U/2`.
+
+Checked against the live log: V 13684, k 100 -> U 3980, peak 7845 at frame 3, 7 frames in the air, V' 4210 ->
+U 279, peak 279, 2 frames, V' 1086 <= G: rest. Every logged frame is reproduced.
+
+At 480 lines (px, px/frame, frames; a new icon hits its floor at 78-98 px/frame after 8-10 frames, lower in a
+taller stack):
+
+| Impact | k 100 (narrative, info, worship) | k 64 (alerts) | k 32 (return zoom) |
+|---|---|---|---|
+| 60 px/f | 17 px up, 4 f; then rest | 5 px, 3 f | no lift |
+| 80 px/f | 34 px, 6 f; 1 px, 2 f | 10 px, 3 f | no lift |
+| 100 px/f | 57 px, 7 f; 2 px, 2 f | 20 px, 5 f | 2 px, 2 f |
+| 120 px/f | 88 px, 9 f; 7 px, 3 f | 30 px, 6 f | 5 px, 3 f |
+
+The physics runs per rendered frame: at a higher frame rate everything (fall and bounces) is faster in real time.
+
 ### Live check (2026-12-04, tutorial, `mesurements/message_icons_fall.log`, `scripts/watch_message_slots.py`)
 Frame by frame, the memory log matches the code: the tutorial's first message (narrative, the book-shaped icon)
 starts at y 0 with v 1399, gains 1365 per frame, hits the floor after 10 frames (about 0.3 s at the rig's ~35 fps)
