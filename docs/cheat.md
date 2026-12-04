@@ -631,7 +631,12 @@ drive it end-to-end for a new investigation:
   already focused (one `Return` away from actually loading it), bypassing the unreliable menu
   navigation above entirely and making repeated fresh-level captures deterministic. Still shows the
   Bullfrog/EA legal splash first (any keypress dismisses it).
-- The in-level tutorial (level 1) pauses the simulation turn counter (`0x89D188`, confirmed static
+- Which level is the tutorial: the main menu's Tutorial is level 79 (`levels/levl2079`); campaign level 1 only has
+  scripted help messages of its own. The tutorial's script is **`levels/cpscr057.dat`**, not a `cpscr079` (none
+  shipped): `levl2079.hdr` gives blue no script (byte 99 = 0) and red script 57 (byte 89), and red's script runs the
+  whole tutorial (messages, flybys, totem triggers, the hut steps). Dump it with open-populous
+  `cargo run -p pop3-ai-script --example ai_script_info -- <levels>/cpscr057.dat --source`.
+- The in-level scripted help (level 1) pauses the simulation turn counter (`0x89D188`, confirmed static
   while a modal dialog is up) on scripted checkpoints (e.g. "I've built my reincarnation site..." at
   turn 77 in this session's run) - if a poll looks "stuck," check for a dialog via screenshot before
   assuming the poller is broken.
