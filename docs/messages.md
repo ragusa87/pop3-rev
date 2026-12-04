@@ -54,8 +54,8 @@ slot `+0x1F` (tribe + 1) draws that tribe's colour on the icon (shape not read).
 
 ### Who creates them
 - Level scripts: `CREATE_MSG_NARRATIVE` / `_OBJECTIVE` / `_INFORMATION` (kinds 1 / 2 / 3; text = u16 table
-  `0x5AE310`[operand], 156 entries, not an offset: 78 -> 611), `CREATE_MSG_INFORMATION_ZOOM n x z angle` (`0x491040`:
-  kind 3, zoom target the cell centre `((x & 0xFE) + 1) << 8`, return point = current camera, timeout 3000, flags
+  `0x5AE310`[operand], 156 entries, not an offset: 78 -> 611), `CREATE_MSG_INFORMATION_ZOOM n x z angle`
+  (`0x491040`: kind 3, zoom target the cell centre `((x & 0xFE) + 1) << 8`, return point = current camera, timeout 3000, flags
   0x1000 | 0x2000 | 0x200 | 0x400). All of them, and `OPEN_DIALOG`, are skipped while `0x89C66C` bit 0 is set:
   the `AUTO_MESSAGES OFF` flag (`0x48E6F1`), not the input lock (`0x89C669` bit 0x20000000) - level 1 creates
   its first message while user input is still disabled.
