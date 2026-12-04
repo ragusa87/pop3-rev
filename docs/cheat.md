@@ -1289,3 +1289,43 @@ turns 145 and 2485). Decoded script: own scratch printer over open-populous `pop
 - Careful with Lightning near red's shaman: she dies, and with level 1's reincarnation off every red person dies
   the same turn and the level is won.
 - `SAVE/` unchanged by both runs (backed up and restored anyway).
+
+## Level 1 to Lightning, by xdotool: save "3" (2026-12-04)
+Steps to bring level 1 to "warrior hut unlocked, 4 Lightning charges" and save it in the slot named "3"
+(`SAVE/SAVGAM04.*`, its level file becomes `.L00`). About 7 000 turns (10 min). Cells are (x, z), 512 world units.
+
+**Rig**: `docker compose up -d` (if it exits at once: `--force-recreate`, stale X lock). `launch_game.sh`; on a
+fresh container Wine's first boot pops a "rundll32.exe could not be started" dialog in the root window: click its
+"No" (root (1164, 790)) and the game starts. Game window at root (728, 455): helpers in the session scratchpad
+(not kept) were `shot.sh` (root grab, crop `640x480+728+455`), `click.sh X Y` (window-local: `mousemove`,
+`cursor_resync.py X Y`, 1 px nudge and back, 0.5 s wait, mousedown/up) and `hover.sh` (same, no click), plus the
+new `scripts/pick.py` (cell and thing under the cursor). zsh: pass `"X Y"` pairs with `${=p}`.
+
+1. Splash: Return. The Return also started a new game: Escape skipped the FMV and the star map showed "01". Return.
+2. Escape ends the "Tour d'horizon" flyover; a second Escape opens the pause menu, click "Continuer" (320, 175).
+   A tutorial dialog ("J'ai créé mon haut lieu...") pauses the turn counter: OK at (232, 147). The flyover caption
+   stays until about turn 400.
+3. **Near totem** = the head (5/9) at cell (1.5, 111.5) on blue's island (the other one, (9.5, 123.5), is on the
+   vault island). `cam_focus.py 4 109`: braves stand in front of the stones around (130-280, 290-350), the head is at
+   about (515, 222). Per brave: click it, then click the head's cell. Five braves went (one click missed); praying
+   is person state 10 sub 2/3. The first Land Bridge charge arrived about 40 s later, the second soon after (the
+   big spinning bridge icon over the view); spell 12's byte at `0x96070A + 0x14 + 12` went 0x54 → 0xa4 → 0xf4.
+4. **Shaman to the shore**: `cam_focus.py 6 118` shows the strait (blue island top left, vault island right).
+   Shaman portrait (34, 130) selects her, then click cell (3, 115) at about (290, 212). She stands at (3.6, 115.2),
+   state 19.
+5. **Land Bridge**: spell icon (16, 362), then the vault island's coast, cell (3, 119) at about (470, 230). The
+   bridge rose between (2-5, 115-119) at once.
+6. **Fight the brave**: red's lone brave #1810 stands behind the vault at (127.5, 125.5). `cam_focus.py 2 124`,
+   portrait, click (380, 220) (cell (0, 123)): the shaman walked over the bridge and killed it on her own on the way.
+7. **Pyramid**: portrait, click the vault's door cell (1, 125) at (455, 240). She prays in state 10/2 for about
+   20 s, then the vault sinks and the warrior hut is unlocked.
+8. **Second totem** (Lightning): `cam_focus.py 4 109`, click a praying brave (e.g. at (455, 212)), `cam_focus.py
+   2 124`, click the head's cell (9, 123) at (185, 410). Then portrait, click (185, 410) again. Gotcha: the portrait
+   TOGGLES the selection - clicking it while she is already selected deselects her and the next ground click does
+   nothing. Shaman and brave pray at (9.9, 122.7); Lightning (spell 3) byte 0x22, 0x33, 0x44 every ~190 turns, then
+   both go idle (19/8, 19/9): 4 charges.
+9. **Save**: Escape, "Sauvegarder partie" (320, 235), the row "3" (95, 234), "OK" (320, 353). The cursor then
+   rests on "Quitter la partie": click "Continuer" (320, 175), do not press Return.
+
+State in the save (turn ~7 100): blue shaman at (9.9, 122.7) beside the second head, one brave with her, the land
+bridge blue → vault island, vault gone, red untouched on its island (x 125-12, z 5-16, people around (2-5, 10-14)) with 2 warriors.
