@@ -47,7 +47,93 @@ b[0] = 24
 open(p, "wb").write(b)
 ```
 
-Confirmed working (reported by the user). The rest of this 177-byte file is unexplored.
+Confirmed working (reported by the user).
+
+**The whole file** (`load_config00` 0x49A9D0 / `write_config00` 0x49AD20, list 0x5A9A60): 59 settings back to
+back, no header, no key; a "bit" entry stores the whole flags dword and loading keeps only its bit. It holds
+**no campaign progress**: won/unlocked levels are in `SAVGAM00.HDR` (next section). Offset, size, target,
+default:
+
+```text
+  0  1  0x749cf0  default 0x0  screen_resolution_index
+  1  4  0x89c661 bit 0x2000  default 0x2000
+  5  4  0x89c671 bit 0x10  default 0x0
+  9  4  0x895da4 bit 0x20  default 0x0
+ 13  4  0x895da4 bit 0x40  default 0x0
+ 17  4  0x89c661 bit 0x4  default 0x0
+ 21  2  0x89c6c1  default 0x0  draw_mode
+ 23  1  0x895dac  default 0x0
+ 24  2  0x89c6c3  default 0x0
+ 26  4  0x89c671 bit 0x8  default 0x0
+ 30  4  0x895da4 bit 0x80  default 0x0
+ 34  1  0x89c6ec  default 0x0  vconfig_index_start (zoom preset)
+ 35  4  0x895da4 bit 0x100  default 0x100
+ 39  4  0x895da4 bit 0x200  default 0x200
+ 43  1  0x895db0  default 0x1
+ 44  1  0x895db1  default 0x1
+ 45  4  0x895da4 bit 0x400  default 0x400
+ 49  2  0x895dad  default 0x4  mouse-drag sensitivity
+ 51  1  0x895dd0  default 0x20  bl320_sprite_default_width
+ 52  4  0x895da4 bit 0x800  default 0x0
+ 56  4  0x895da4 bit 0x1000  default 0x1000
+ 60  4  0x895da4 bit 0x2000  default 0x0
+ 64  4  0x895da4 bit 0x4000  default 0x0
+ 68  4  0x895da4 bit 0x8000  default 0x8000
+ 72  4  0x895da4 bit 0x10000  default 0x0
+ 76  4  0x895da4 bit 0x1  default 0x0
+ 80  4  0x89ce45  default 0xfffffce0  z_pos_camera
+ 84  1  0x89ce41  default 0xf  maybe_fog
+ 85  4  0x89ce49  default 0xfffff998
+ 89  1  0x89ce42  default 0x2c
+ 90  1  0x89ce3f  default 0xe
+ 91  1  0x89ce40  default 0x2
+ 92  4  0x89c69d  default 0x6
+ 96  4  0x895da4 bit 0x200000  default 0x0
+100  4  0x895da4 bit 0x10000000  default 0x10000000
+104  1  0x895dbf  default 0x1
+105  1  0x937aaf  default 0xf  sunlight ShadeRange
+106  1  0x937aae  default 0x1c  sunlight ShadeStart
+107  4  0x59bd8c  default 0x5dc
+111  1  0x89d161  default 0xc
+112  1  0x89d162  default 0x14
+113  4  0x89bc6a  default 0x0  language (font_type)
+117  4  0x89bc6e  default 0x14  font index
+121  4  0x895da8 bit 0x400  default 0x400
+125  4  0x895da8 bit 0x800  default 0x800
+129  1  0x895db4  default 0x7f  probably a volume
+130  1  0x895db5  default 0x37  probably a volume
+131  4  0x895da8 bit 0x20000  default 0x20000
+135  4  0x895da8 bit 0x40000  default 0x0
+139  4  0x895da8 bit 0x80000  default 0x0
+143  4  0x895da8 bit 0x100000  default 0x0
+147  4  0x895da8 bit 0x200000  default 0x0
+151  2  0x89d16f  default 0x100
+153  4  0x895da8 bit 0x400000  default 0x0
+157  4  0x895da8 bit 0x800000  default 0x0
+161  4  0x895da8 bit 0x1000000  default 0x0
+165  4  0x895da8 bit 0x2000000  default 0x0
+169  4  0x895da4 bit 0x80000000  default 0x0
+173  4  0x895da8 bit 0x4000000  default 0x0
+```
+
+## Save file: campaign progress (won / unlocked levels)
+
+`SAVE/SAVGAM00.HDR` (5016 bytes) is the running campaign; every `SAVGAMnn.HDR` has the same layout. Level slot
+`i` (= campaign level i+1) has a flags word at file offset `0x60 + i*0xA4`: `0x1` won, `0x4` reached (shown on
+the star map's level strip), `0x2` saved during it. Byte 5014 = current level slot. Loading any save copies its
+header over `SAVGAM00.HDR` at once, so the campaign progress becomes the save's. Full layout and rules:
+open-populous pop3-rev-analysis.md "Campaign progress and the settings file". Unlock up to level N (from the
+code, **not tried live**; back up `SAVE/` first):
+
+```python
+p = ".../SAVE/SAVGAM00.HDR"
+b = bytearray(open(p, "rb").read())
+N = 10
+for i in range(N):
+    o = 0x60 + i * 0xA4
+    b[o] |= 0x1 if i < N - 1 else 0x4
+open(p, "wb").write(b)
+```
 
 ## Hidden developer settings menu (BYRNE cheat + hold O)
 
