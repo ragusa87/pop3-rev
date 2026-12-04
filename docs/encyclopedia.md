@@ -68,12 +68,13 @@ original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), check
 ### Navigation (`0x45EA00`, on a click)
 - **Link in the right (topic) box, then in the left (menu) box**: if the pointer is on a link, push the current topic
   on the history, show the link's topic (or 74 when locked), reset the scroll, play sound 0x6A.
-- **Buttons** (column between the two left boxes and the right box), widget kind byte `+0x0A`:
+- **Buttons** (down the right edge of the top-left box), widget kind byte `+0x0A`:
   - 0 Back: store the current topic at the history cursor, step back one.
   - 1 Forward: step forward one (only after a Back).
   - 2 Home: push the current topic, go to topic 1 (the welcome page, not the main menu).
   - 3 Close: `0x45DB60(-1)`.
-- **Scroll bar** (right edge, kind byte with flag 0x20): up arrow -7 px, down arrow +7 px, thumb draggable. Thumb
+- **Scroll bar** (right edge, kind byte with flag 0x20): the thumb's top cap scrolls -7 px, its bottom cap +7 px,
+  its middle drags. Thumb
   length = track x box height / text height (at least the two arrow heights); text offset =
   (text height - box height) x thumb position / (track - thumb).
 - **History** (`0x749EC0`, methods `0x425140` push, `0x425180` store at cursor, `0x4251E0` back, `0x4251C0`
@@ -92,8 +93,13 @@ original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), check
   inset by one tile.
 
 ### Text
-- Body in the in-game font `f00t4`; hovered link in `f00t11`; title in the resolution-dependent font `0x8928D9`
-  (probably; screenshot: large gold capitals).
+- Fonts: `0x87CBD0`[n] = `data/f00t<n>-0.dat` (f01/f02 for other languages, loader `0x42AD18`). Each laid-out
+  segment keeps its own font index, set by the parser's tag switch (`0x425400`, tags from `0x425D60`):
+  - title `<t>`: byte `0x8928D9`, set by `set_font_sprite_sizes` (`0x42BDE0`) to **f00t3** at 640x480 or more,
+    else f00t4 (f00t3 'A' is 10x19, about twice the body's 6x10);
+  - body, `</t>`, `<b>`, `</b>`: **f00t4** (`0x59BE14`), so bold changes only the colour, not the font;
+  - links (`ency_draw_text` `0x426340`): unlocked f00t10, hovered f00t11 (both f00t4-sized), locked keeps the
+    segment's font.
 - Colours are UI palette entries: body `0x89C6F4`, link `0x89C6F7`, hovered link `0x89C6F6`, locked link
   `0x89C6F5`. Screenshot: body pale yellow, links green, emphasis yellow.
 - Inline pictures `<i N>` are placed in the text flow.
@@ -110,9 +116,31 @@ original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), check
 | 4 | spells, Forge World tools | the spell's panel icon (`0x49DAF0`) |
 | 3 | commands | nothing drawn (the parameter is unused here) |
 
+### Buttons and scroll bar (`0x45E1E0`, `0x45E400`)
+- Sprite ids are read from the hfx bank table (`0x59DF14`, 8 bytes per sprite), not pushed as literals.
+- **Buttons**: four, stacked down the right edge of the top-left box. Cell = 1.5 x hfx 441 (16x19 -> 24x28);
+  x = box right - 1.25 x cell width, first y = box top + cell height / 4, then every 1.25 x cell height.
+
+  | Kind | Button | Icon | Pressed icon |
+  |---|---|---|---|
+  | 0 | Back | 439 | 447 |
+  | 1 | Forward | 440 | 448 |
+  | 2 | Home | 442 (house) | 450 |
+  | 3 | Close | 441 (X) | 449 |
+
+  Icons are dim purple, pressed ones bright cream, centred in the cell. The cell is a 9-slice frame (`0x4A2560`
+  through `0x4A1F50`, order TL T TR L fill R BL B BR): normal 821-829 (`0x5CACC8`), hovered 830-838 (`0x5CACF8`,
+  only when `0x897981` bit 0x4 is set), pressed 839-847 (`0x5CACE0`). Pressed = pointer in the cell with the button
+  held (`0x984681` set, `0x984781` clear). hfx 443-446 (gold copies) are not used here.
+- **Scroll bar**: drawn only when there is a thumb (`0x749E18` != 0), see-through, each sprite drawn twice. No track
+  sprite and no fixed arrows: the thumb is the bar, in three parts - top cap hfx 451 (24x10, up triangle; 453
+  hovered) = the -7 px "up arrow", bottom cap 452 (24x12; 454 hovered) = +7 px, middle 455 (24x1) repeated over every
+  row between the caps = the drag area. Hover = pointer in the rect. Bar width = hfx 451's width.
+
 ### Sound
 Sound 0x6A on every topic change (link, Home, Back, Forward, context open).
 
 ## Open
-- The button and scroll-bar sprite ids (hfx around 439-454) and the exact title font.
+- `0x493210`: when true, text goes through `0x451B40` instead of `0x516D30` (probably a system-font path for
+  multibyte languages).
 - The bottom-left box ratio on screens other than 640x480.
