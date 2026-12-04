@@ -94,6 +94,8 @@ Agents working from this repo analyse the original game and document it. They ne
   slider art, music).
 - `docs/encyclopedia.md`: the in-game Encyclopaedia (book button / F1 / "?" mode): topics = language texts
   983-1070 with a small markup, discovery gating, context topic on open, history, picture box per topic, layout.
+- `docs/messages.md`: message icons (narrative/objective/information/alerts, 32 slots, kinds, `SET_MSG_*` script
+  flags) and the modal message dialog (types OK / OK+Delete / OK+Save+Exit, pause, layout, grow animation).
 - `docs/minimap.md`: panel minimap (flat rotating map texture, dots, view marker, clicks) and the full-screen planet view (icons, fight marker, watchtower discs, visibility rules).
 - `docs/cheat.md`: narrative log of live-memory sessions (blast pushes, damage constants, etc.), not a catalog.
 - `docs/weanetr-dll.md`: import catalog for `weanetr.dll`, the exe's external multiplayer-networking library
