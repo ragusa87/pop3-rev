@@ -155,7 +155,8 @@ star map, else page 0". Page 0: `0x4C3730`. Page 16: `0x458710` (= Continue). 5,
 - **New Game** (`0x4C3520`): `0x895DAA` bit 0x40 is the "tutorial already offered" flag. Clear -> page 2. Set ->
   `start_campaign` (`0x4C3340`): plays the intro movie for the language `0x89BC6A` (p3intro1/2/3, `p3introj`,
   `p3introc`; 11 cases), resets the campaign save header (`0x426B60(0)`), then switches to mode 10 (star map).
-- **Tutorial** (`0x4C5A40`): sets the tutorial level up (`0x4B1E10`), mode 2.
+- **Tutorial** (`0x4C5A40`): sets the tutorial level up (`0x4B1E10`: level 79 = `levels/levl2079`, the only
+  tutorial; sets the "tutorial offered" bit `0x895DAA` 0x40 and the tutorial flag `0x89C665` 0x4000000), mode 2.
 - **Rolling Demo** (`0x4C5A80`): mode 2 with the replay flag (`0x89C665` |= 0x80000) and starts playback
   (`0x4B36E0`). At its end the front end comes back and, if looping, starts the next one.
 - **Credits** (`0x4C5AF0`): mode 12 (`0x4A9380` / `0x4A99D0` read `data\credits.txt`).
