@@ -1355,11 +1355,11 @@ in `docs/commands.tsv` (`ui_cmd` rows `0x6e`/`0x6f`, `0x71`-`0x78`; `tribe_cmd` 
   - a quick follow-up (read their own `switchD_0043e922` case bodies, confirm they're structurally identical to
     0x53 with a different type filter) would close this out completely, along with the 2 further jump-table slots
     (indices 4/5) `0x450F30`'s own body wasn't fully read for.
-- **Candidate, not confirmed: `ui_cmd 0x72`/`0x73` as a HUD-panel-open/close (tab-switch) pair** - `0x72` sets two
+- **RESOLVED 2026-11-27, refuted (`commands.tsv`): `ui_cmd 0x72`/`0x73` are the right-click query press/release.** Was: **Candidate, not confirmed: `ui_cmd 0x72`/`0x73` as a HUD-panel-open/close (tab-switch) pair** - `0x72` sets two
   UI-mode bits together, `0x73` clears one of them alone, with no unit/position resolution at all in either case
   - structurally exactly what a panel-open/tab-switch control should look like, but not checked against a live
   keybind or specific panel this session.
-- **Candidate, NOT confirmed: `ui_cmd 0x77`/`0x78` as building/construction-type selection** - reads a
+- **RESOLVED 2026-11-27 (`commands.tsv`): `ui_cmd 0x77`/`0x78` place the held building plan (0x78 keeps holding it).** Was: **Candidate, NOT confirmed: `ui_cmd 0x77`/`0x78` as building/construction-type selection** - reads a
   "currently selected type" byte into a per-type property table and branches on whether that type is literal
   `0x11`(17); the shared cell-occupant gate `0x4B98F0` (already known from patrol points) is also called here.
   Plausibly related to the user's "dispatch to building/vehicle" HUD description, but the branch actually
@@ -1430,7 +1430,7 @@ disguise icon row) one at a time. Full detail: `docs/commands.tsv` (`tribe_cmd` 
   convenience feature that happens to also live on the spell icon) is unresolved from static analysis -
   **a live session watching `tribe+0x9E9`/`+0xC25`/the per-spell blocked bitmask while clicking a spell icon
   with each mouse button is the concrete next step, not another static re-read.**
-- **Clarified, not confirmed: the building tab's `ui_cmd 0x77`/`0x78` (already a "candidate" from the prior
+- **RESOLVED 2026-11-27, see `commands.tsv` (place the held building plan).** Was: **Clarified, not confirmed: the building tab's `ui_cmd 0x77`/`0x78` (already a "candidate" from the prior
   session) is a building/construction-TYPE validity check, NOT the user's described Shift+click worker-dispatch
   action.** Read both of its branches fully: the non-17 branch validates whether the clicked cell is either an
   existing matching occupant or an empty site already marked by a construction-placeholder object (`0x4BA640`);
@@ -1816,7 +1816,9 @@ sets) is still unlocated. Reservoir callers: shaman death and mana discoveries (
 view are separate renderers. The icons, the watchtower disc and the fight marker are on the planet view; the fight
 swords also show on the minimap. Left open: the live checks and the unknown flags listed in minimap.md "Open".
 
-Not traced yet. The panel's top globe is drawn by its own path, separate from the 3D view. To chase:
+The list below is the original 2026-11-28 to-do, kept as a record: icons, fight marker, watchtower disc (radius
+`tower_detection_radius` x 512, same as the sentry scan) and fog rules are all in `docs/minimap.md`; only its "Open"
+section is still open. Original to-do:
 - **Map icons**: things are drawn as their own small icons, not their world sprites. `hfx0-0.dat` 115-150 (huts by
   rooms and people inside, training huts, totems, prison, boats/balloons per tribe colour) and 59 (fight marker) are
   the candidate set (sprites.md). Find the draw loop that picks them: grep `dis.txt` for these literal ids (0x73-0x96,
