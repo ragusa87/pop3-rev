@@ -2,7 +2,7 @@
 
 Logs, every simulation turn:
 - persons (class 1): a line whenever state, sub-state, type, tribe, life, carried wood (+0x78), flags +0xC,
-  +0x70 timer bucket, draw object (+0x33) or BLOWN-ness change; and EVERY turn while airborne (BLOWN bit
+  draw object (+0x33 u16, = VSTART x 8 for persons) or BLOWN-ness change; and EVERY turn while airborne (BLOWN bit
   +0xC 0x80000, or more than 64 above its cell's corner height) with pos/height/velocity +0x49/+0x4B/+0x4D.
 - buildings (class 2) and wood-stock companions (class 9): state, sub-state, stage +0x78, stock +0x96, draw class.
 - every other non-tree thing (effects 7, scenery 5 non-tree, shots 8, ...): born / died / state change, with
@@ -99,11 +99,12 @@ def main():
                     life = struct.unpack_from("<h", b, 0x6E)[0]
                     g = ground(cells, x, z)
                     air = bool(flags & BLOWN) or h > g + 64
-                    key = (typ, tribe, st, sub, life, b[0x78], flags, b[0x33], air)
+                    obj = struct.unpack_from("<H", b, 0x33)[0]
+                    key = (typ, tribe, st, sub, life, b[0x78], flags, obj, air)
                     now[i] = key
                     if prev.get(i) != key or air:
                         print(f"{turn} P#{i} t{typ} tr{tribe} st {st}/{sub} life {life} wood {b[0x78]} fl {flags:#x} "
-                              f"obj {b[0x33]} pos ({x},{z}) h {h} g {g} vel {vel} t70 {struct.unpack_from('<h', b, 0x70)[0]}"
+                              f"obj {obj} vstart {obj / 8:g} pos ({x},{z}) h {h} g {g} vel {vel} t70 {struct.unpack_from('<h', b, 0x70)[0]}"
                               f"{' AIR' if air else ''}", file=out)
                 elif cls in (2, 9):
                     key = (typ, st, sub, b[0x78], struct.unpack_from("<h", b, 0x96)[0], b[0x3A], b[0x2F])
