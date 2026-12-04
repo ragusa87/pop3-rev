@@ -1712,6 +1712,13 @@ documented main-menu reset routine, then touches the same per-tribe `0x59DF10` t
 `0x4C3340`'s own shared tail sets to `1` on a successful load) - **no in-game entry found in this second sample
 either, raising confidence this whole table really is the pre-game flow's own, not a mixed table.**
 
+**Resolved (2026-12-04, `docs/frontend-navigation.md`)**: the table is the front end's action-button array, at
+`0x5D7C70` in this build (`0x5D6684` was a mis-mapped address), one of 13 per-type widget arrays walked through the
+page table `0x5D9C98` by `0x45AE30`/`0x45B460`/`0x45B6E0` (its reader, lead 1 above). Entry 0 is "New Game", and
+`0x895DAA` bit 0x40 is the "tutorial already offered" flag (clear -> first-run Tutorial prompt page 2), not a
+modifier key. `0x4C3340` pushes FMV paths (`FMV\p3intro*.tgq`, picked by language) to the movie player
+`0x49CC80`. Nothing here is an in-game HUD modifier: the Ctrl/Shift question stays open.
+
 **Also chased the writer side of `0x49E650`'s own "two disjoint pairs" discriminator bytes this session (the
 concrete next step that function's own `functions.tsv` row already named) - still unresolved, but reframed.**
 An exhaustive grep (both absolute-address and `[reg+literal]` forms) found all 8 bytes read 14-18 times each,

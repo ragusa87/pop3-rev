@@ -1,0 +1,135 @@
+# Front-end menus, part 2: rendering and sound (specific to the original)
+
+How the original menus look and sound: background, palette tables, fonts, shadow, highlight, cursor, widget art,
+music. The navigation logic (pages, items, focus, keys) is in `frontend-navigation.md`; nothing here changes
+behaviour, so a reimplementation can swap all of it for its own look.
+
+Static analysis of `D3DPOPTB.EXE` plus the `data/fenew/` files (PSFB sprite banks, see `CONTEXT.md` section 6).
+The front end runs at 640x480, 8-bit palette. W/H below = screen size.
+
+## Frame composition (`draw_main_menu` `0x459100`)
+Back to front:
+1. Copy the static 640x480 background (no animation, no scrolling).
+2. Widgets (`fe_draw_page` `0x45B6E0`): list/edit boxes and slider tracks are drawn now; **every text is only queued**.
+3. Shadow pass (`render_menu_text` `0x4FE070`): every queued text with the shadow flag, drawn with its shadow font.
+4. Logo shadow (`felgsd*`), same light rule as text shadows.
+5. Cursor glow (`fecursor`), mouse mode only.
+6. Main text pass (`0x4FDBC0`): the queued texts in their own font colours.
+7. Logo (`felgsp*`), opaque, centred at x = W/2, centre y = 60; except in Japanese, its second sprite (an 11x6 mark)
+   right after it.
+
+The pause and star-map menus (pages 16/21) are drawn by the same code over the running 3D view instead of the
+background, with two differences: sliders use `igmslidr.spr` drawn opaque, and text brightness pulses from a sine
+table (`0x5DDDE8`, phase `0x5D5DD8` advanced by 1000/fps).
+
+## Background and palette tables
+- Table `0x5D71F0`: 12 slots of 16 bytes `{febackgN, fepalN, fefadeN, feghostN}`; only sets 0 and 1 ship.
+  `load_fe(n)` (`0x459940`) loads all four:
+  - `febackgN.dat`: raw 640x480 8-bit image.
+  - `fepalN.dat`: 256 x 4 bytes (RGB + pad). Set 0 also takes the Windows reserved colours 0-9 and 246-255 from the
+    system palette.
+  - `fefadeN.dat`: 64 rows x 256: `out = fade[level][dest]`. Row 32 = unchanged, row 0 about 38 % brightness,
+    row 63 about 228 %. Sprites drawn "through fade" hold light levels, not colours.
+  - `feghostN.dat`: 256 x 256: `out = ghost[src][dest]`, about a 50/50 mix: the see-through boxes and slider track.
+- Which set: set 1 for the start-up splash (page 20, also loaded on the first front-end entry), set 0 for the menus
+  (loaded when the splash ends, and directly when the game was started from a multiplayer lobby). Not random, not
+  per page.
+- No fade between pages: a page switch is instant. Fades only happen around movies (`play_fmv`).
+- `febackgc.dat` replaces set 1's image for Japanese under flag `0x59D124` (not in this install, flag not identified).
+
+## Fonts
+- Font table `0x5D5B08` (48-byte records, loaded by `init_font_array` `0x4FD7C0`): file per code page (WE default,
+  EE for language 7, RU for 8), a linked shadow font, max glyph size.
+
+| Index | File | Role |
+|---|---|---|
+| 0 | `feft15` | small font, a one-colour mask recoloured per text |
+| 1 / 6 | `feft20` / `feft33` | **idle** text: dark olive |
+| 2 / 7 | `fehi20` / `fehi33` | **highlighted** text: near white / pale yellow |
+| 3 / 8 | `felo20` / `felo33` | **plain label** colour: orange-gold (not "disabled") |
+| 4 / 9 | `feti20` / `feti33` | **titles**: flat gold |
+| 5 / 10 | `fesd20` / `fesd33` | shadow maps (blurred darkening levels 0-31) |
+| 11 | `fett` | small 9-12 px font, not used by menu widgets |
+
+- Chinese/Japanese (languages 9-11) use system bitmap fonts (`font12j`/`16j`/`24j.fon`, `gbfnt`, `b5fnt`) instead:
+  12/16 px for the small font, 16 px for the 20 set, 24 px for the 33 set.
+- The widget's size field (`+20`) is a style index into `0x5D5D78` (24-byte rows `{idle, hi, lo, title, shadow}`):
+  0 = `feft15` for every state, 1 = the 20 px set, 2 = the 33 px set. Almost every item uses 2; the dense
+  multiplayer lobby (page 8) and a few multiplayer boxes use 1.
+- Each file holds 224 glyphs for characters 0x20-0xFF (glyph = char - 0x20). 33 set: widths 1-29, heights 27-30;
+  20 set: heights 18-21; `feft15`: height 15.
+- Text width = sum of glyph widths, no extra spacing; height = tallest glyph.
+- Placement: `px = (x_fraction * W) >> 16`, then the anchor adds 0, W/2 or W-1; the text is then left-, centre- or
+  right-aligned on that point. Same vertically with H. Labels wrap inside a 640 px box.
+
+## Which colour a text gets (`0x4FE4B0`, flags)
+First match wins:
+1. flag 0x02 -> highlighted font; 0x04 -> title font; 0x08 -> label (lo) font.
+2. mouse mode, flag 0x10, mouse inside the text's box (and no slider drag) -> **highlighted**.
+3. keyboard mode, flag 0x20 -> **highlighted**, and the light moves to the text's centre.
+4. otherwise the idle font. Flag 0x01 adds the shadow.
+
+What widgets pass:
+- Buttons, cycles, toggles: 0x11 (shadow + hover-highlight), 0x31 when keyboard-focused. A disabled cycle/toggle:
+  0x09 (label colour, never highlights).
+- Labels: shadow + label colour; record `+18`: 1 highlighted, 2 label, 3 title.
+- Text box: always highlighted while being edited.
+
+So: **idle items are dark olive, the hovered (mouse) or focused (keyboard) item turns near-white**. There is no glow
+sprite behind items and no pulse in the front end.
+
+## The shadow and the light
+- Every shadowed glyph has a matching shadow glyph (`sd` font) drawn **through the fade table** (it darkens what is
+  under it) at the glyph position pushed **away from a light point** by 1/32 of the distance, per axis:
+  `shadow_pos = glyph_pos - ((light - glyph_centre) >> 5)` (arithmetic shift, per glyph).
+- The light is the mouse position (previous frame) in mouse mode, or the centre of the keyboard-focused item in
+  keyboard mode (`0xA69070/74`). Moving the mouse therefore makes all shadows swing around the cursor, longer for
+  texts far from it (a text 320 px away gets a 10 px shadow).
+- The logo shadow (`felgsd*`) follows the same rule.
+- The shadow does not depend on the item being highlighted: highlighting only changes the glyph colour.
+
+## Cursor
+- The pointer is `fepointe.spr` (26x27 arrow), set as the hardware cursor (`0x4FCA00`, hotspot 0,0 = tip). It is
+  shown in mouse mode and hidden in keyboard mode.
+- Under it, `fecursor.spr` (8 frames of 128x128, light levels 32-63) is drawn centred on the mouse through the fade
+  table: a brightening lightning-spark glow on the background, 100 ms per frame, looping. Drawn over boxes and under
+  the text. Mouse mode only.
+
+## Widget art
+- **Boxes** (list boxes, tables, text boxes, selectors): `feboxes.spr` tiles 0-10 (16x16), a whole-tile 9-slice
+  drawn see-through via the ghost table (`0x459580`, size `0x459420`, padding 6): top-left 1, top edge alternating 3
+  and 2, top-right 4, left 10, fill 0, right 5, bottom-left 6, bottom edge alternating 8 and 7, bottom-right 9.
+  Tiles 11-27 are not referenced in the traced code.
+- **Slider**: `feslider.spr` = track 308x19 (see-through), knob 23x22, highlighted knob 23x22.
+  `knob_x = track_x + ((track_w - knob_w) * value) >> 16`. Highlighted knob when hovered or focused; while dragged it
+  is also drawn 1 px right and down (pressed).
+- **Cycle and toggle**: one text, `"<Label> : <Value>"`. Toggle values by record `+2C`: 1 Yes/No (texts 0xEB/0xEC),
+  2 On/Off (0xE9/0xEA), 3 High/Low (0x109/0x10A).
+- **Text box caret**: `_` after the text, blinking every 250 ms.
+- **Options tabs**: the active tab is a title-style label instead of a button (`frontend-navigation.md`).
+- Leftover files never referenced by the exe: `Feglowsp.spr`, `Feboxsp.spr`, `Felgsp1.spr`, `Felgsd1.spr`.
+
+## Logo
+`felgsp<lang>.spr` (sprite 0 = logo, sprite 1 = 11x6 mark) with its shadow `felgsd<lang>.spr`; language picks en
+(also the default), fr, sp, tc, ch, ja (`0x459CCC`). English logo 279x101, shadow 294x111.
+
+## Sound and music
+- No hover, click or back sound in the menus: the only sound played by front-end code is `0xE0` (a player joined a
+  multiplayer slot, `0x457E90`). The table's `selectfe` (`0x66`) is never played (orphan, `sound.tsv`).
+- Music: the `idea11` drone whenever the mode is 7 (`music_start` `0x48B500`, `audio.md`). Restarted on front-end
+  init; stopped by movies (`play_fmv`) and when a game starts.
+
+## Asset list (`data/fenew/`)
+| File | Sprites | Size | Pixels |
+|---|---|---|---|
+| `fecursor.spr` | 8 | 128x128 | light levels (fade) |
+| `Fepointe.spr` | 1 | 26x27 | palette |
+| `Feboxes.spr` | 28 | 0-10 16x16, 11-18 16x12, 19-27 4x4 | palette, ghost-blended |
+| `feslider.spr` / `igmslidr.spr` | 3 | 308x19, 23x22, 23x22 | palette (igm: game colours) |
+| `felgsp*.spr` / `FELGsd*.spr` | 2 / 1 | logo + mark / shadow | palette / darkening 0-30 |
+| `Feft/Fehi/Felo/Feti/FEsd 33,20 *.spr` | 224 | see Fonts | palette / darkening |
+| `Feft15*.spr`, `Fett*.spr` | 224 | h 15 / h 9-12 | mask / palette |
+| `febackg0/1.dat`, `fepal0/1.dat`, `fefade0/1.dat`, `feghost0/1.dat` | - | 640x480 / 1 KB / 16 KB / 64 KB | |
+
+## Live checks
+See below; filled from the live capture session.

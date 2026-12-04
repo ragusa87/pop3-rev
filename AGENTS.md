@@ -87,6 +87,11 @@ Agents working from this repo analyse the original game and document it. They ne
   certainly have further unlabeled switches past these; the `grep "switchD_<addr>"` trick remains the way to find
   the next one's raw case ids for free instead of hand-decoding a jump table.
 - `docs/panel.md`: in-game side panel - GUI panel/widget tables, 9-slice drawer, every element mapped to its draw function and `hfx0-0.dat` sprites.
+- `docs/frontend-navigation.md`: front-end menus, logic only - the 22-page table, 13 widget types and their record
+  layouts, the full menu tree (main, options tabs, load/save, pause and star-map menus, multiplayer), focus/keys/mouse
+  rules, what each item does. `docs/frontend-rendering.md`: the original's look and sound for the same menus
+  (background/palette/fade/ghost tables, fonts and colour states, light-following text shadow, cursor glow, box and
+  slider art, music).
 - `docs/minimap.md`: panel minimap (flat rotating map texture, dots, view marker, clicks) and the full-screen planet view (icons, fight marker, watchtower discs, visibility rules).
 - `docs/cheat.md`: narrative log of live-memory sessions (blast pushes, damage constants, etc.), not a catalog.
 - `docs/weanetr-dll.md`: import catalog for `weanetr.dll`, the exe's external multiplayer-networking library
