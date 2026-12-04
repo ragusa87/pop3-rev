@@ -918,7 +918,12 @@ suppresses staged-flags bit 0x80 (plausibly queue-vs-replace) - which real butto
 which is the one piece still unconfirmed; (d) 0x5c/0x5d/0x5e are ring slots 5-7, nothing more.
 **Still genuinely open**: the 0x7e/0x7f input binding above; `0x4380F0`'s per-code jump table
 (armed codes 1-0x22, each with its own validation case - a map of every pointer-action the HUD can
-arm, worth a dedicated sweep). **The player arson question is now SETTLED (same 2026-11-12 session)
+arm, worth a dedicated sweep). **OVERTURNED 2026-12-04 (static, prompted by the user: "you order an attack and it puts it on fire"): the player
+DOES arm arson.** `0x437750` gives kind 0xF instead of attack 0x13 when only spies are selected and the pointer is
+on a complete building that isn't the player's, and kind 0xD instead of 7 on an ignitable tree (`functions.tsv`
+rows `0x437750`/`0x437010`/`0x4380f0`/`0x439d30`/`0x439a00`). A mixed selection, or an enemy building under
+construction, still gives kind 0x13, so spies chop like the rest (the chop pose of commit 2996c7e). Live check
+left: spies only, click an enemy hut, watch `0x895EA0` = 0xF. Superseded text: **The player arson question is now SETTLED (same 2026-11-12 session)
 as "not player-reachable"**: the order-kind flags table's per-kind selected-type masks
 (`0x5a7dc4 + kind*22`, `1 << person type`) mark kinds 0xD/0xE/0xF/0x10 as a spy-only block, but
 `0x437750`'s hardcoded candidate list only ever offers 0x10 (disguise) - 0xF (building arson) and
