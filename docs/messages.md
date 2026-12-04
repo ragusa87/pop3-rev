@@ -40,13 +40,25 @@ the oldest deletable one goes. Sound 0xE3 plays. `0x430E40(slot, text)` attaches
 | 7 | Return Zoom (960: "zoom back to your previous location") | 100 | - | 0x28C1 |
 | 9 | Battle Alert variant | 250 | 8 | 0x29C1 |
 
-Other record fields: icon sprite ids (narrative 171, objective 175, information 174, battle 176...), icon size, a
-tribe-colour variant byte for alerts.
+Other record fields: icon size; `+0x0C` a character and `+0x0D` (dword) the icon picture mode read by
+`draw_message_icon` `0x49F9C0`: 3 = sprite `+0x11` normal / `+0x13` pressed (171 narrative, 175 objective, 174
+information, 172 worship, 176 / 179 / 178 the three battle alerts), 2 = the slot's spell icon (spell record
+`+0x10`/`+0x14`; spell cast alert), 1 = the character `+0x0C` ("R", return zoom) in the panel font; `+0x15` the
+tooltip text (954-960); `+0x17` the battle variant; `+0x18` flags (0x40 has a zoom position, 0x80 accepts a
+timeout).
+
+### Icon drawing (`0x49F9C0`, per slot, from `messages_frame`)
+Small-button 9-slice frame (hfx 1005-1013 normal, 1014-1022 pressed: slot flag 0x2, or its dialog open or
+growing), the picture above centred on it; slot flag 0x20 (has a zoom target) adds hfx 177 near the right edge;
+slot `+0x1F` (tribe + 1) draws that tribe's colour on the icon (shape not read).
 
 ### Who creates them
-- Level scripts: `CREATE_MSG_NARRATIVE` / `_OBJECTIVE` / `_INFORMATION` (kinds 1 / 2 / 3; the operand indexes the
-  text table `0x5AE310`), `CREATE_MSG_INFORMATION_ZOOM` (with a position). Ignored while user input is disabled
-  (`DISABLE_USER_INPUTS`).
+- Level scripts: `CREATE_MSG_NARRATIVE` / `_OBJECTIVE` / `_INFORMATION` (kinds 1 / 2 / 3; text = u16 table
+  `0x5AE310`[operand], 156 entries, not an offset: 78 -> 611), `CREATE_MSG_INFORMATION_ZOOM n x z angle` (`0x491040`:
+  kind 3, zoom target the cell centre `((x & 0xFE) + 1) << 8`, return point = current camera, timeout 3000, flags
+  0x1000 | 0x2000 | 0x200 | 0x400). All of them, and `OPEN_DIALOG`, are skipped while `0x89C66C` bit 0 is set:
+  the `AUTO_MESSAGES OFF` flag (`0x48E6F1`), not the input lock (`0x89C669` bit 0x20000000) - level 1 creates
+  its first message while user input is still disabled.
 - Options applied to the message just created (script opcodes 1179-1189, each a flag on the slot):
 
 | Opcode | Flag | Effect |
