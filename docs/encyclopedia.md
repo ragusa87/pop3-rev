@@ -60,7 +60,8 @@ original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), check
      `0x45DB50`).
   The context topic is pushed on the history like a link click.
 - Open also saves the selected spell and a panel field, raises UI event 0x11 and, in single-player
-  (`0x89C661` bits 0x2/0x8 clear), sends `tribe_cmd 0x1D` (effect not traced; most likely the pause - to check live).
+  (`0x89C661` bits 0x2/0x8 clear), sends `tribe_cmd 0x1D`, which **pauses the game** (user-confirmed live: paused in single-player, not in
+  multiplayer).
   Close restores them and sends `tribe_cmd 0x1D` again when `0x89C661` bit 0x2 is set.
 - The same window is what the panel's "?" query mode opens (`panel.md`).
 
@@ -113,6 +114,5 @@ original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), check
 Sound 0x6A on every topic change (link, Home, Back, Forward, context open).
 
 ## Open
-- `tribe_cmd 0x1D` on open/close: does the game pause? (The screenshot shows the panel and the world behind it.)
 - The button and scroll-bar sprite ids (hfx around 439-454) and the exact title font.
 - The bottom-left box ratio on screens other than 640x480.
