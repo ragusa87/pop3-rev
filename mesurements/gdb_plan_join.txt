@@ -1,0 +1,73 @@
+thing 1532 rec 0x92335c watch 0x923368 now 0
+[New LWP 439 (id 2)]
+[New LWP 355 (id 3)]
+[New LWP 350 (id 4)]
+[New LWP 349 (id 5)]
+[New LWP 348 (id 6)]
+[New LWP 343 (id 7)]
+[New LWP 341 (id 8)]
+[New LWP 340 (id 9)]
+[New LWP 339 (id 10)]
+[New LWP 338 (id 11)]
+[New LWP 337 (id 12)]
+[New LWP 336 (id 13)]
+[New LWP 335 (id 14)]
+[New LWP 334 (id 15)]
+[New LWP 333 (id 16)]
+[New LWP 332 (id 17)]
+[New LWP 331 (id 18)]
+[New LWP 330 (id 19)]
+[New LWP 329 (id 20)]
+[New LWP 328 (id 21)]
+[New LWP 327 (id 22)]
+[New LWP 326 (id 23)]
+[New LWP 325 (id 24)]
+[New LWP 324 (id 25)]
+[New LWP 323 (id 26)]
+[New LWP 322 (id 27)]
+[New LWP 321 (id 28)]
+[New LWP 320 (id 29)]
+[New LWP 319 (id 30)]
+[New LWP 318 (id 31)]
+[New LWP 317 (id 32)]
+[New LWP 316 (id 33)]
+[New LWP 315 (id 34)]
+[New LWP 314 (id 35)]
+[New LWP 313 (id 36)]
+[New LWP 312 (id 37)]
+[New LWP 311 (id 38)]
+[New LWP 310 (id 39)]
+[New LWP 309 (id 40)]
+
+warning: Selected architecture i386:x86-64 is not compatible with reported target architecture i386
+
+warning: Architecture rejected target-supplied description
+[Switching to thread 1 (LWP 268)]
+0x000000007bb0b56b in ?? ()
+Hardware watchpoint 1: *(unsigned char*)0x923368
+
+Thread 1 "D3DPOPTB.EXE" hit Hardware watchpoint 1: *(unsigned char*)0x923368
+
+Old value = 128 '\200'
+New value = 144 '\220'
+0x000000000043b4d3 in ?? ()
+$1 = 0x43b4d3
+0x26fc70:	0x00000000	0x008fbb44	0x0092335c	0x00000100
+0x26fc80:	0xcef80100	0xcef80274	0x004d9dd9	0x0092335c
+0x26fc90:	0x008fbb44	0x00000000	0x00000001	0x0092335c
+0x26fca0:	0x00000000	0x014d43ac	0xd206cef8	0x008fbb44
+0x26fcb0:	0x0092335c	0x004d3b4d	0x0092335c	0x00000001
+0x26fcc0:	0x0092335c	0x00000000	0x0092fc09	0x009239a7
+#0  0x000000000043b4d3 in ?? ()
+#1  0x008fbb4400000000 in ?? ()
+#2  0x000001000092335c in ?? ()
+#3  0xcef80274cef80100 in ?? ()
+#4  0x0092335c004d9dd9 in ?? ()
+#5  0x00000000008fbb44 in ?? ()
+#6  0x0092335c00000001 in ?? ()
+#7  0x014d43ac00000000 in ?? ()
+#8  0x008fbb44d206cef8 in ?? ()
+#9  0x004d3b4d0092335c in ?? ()
+#10 0x000000010092335c in ?? ()
+#11 0x000000000092335c in ?? ()
+[Inferior 1 (process 268) detached]
