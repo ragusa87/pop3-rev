@@ -3,8 +3,9 @@
 What the menus contain and how you move through them: pages, widgets, focus, keys, mouse, and what each item does.
 How they look and sound (fonts, shadow, highlight, cursor, background, music) is in `frontend-rendering.md`.
 
-Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`). Page ids are confirmed live where `frontend-rendering.md`
-"Live checks" says so. Function rows are in `functions.tsv` (feature_area `frontend`). Item texts are quoted from
+Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), checked live on 2026-12-04: page ids 0, 1, 3, 4, 13, 16, 19
+and 21 read from `0x749CD8` on the matching screens; credits, demo, movies, tutorial and star map leave it at 0
+(they are other modes, not pages). Function rows are in `functions.tsv` (feature_area `frontend`). Item texts are quoted from
 `lang00.dat` (English) by their text number.
 
 ## Where the menus run
@@ -90,7 +91,8 @@ page 0  MAIN (rows re-stacked by its per-frame hook: 140, 170 ... 380 px, step 3
   Quit            ->1
   (bottom-left: version string, 3 numbers, computed text 0x4C3690)
   Esc (no Back button here): back handler 0x4C3730 = star map (mode 10); when 0x89D17C bit 0 or 0x89C667 bit 3
-  is set, it instead starts level 0x89D16E (mode 2) - flags not characterised
+  is set, it instead starts level 0x89D16E (mode 2) when that level number is valid, else does nothing - flags not
+  characterised. Live, on a fresh start, Esc on the main menu did nothing (page stayed 0).
 
 page 1  "Quit?" [0x4BC]          Yes: exit the program  | No ->0 | Back
 page 2  first-run prompt [0x207] Yes: Tutorial | No: start campaign | Back
@@ -103,6 +105,8 @@ page 13 OPTIONS: 4 tabs, Game / Sound / Graphics along the bottom (row 420), Dir
              + Gamma Correction label and slider only when the D3D device reports gamma support
   Direct3D:  Device Selection (selector), Filtering (Off/Bilinear)
   Back
+  (live: the tabs read PARTIE / SON / AFFICHAGE; OPTIONS DIRECT3D appears above them only on AFFICHAGE; Quick
+  Defaults reads "Configuration"; no gamma slider on the rig's device)
 page 16 IN-LEVEL PAUSE MENU (only reached from a level)
   Continue Game   fn: close menu, resume
   Load Game       ->3        \
@@ -112,6 +116,7 @@ page 16 IN-LEVEL PAUSE MENU (only reached from a level)
   Quit Level      ->18       (also hidden when 0x89D17C bit 0 is set)
   Quit Game       ->19
   Back = Continue
+  (live: the tutorial shows the reduced menu; Esc is ignored while a tutorial dialog is open)
 page 17/18/19 "Restart Level?" / "Quit Level?" / "Quit Game?" Yes / No(->16) / Back
 page 21 STAR-MAP MENU: Continue Game, Load Game ->3, Save Game ->14, Quit Game ->19
 

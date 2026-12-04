@@ -131,5 +131,24 @@ sprite behind items and no pulse in the front end.
 | `Feft15*.spr`, `Fett*.spr` | 224 | h 15 / h 9-12 | mask / palette |
 | `febackg0/1.dat`, `fepal0/1.dat`, `fefade0/1.dat`, `feghost0/1.dat` | - | 640x480 / 1 KB / 16 KB / 64 KB | |
 
-## Live checks
-See below; filled from the live capture session.
+## Live checks (2026-12-04, French install, Docker/Wine rig, no audio)
+- Idle items: dark olive glyphs with a soft dark shadow. Hovered item: the same glyphs filled with a vertical
+  near-white to pale-khaki gradient (the `hi` font). Active Options tab: gold with a dark outline, shadow kept.
+- Shadows follow the cursor, offset about (glyph - cursor) / 32 px, computed per glyph (two halves of one word
+  differ): cursor far left -> +7..+10 px in x, far right -> -8..-11 px; 163 px above -> +5 px down, 372 px above ->
+  +11 px. Title and logo shadows move the same way. **The hovered item shows no visible shadow**: the cursor sits on
+  it, so the offset is about 0 and the shadow hides under the glyphs (no separate rule needed).
+- The background never changes (12 frames over 18 s identical); its warm spotlight is painted in the image.
+- Keyboard Up/Down moves the same highlight; the pointer and its glow disappear and the shadows point away from the
+  focused item.
+- Cursor: gold arrowhead pointing up-left with animated white sparks (about 8 frames), same shape over items. It is
+  re-centred to (320,240) after a demo or a game. The level and the star map use a different blue-white arrow.
+- Pages switch with no transition (new page already shown 250 ms after the click).
+- Load list: see-through dark box with a thin light-gold border, small font, rows 20 px apart, selected row white,
+  no hover highlight on rows, no scroll bar with 8 saves.
+- Slider: recessed dark bar, bevelled gold thumb. A click on the track moved the thumb about 72 px toward the click,
+  not to the click point: consistent with the 1/16 step being applied every frame while the button is held (the
+  click test reads "button down", not "pressed") - not confirmed.
+- Credits roll on a near-black background (11,15,11), large pale-gold headings, small gold names. Rolling Demo: a
+  level flyover with a blinking "DÉMO" tag bottom-right and no HUD.
+- Music not checked (audio off in the rig).
