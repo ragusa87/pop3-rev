@@ -1551,3 +1551,30 @@ Logs `mesurements/lightning_level1_r4.log`, `_r5.log`, `_r6.log`.
   straight path meets the cliff (not traced). The kill, fire and blast never moved with it.
 - `SAVE/`: slot "3" (SAVGAM04) untouched by the reloads, but `SAVGAM00.HDR` (campaign header) was rewritten
   (last at a reload); the pre-session copy is in the session scratchpad.
+
+## Preacher converting 3 warriors, tutorial (2026-12-05)
+
+Question: how long does the tutorial's preacher take to convert its 3 warriors, and is the tutorial speeding it up
+(open-populous felt too slow).
+
+**Rig**: Docker, `game/D3DPOPTB.EXE` (sha256 `3a5065c7...`). Main menu "Didacticiel" (mouse click, 320,183). To skip
+straight to the preacher step, poked red's script variable `$1` = 5 (PopScript `$N` of tribe `t` lives at
+`0x9607B2 + 4*(N + 3138*t)`, confirmed by red's init values, e.g. `$29` = 4). That runs the step's own code
+(`$1` 5 -> 6, message 49 = text 564 "This is a Preacher..."), but its `TRIGGER_THING` did not wake the step's units:
+the preacher and warriors stay dormant (state 0, height 0) as targets of trigger 6/6 `#1836` (cell 13.5,32.5).
+`TRIGGER_THING` only ORs bit 0x2 into the trigger's `+0x6D` (`0x4FBF40`), so I did the same on `#1836` by hand: the
+live preacher `#1524` and warriors `#1801/#1829/#1837` appeared at once (preacher cell 16.5,37.5, warriors 5 cells
+south). Preacher selected by click, then a click on a warrior.
+
+**Log** (`mesurements/preach_tutorial.log`, per turn: every class-1 thing's type/tribe/state.sub/+0x70/+0x89/speed):
+- t1863 the preacher stops next to them; t1864 all three enter state 23 with +0x89 = the preacher, timers
+  208 / 187 / 192.
+- Sub-states 1 -> 5 over the next ~15 turns, then 5 until the end.
+- Converted (GONE old id, NEW id same type, tribe 0, same spot, same turn) at t2053 / t2058 / t2074: 189 / 194 / 210
+  turns after the strike = timer + 2. Last one 17.6 s after the preacher arrived.
+
+**Why so fast**: live `0x5AA500` = 200 and `0x5AA504` = 3 - the shipped `levels/constant.dat` sets
+`PREACHEE_CONV_FREQ 200`, `PREACHEE_CONV_CHANCE 3` (the exe's built-in 500 / 5 never apply). And `0x89C668` = 0x4
+(tutorial flag): the first timer is not halved (200 ± 12 instead of 100 ± 6) but the roll always succeeds
+(`0x4D84F0`). Normal play: about 3 rolls, ~500 turns (42 s) per conversion. open-populous `sermon.rs` uses 500 / 250 /
+5 (~2 250 turns). Written up in open-populous pop3-rev-analysis.md "Preacher conversion", combat.md, TODO.md.
