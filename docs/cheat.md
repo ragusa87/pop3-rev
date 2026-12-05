@@ -1643,7 +1643,55 @@ original is short by 0.38 cells too: open-populous's range numbers are right.
 - Design check: from inside the Guard Tower (h 872, band 6: 379/256, +1/3) the range is 6064 against 6014 to the
   last brave #1773, in by 0.1 cell - the "last brave is slightly out of range, use the Guard Tower" message.
 
-**Not done live**: the actual cast. Jumping to the step by poking `$30` works, but the step's braves are dormant
-targets of trigger #1786, itself a target of #1832 (a chain); OR-ing 0x2 into `+0x6D` did not wake them here, and
-the tutorial's own dialogs kept pausing the sim. Next time: play the tutorial up to the step, or find what fires
-#1832. The out-of-range player click path (exact walk-to-cast stop point) is not traced.
+### Second run: the cast itself, live (same day)
+
+**Playing it**: kill the braves in order (marker 10, 11, 12) and the script moves the shaman up for you, so the
+part can be completed from the ground:
+- marker 10 gone, 11 and 12 left -> `MOVE_SHAMAN_TO_MARKER 122` ((24.46,6.10), h 358, range 3300);
+- marker 11 gone too -> `MOVE_SHAMAN_TO_MARKER 123`: she stands at (27.37,9.36), h 566, range 3804 = 7.43 cells,
+  the marker-12 brave at 4012 = 7.84 cells, out by 0.41;
+- click the brave with Blast held: she walks to cast and blasts it into the sea;
+- the last brave (marker 13) is then the Guard Tower lesson (message "slightly out of range").
+
+**Walk-to-cast, per turn** (`mesurements/blast_tutorial_range.log`, `scripts/watch_cast_range.py 2 <ids>`):
+
+| turn | shaman | pos (cells) | h | range | dist to brave | margin |
+|---|---|---|---|---|---|---|
+| 5628 | idle 19/8 | 27.37, 9.36 | 566 | 3804 | 4012 (7.84) | -0.41 |
+| 5638 | 38/0 (click ~10 turns before) | 27.46, 9.45 | 565 | 3804 | 4003 | -0.39 |
+| 5641 | 38/0 | 27.28, 9.79 | 569 | 3816 | 3813 | +0.01 |
+| 5644 | 38/2 | 27.03, 10.08 | 566 | 3804 | 3616 | +0.37 |
+| 5645 | 22 (stop), then cast | 27.00, 10.23 | 558 | 3780 | 3548 (6.93) | +0.45 |
+
+- She does not stop on the range boundary: in range at t5641 but walks 3 more turns, ending 0.45 cell inside,
+  0.9 cell from her start. Height barely changes on this slope (565 -> 558), so the range stays ~7.4 cells.
+- Brave hit at t5657 (shot flight), blown 1.5 cells into the sea, dead (state 3) at t5661. Charges 3 -> 2.
+- Person state 38 is this walk-to-cast (person_states.tsv row corrected).
+
+**Hovered unit = target**: with the cursor on the brave, `0x87CAE2` read (11520,7936), the brave's exact position,
+while `0x87CABE` (the cell `pick.py` prints) read (27,22): the GROUND behind the sprite. `0x46E250` first stores the
+ground cell under the cursor in `0x87CABE`, then, for a hovered thing, overwrites the target point `0x87CAE2` and the
+working cell `0x87CAB8/B9` with the thing's own position and cell. So clicking a unit aims at its feet, never at the
+ground seen behind it; clicking empty ground aims at the exact sub-cell point.
+
+**Fast-forward recipe (the cheats that got there, ~15 min instead of playing the tutorial)**:
+1. Messages Off: `0x89C66C` |= 1 stops the tutorial dialogs pausing the sim (also blocks `MOVE_SHAMAN_TO_MARKER`,
+   clear it before the step that needs it).
+2. **Triggers clone their targets**: a firing trigger (`0x4FB270`) creates a NEW thing per target id (`0x4ED8A0`
+   create, `0x4EDE10` copy, `0x4ED700` init) - the state-0 originals stay as templates. So after firing, look for
+   the new live copy (new id, same cell), e.g. #1786's copy was #1448, the braves #1547/#1648/#1647/#1798.
+   `+0x68` trigger type (0 = proximity within `+0x69` cells, 3 = prayer totem), `+0x6D` bit 0x1 = enabled, bit 0x2
+   = fire now (keep bit 0x1: write 3).
+3. Shaman to the islands: there is no land path from her start; the tutorial uses totems. Pray at obelisk #1656
+   (115.5,20.5) (select her, click it), which clones totem #1804 as #1587 at (118.5,15.5); firing #1587 fires the
+   teleport effect (7/88, effect state 73) -> she lands at (36.6,115.6).
+4. Fire #1832 (16.5,124.5) -> copy #1448 of #1786; fire #1448 -> the 3 island braves; fire #1838 -> marker 13 brave.
+5. `$30` = 6, `$60` = `$62` = 0 (red's script vars, `0x9607B2 + 4*(N+3138)`).
+6. Blast charges: the LOW nibble of `0x96071E + spell + 0x38*tribe` (spell 2 -> `0x960720` = 3);
+   `GIVE_ONE_SHOT` is `0x4C2CD0`, +1 there. The high nibble does nothing for this.
+7. Spells tab locked in the tutorial: `TURN_PANEL_ON 1` only sets widget `0x26` `+0x8` = 1 and `0x27`/`0x28` = 0
+   in the list at `0x68452C` (record `0x71` bytes, start index `0x6842D8`, next `+0x6D`); poke that, then click
+   the tab to redraw.
+8. Kill a brave by life `+0x6E` = 0 (only takes effect while the sim runs - check no dialog is up).
+9. Clicks: `hov.sh`-style move -> `cursor_resync.py X Y` -> 1 px nudge -> wait 0.6 s -> mousedown/up; confirm with
+   `pick.py` before clicking. Return with no dialog open toggles the planet view.
