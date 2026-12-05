@@ -1610,3 +1610,40 @@ south). Preacher selected by click, then a click on a warrior.
    `_CHANCE = 3` lines explain it. Lesson: the exe's static constant table (`consts.txt`) only holds pre-load
    defaults - check `constant.txt` (or a live read) before quoting a tuning number.
 8. Back up `SAVE/` before launching, `docker compose down` after (the tutorial left it unchanged).
+
+## Tutorial Blast range, live (2026-12-05)
+
+Question: in the tutorial's Blast step the shaman is moved up a ridge and must blast the second-last red brave;
+open-populous computes range 7.46 cells against 7.78 to the brave and falls short. Is the original different?
+
+**Scene** (cpscr057 `$30` = 6): four red braves on islands at markers 10-13 = #1776 (16.5,3.5), #1775 (19.5,8.5),
+#1774 (22.5,15.5), #1773 (25.5,23.5). When the first two are gone the script runs `MOVE_SHAMAN_TO_MARKER 123`
+(`0x4F2890`: plain move to the marker cell centre, (27.5,9.5)) on the ridge below blue's Guard Tower #623
+(31.6,13.4, h 872). Marker 122 (24.5,6.5) is used one brave earlier.
+
+**Live reads** (`scripts/blast_range.py`, tutorial at turn 19-831):
+- `SP_W_RANGE_BLAST` 3072 (`levels/constant.dat`; the exe's own default 2048 never applies).
+- `ALT_BAND_0..7_SPELL_INCR` stored as 204/230/256/281/307/332/358/384 = percent × 256 / 100, truncated.
+- Ground corners round marker 123 (cell table `0x8A03E4 + z*0x800 + x*0x10`, height `+0x4`): (27,9) 568, (28,9) 563,
+  (27,10) 568, (28,10) 616; the cell's diagonal flag (`+0x0` bit 0x1) is set, so `calc_point_height` at the centre
+  gives 565.
+
+**Result**: at h 565 the range is 317/256 × 3072 = 3804 = 7.43 cells; #1774 is 3999 = 7.81 cells away. The
+original is short by 0.38 cells too: open-populous's range numbers are right.
+
+**How the original still hits it** (static, same session):
+- The target point is `0x87CAE2`, set by the cursor pick `0x46E250`: the hovered unit's exact position, else the
+  exact ground point under the cursor (`0x473C90`, ray against the cell triangle, not snapped).
+- Clicking the brave is out of range (-2 from `0x4C24F0`, animated out-of-range cursor). The shaman then walks to
+  cast (already seen live with Lightning: refused at 12 cells, she walked 3 closer). Walking down the ridge loses
+  range more slowly than it loses distance: in range about one cell closer ((26.5,9.5) +0.08 cell, (26,10) +0.56,
+  bilinear estimate from the live corners).
+- Or click the ground in front of the brave, within range: the blast hurts within 2 cells on its first turn and
+  pushes within 2.5, so a centre 0.4-0.5 cell short still throws the brave into the sea.
+- Design check: from inside the Guard Tower (h 872, band 6: 379/256, +1/3) the range is 6064 against 6014 to the
+  last brave #1773, in by 0.1 cell - the "last brave is slightly out of range, use the Guard Tower" message.
+
+**Not done live**: the actual cast. Jumping to the step by poking `$30` works, but the step's braves are dormant
+targets of trigger #1786, itself a target of #1832 (a chain); OR-ing 0x2 into `+0x6D` did not wake them here, and
+the tutorial's own dialogs kept pausing the sim. Next time: play the tutorial up to the step, or find what fires
+#1832. The out-of-range player click path (exact walk-to-cast stop point) is not traced.
