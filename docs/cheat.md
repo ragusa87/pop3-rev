@@ -1578,3 +1578,35 @@ south). Preacher selected by click, then a click on a warrior.
 (tutorial flag): the first timer is not halved (200 ± 12 instead of 100 ± 6) but the roll always succeeds
 (`0x4D84F0`). Normal play: about 3 rolls, ~500 turns (42 s) per conversion. open-populous `sermon.rs` uses 500 / 250 /
 5 (~2 250 turns). Written up in open-populous pop3-rev-analysis.md "Preacher conversion", combat.md, TODO.md.
+
+### How this was traced (method, reusable)
+
+1. **Find the step in the script, not by playing.** Dumped the tutorial script (`cpscr057.dat`, see "Which level is
+   the tutorial") with open-populous `ai_script_info --source`, and the English texts by splitting
+   `language/lang00.dat` (UTF-16LE, NUL-separated) and grepping "Preacher": text 564. `CREATE_MSG_INFORMATION n`
+   shows text `n + 515`, so message 49 = 564, which sits in the `$1 == 6` branch: the preacher step is `$1` 5 -> 6.
+2. **Answer "does the tutorial change it" statically first.** The conversion roll (`0x4D83B0`) and the timer setter
+   (`0x4D8300`) both test `0x89C668 & 0x4`; functions.tsv's `setup_tutorial` row already said that bit is the tutorial
+   flag. `grep 0x5aa500 dis.txt` (the setup.sh disassembly) gives every reader of `PREACHEE_CONV_FREQ`: just those
+   two functions.
+3. **Jump to the step by poking a script variable.** The script-variable write primitive `0x48C650` gives the
+   address `0x9607B2 + 4*(var + 3138*tribe)`; dumping red's block right after the tutorial started showed the init
+   values (`$1`=1, `$29`=4, ...), which proved the mapping. Writing `$1` = 5 runs the step's own code on the next
+   16-turn tick.
+4. **When the step's units don't appear, look at the triggers.** `list_things.py` near the expected spot showed the
+   preacher and warriors dormant (state 0, height 0) and trigger things (class 6 type 6) next to them; reading each
+   trigger's 10 target ids at `+0x72` showed which one held them (`#1836`). The script's `TRIGGER_THING` handler
+   (`0x48D983`, calling `0x4FBF40`) only ORs `0x2` into the trigger's `+0x6D`, so writing that bit by hand fired it.
+   (The marker table at `0x89B7A5` is u16 cells, 2x / 2z packed; the operand goes through the field resolver
+   `0x48F350` first, which is why marker "156" did not land on `#1836` - not chased.)
+5. **Log every turn from memory, then act.** Started `scripts/watch_preach.py` before giving the order: it waits for
+   the turn counter `0x89D188` to change and dumps the person fields that matter (state 23, `+0x70` timer, `+0x89`
+   striker, `+0x5F` speed) plus GONE/NEW ids, since a conversion is a new person, not a tribe flip.
+6. **Give the order like a player.** Camera with `cam_focus.py`, screenshot (`import -display :99 ... -crop
+   640x480+728+455`), then for each click: `xdotool mousemove`, `cursor_resync.py X Y`, 1 px nudge, `pick.py` to
+   check the thing under the cursor (preacher `#1524`, then a warrior), wait ~0.5 s, mousedown/up.
+7. **Read the constants live, then find where they come from.** `0x5AA500`/`0x5AA504` read 200 / 3, not the exe's
+   500 / 5; `consts.py` (setup.sh) decodes `levels/constant.dat`, whose `P3CONST_PREACHEE_CONV_FREQ = 200` and
+   `_CHANCE = 3` lines explain it. Lesson: the exe's static constant table (`consts.txt`) only holds pre-load
+   defaults - check `constant.txt` (or a live read) before quoting a tuning number.
+8. Back up `SAVE/` before launching, `docker compose down` after (the tutorial left it unchanged).
