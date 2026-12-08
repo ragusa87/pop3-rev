@@ -1666,6 +1666,11 @@ part can be completed from the ground:
 - She does not stop on the range boundary: in range at t5641 but walks 3 more turns, ending 0.45 cell inside,
   0.9 cell from her start. Height barely changes on this slope (565 -> 558), so the range stays ~7.4 cells.
 - Brave hit at t5657 (shot flight), blown 1.5 cells into the sea, dead (state 3) at t5661. Charges 3 -> 2.
+- **Corrected 2026-12-08** (re-reading the log for the open-populous comparison): the brave dies from the hit, not
+  by drowning: life 891 at t5656, -1 at t5657, because the tutorial flag makes Blast's blast lethal (damage = life
+  + 1, radius 512, vertical 30). It flew (11520,7936) -> (11692,6634), about -382 z per turn for 3 turns, heights
+  174/230/172/0: 2.56 cells, almost straight toward -z (push angle 0x400 when the centre is on the person). State 17
+  t5658-5660, state 3 at t5661. The click turn was not logged: "~10 turns before" t5638 is an estimate.
 - Person state 38 is this walk-to-cast (person_states.tsv row corrected).
 
 **Hovered unit = target**: with the cursor on the brave, `0x87CAE2` read (11520,7936), the brave's exact position,
