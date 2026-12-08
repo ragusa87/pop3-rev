@@ -1812,3 +1812,12 @@ the last ring of a tick is not walked twice. Spec: pop3-rev-analysis.md "Who is 
 against the whole file: ring r = all (dx, dz) with floor(sqrt(dx^2 + dz^2)) == r, ordered by atan2(dx, dz) in
 0..2*pi (clockwise from +z), no exceptions. Person-table arrival bytes (0x5A708E + type*50): shaman 5, every other
 person 12, so move-order arrival tolerance 216 / 440 per axis.
+
+## Alpha table fallback in the rig (2026-12-08)
+In the Wine/Docker rig the game never loads the level's `data/al0-X.dat` alpha table: `data/alpha.dat` in the game
+folder was rewritten at 22:53, the moment level 1 loaded, which only the generated-table fallback (`0x4107F0` ->
+`0x4108B0`) does; the base folder string `0xD05318` stayed empty and the game's cwd is `/work`. The base folder is the
+first word of the command line, cut at the first space, and this install path has spaces. So every alpha colour
+measured live here (the gold whirlwind funnel 210/160/65, the gold tint 2 #E7B33F, near-black blue shield rings) is the
+fallback's, not the original's look (al0-0: tint 2 cream #E5DCD6, funnel brown over land, cyan-grey over sea). To see
+the real look, launch with a quoted or space-free path, or from inside the game folder.
