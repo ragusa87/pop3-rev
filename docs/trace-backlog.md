@@ -138,6 +138,36 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Guard post torches (objects 190-193, tile 92): what lights them.
 - Try d7vk as the Direct3D7 layer under Wine for live checks; write the result either way.
 
+### Untagged guesses a trace would settle
+Items open-populous marks `[guess]`/"untraced"/"not found" without a `[spec]` tag (implementation items that wait on a
+fact first). Same file-heading rule; the todo/plan line has the context.
+
+- ai.md: the original's default `PREF_*_PEOPLE` and other attributes when no script sets them (live: 0 for
+  red on level 1, `SPELL_DELAY` 12; re-check the rest); the walk/circle order of a marker guard group
+  (`GUARD_AT_MARKER`/`GUARD_BETWEEN_MARKERS`/`SET_MARKER_ENTRY`, also tick.md); worker selection and site-search
+  tie-breaking; `constant.dat` key names for `FIGHT_DAMAGE_<P>`, `WOOD_*`, `TREE*_WOOD_*`, the `LIFE_<P>` suffixes.
+- tick.md: formations: slot table and 16-unit pitch, the controller's jitter rhythm, does it advance across the map,
+  the ">= 568 units off slot" drop condition, joining together or one at a time.
+- combat.md: is a "challenge escalation" step needed once the auto-attack filter treats fight/pre-fight alike
+  (`escalate_challenges` is a guess).
+- units.md: invisibility ends on attack only? flicker speed-up near its end; the shield/status colour tables;
+  attack-party spy re-disguise worklist filling; the reveal cursor sprite.
+- spells.md: Angel of Death: `ACCEL`/`TURN_RATE`/`CLIMB_RATE`/`CARRY_SPEED`, throw speed, angel-vs-angel damage
+  (ours a quarter), wear when pulled from a building, victim of a dead angel, panic sparing people inside,
+  firewarriors' reaction, the clearance heights (building 400 / tree 300 / drum tower 250), bank rate 56, wing loop
+  rate, the per-cell map bitmap in the carry look-ahead, the rival-angel scan radius. Whirlwind: the vehicle
+  spin-then-explode code, a bee caught (the bee's side). Who plays `WoodCrack`/`BranchSnap`.
+- buildings.md: reincarnation-site pillar: replaced pillar size, site relocation to a dead shaman's position.
+- wood.md: trees as walking obstacles; the shadow under wood pieces (`hfx0-0.dat` 22?); tree angle field.
+- worship.md: the discovery cinematic's frame rate (ours 30/s), stop of sound 0xCE, panel kept open 4 turns,
+  out-of-view fallback start.
+- ui.md: message dialog font metrics, box rounding, info-window edge tiles 1455-1461 alternation, shrink on
+  OK/Delete, button label text numbers, icon-stack push; panel: count digit font sprites, Commandee toggle icons
+  875-878, Armageddon's place on the single-player Spells page, colour-button tooltip tribe names.
+- art.md: per-effect frame ranges in `hfx0-0.dat` 1090-1600 identified by eye only.
+- plans/planet-globe.md: at the morph's flat end, is the 3D ground still drawn or only the flat globe mesh; how much
+  extra subdivision the globe mesh has near rim and centre.
+
 ## Ghost Army, two items left open after this session's full trace (2026-11-11)
 
 **RESOLVED 2026-11-27** (static): both items. Cast: the generic class-11 pipeline with no per-type branch
