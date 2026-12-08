@@ -1756,3 +1756,13 @@ she stands on a prison at load). Same session, D3D build defaults: sky mode 0x5D
 layers), `level_flags_2` 0x895DA4 = 0xB0809712 so "Sky On" (bit 0x8000) is set (the moving skylens sky is drawn),
 render-block +0x54 (0x88F058) = 1 so the fog "in view" count walks the camera's view quadrilateral, not a disc;
 render-block +0x4 (0x88F008) = 50.
+
+## Blast flight shape, re-read from blast_log4.csv (2026-12-08)
+Asked because open-populous throws people nearly straight up. Re-reading the controlled flat-ground trial: during
+the blast's 3 turns the person's position and velocity do not change; the turn after, it rises by twice its launch
+velocity, then flies normally. Launch vertical fits `2 * 98 * f - 32` (f = (1280 - d) / 1280): d 0 -> rise 328,
+launch 164, vel 132 next turn (units 1827, 1831, both exactly on the blast centre); d 151 -> 280/140/108 (unit
+1829); d 512 -> 168/84/52. Sideways: the old walking velocity (e.g. -54,-54) plus the push, capped 192 per axis
+(-52,-190 after drag). Flight on the centre: about 40 degrees, peak 536 above ground at turn 5, down after about 11
+turns, about 2200 units away. Tutorial brave (vert_k 30): rose 56 = 2 * 28 on its commit turn, a 3-turn hop.
+Written up in pop3-rev-analysis.md "Blast push and flight", "Measured flight".
