@@ -30,7 +30,7 @@ section below already covers the topic, it says so; start there. Strike an item 
   door queue for types 13-16.
 - Steep ground: does the original stop walkers on steep cells at all, and at what slope (tutorial Blast lesson
   shaman walks down a 400-500 edge face). **DONE 2026-12-08**: yes: a quarter-cell whose triangle corner spread exceeds WALK_ALT_DIFF2 384 is non-walkable (route blocked, step refused, a unit standing on one slides down); see pop3-rev-analysis.md "Walkable slope".
-- Follow-up: does map-cell flag 0x4 mark sea cells? If so a person blown out to sea gets no friction and never settles (live: Blast a brave into the sea, watch +0xC bit 0x80000).
+- Follow-up: does map-cell flag 0x4 mark sea cells? If so a person blown out to sea gets no friction and never settles (live: Blast a brave into the sea, watch +0xC bit 0x80000). **DONE 2026-12-08** (live): no cell carries it, sea quarters are walkable; see cheat.md "Sea quarters are walkable".
 - Unidentified anims: stranded pose, wildman death, drowning pose, anim 16 vs tornado.
 - Bored poses: the gate on warrior/firewarrior push-ups.
 

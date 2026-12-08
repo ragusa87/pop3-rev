@@ -1706,3 +1706,10 @@ game until Return). Player tribe 0x89D1C8, sampled with `livemem.py` through `sc
 - It grows by exactly `+0x95D` (last_income, 105 at the end) every 4 turns (turns 301, 306, 308, 313, 316). The
   income gate (0x4ECADD) tests the turn against dword 0x5AA44C, live value 3; that slot is not among the exe's
   named constants, so `constant.dat`'s `MANA_UPDATE_FREQ` 15 never reaches it: income every 4 turns, not 16.
+
+## Sea quarters are walkable, live (2026-12-08)
+Level 1, read once from `/proc/<pid>/mem` (map cells 0x8A03E4, 16 bytes, coast shape = `+0xC` low nibble; walkable
+bitmap 0x96AABA, pointer 0x96AA74 points at it): no cell has `+0` flag bit 0x4 (sea included), and 65 528 of the
+65 536 quarter bits are set, all 62 864 open-sea quarters (shape 1) among them. So 0x5178D0's "flag 0x4" verdict
+never covers the sea, and a person blown into the sea settles there (friction 72) and drowns, rather than drifting
+on until it reaches land.
