@@ -1821,3 +1821,12 @@ first word of the command line, cut at the first space, and this install path ha
 measured live here (the gold whirlwind funnel 210/160/65, the gold tint 2 #E7B33F, near-black blue shield rings) is the
 fallback's, not the original's look (al0-0: tint 2 cream #E5DCD6, funnel brown over land, cyan-grey over sea). To see
 the real look, launch with a quoted or space-free path, or from inside the game folder.
+
+## Cell flags 0x4, 0x80000 and the diagonal bit, live (tutorial, 2026-12-08)
+Tutorial (level 79), cell table read once: 174 cells carry flag 0x4, 1 carries 0x80000, 15153 carry the diagonal
+bit 0x1. The 174 flag-0x4 cells are exactly the non-zero bytes of `levl2079.dat` at offset 65536 (the
+`NoAccessSquares` section of these older-layout files; load_level2 ORs 0x4 into every cell whose byte is non-zero,
+the level clear removes it). Flag 0x80000 is the per-cell blocking-object flag (scenery types with flag +0x16 bit
+0x10: prayer head 9 and an active portal 14). The diagonal bit matched, on every cell, "the corner farthest from the
+4-corner average is (x,z) or (x+1,z+1)"; the opposite-pair hypothesis matched only 14009. Spec: pop3-rev-analysis.md
+"Walkable slope".
