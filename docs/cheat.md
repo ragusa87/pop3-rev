@@ -1713,3 +1713,15 @@ bitmap 0x96AABA, pointer 0x96AA74 points at it): no cell has `+0` flag bit 0x4 (
 65 536 quarter bits are set, all 62 864 open-sea quarters (shape 1) among them. So 0x5178D0's "flag 0x4" verdict
 never covers the sea, and a person blown into the sea settles there (friction 72) and drowns, rather than drifting
 on until it reaches land.
+
+## Shaman reincarnation, live (2026-12-08)
+Level 1, container rig. The player's shaman pointer is tribe +0x89D (0x89DA65 for tribe 0), the reliable signal:
+it goes 0 at death and points at the new shaman when she is reborn. Poked her life (+0x6E) to 0 at turn 18365;
+person state 3 at turn 18366. The "shaman was killed" dialog pauses the turn counter; Return did not close it, a
+mouse click on OK did (`xdotool mousemove 234 188`, `scripts/cursor_resync.py 233 180`, 1 px nudge,
+mousedown/mouseup). Reborn at turn 18834: **468 turns** after state 3, matching the traced spirit chain
+4 + 128 + 3 + 32 + 300 = 467 turns (controller_states.csv state 12), plus the death turn itself.
+
+Group-number key (ui_cmd 0xB7/0xB8, scan code 0x33 = `,`): `xdotool keydown comma` held 2-3 s, five tries, while
+reading 0x89D168..D16D: always 0. Inconclusive (this rig drops most keys, see the input notes); the keymap records
+94/95 (0x5D6250/0x5D625C: `33 b7 .. 09` press, `33 b8 .. 0c 40` release) support the static reading.
