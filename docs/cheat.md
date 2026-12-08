@@ -1786,8 +1786,8 @@ centre). Written up in pop3-rev-analysis.md "Blast push and flight", "Measured f
 
 ## Blast push rule, traced with a patched logging stub (2026-12-08)
 Asked by the open-populous session: what makes one push vs two. gdb breakpoints crash on resume in this rig, so
-instead `scripts/blast_push_probe.py` writes a 89-byte logging stub (own code, not kept in the repo, which re-runs
-the two instructions it overwrites) into the zero padding after `.text` (0x585B00) and redirects the vertical-push `add` at 0x50BA05 to it; the
+instead a one-off loader wrote a 89-byte logging stub (own code; neither is kept in the repo, since the stub
+re-runs the two instructions it overwrites) into the zero padding after `.text` (0x585B00) and redirects the vertical-push `add` at 0x50BA05 to it; the
 stub logs (turn, person id, blast id, tick counter +0x68, vertical add, clamped d, vel.y) into the zero padding after
 `.data` (0xD0B9C0). Restored afterwards (original bytes checked). Level 16, two casts on a brave
 (`mesurements/blast_push_records.txt`): the brave on the centre pushed TWICE in the last tick (+98 +98); an enemy
