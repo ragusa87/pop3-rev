@@ -1,5 +1,5 @@
 """WRITES game code (restorable): log every simple-blast vertical push (0x50BA05) into spare .data at 0xD0B9C0.
-Usage (docker rig, as root, with blast_push_probe.s assembled to /tmp/cave.bin): install | dump | clear | restore.
+Usage (docker rig, as root, with the logging stub assembled to /tmp/cave.bin; the stub source is not kept in the repo): install | dump | clear | restore.
 Always run restore afterwards (original bytes 66 01 46 4B 80 7E 2A 01)."""
 import sys, struct
 sys.path.insert(0, "/work/.claude/skills/original-game-spec/scripts")
