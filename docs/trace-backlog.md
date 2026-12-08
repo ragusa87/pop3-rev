@@ -13,8 +13,8 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Explicit attack order on a wildman: let through? (only the auto-scan skip is traced). **DONE 2026-12-08**: refused at order time: no attack kind arms on tribe 0xFF, the click becomes a plain move; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 - Sermon residue: building-target variant, the soul flying to the convert, the halving flag of the first check,
   listeners at once and range, preach anims 20-24 order, who is a conversion candidate. See "Combat" below. **DONE 2026-12-08**: no limit on listeners, every eligible person in the 3x3 (5x5 in a building) square struck every even turn; nothing flies, the convert is created at the candidate and walks to the preacher; halving flag = tutorial flag; anims 20 raise, 21 hold, 22/23 gestures (24 unused); candidates brave/warrior/spy/firewarrior; see pop3-rev-analysis.md "Sermon and wildmen timings".
-- Follow-up: who issues order kind 33 (the preacher handler's building branch, library type 18) and what it does in play.
-- Follow-up: does a kind-11 guard-post order ever advance to a second queued post (it never reports done)? Live: place 2 camp fires with Ctrl.
+- Follow-up: who issues order kind 33 (the preacher handler's building branch, library type 18) and what it does in play. **DONE 2026-12-08**: the player only: hovering a vault (type 18) with a shaman selected arms it; it is the shaman's vault-use order (open, fire the trigger, close, sink), not preaching; see pop3-rev-analysis.md "Vault order, guard-post groups and the multiplayer flag".
+- Follow-up: does a kind-11 guard-post order ever advance to a second queued post (it never reports done)? Live: place 2 camp fires with Ctrl. **DONE 2026-12-08**: only when the current post's cell becomes unusable (0x43D960: building/plan, not land, steep), via the group sweep; otherwise held forever; see pop3-rev-analysis.md "Vault order, guard-post groups and the multiplayer flag".
 
 ### tick.md
 - Patrol: a deliberate "attack this unit" slot, or only reactive engagement? Can an attack point target a building
@@ -35,16 +35,16 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Steep ground: does the original stop walkers on steep cells at all, and at what slope (tutorial Blast lesson
   shaman walks down a 400-500 edge face). **DONE 2026-12-08**: yes: a quarter-cell whose triangle corner spread exceeds WALK_ALT_DIFF2 384 is non-walkable (route blocked, step refused, a unit standing on one slides down); see pop3-rev-analysis.md "Walkable slope".
 - Follow-up: does map-cell flag 0x4 mark sea cells? If so a person blown out to sea gets no friction and never settles (live: Blast a brave into the sea, watch +0xC bit 0x80000). **DONE 2026-12-08** (live): no cell carries it, sea quarters are walkable; see cheat.md "Sea quarters are walkable".
-- Unidentified anims: stranded pose, wildman death, drowning pose, anim 16 vs tornado.
+- Unidentified anims: stranded pose, wildman death, drowning pose, anim 16 vs tornado. **DONE 2026-12-08**: no dedicated anims: stranded = idle/wood-carry, drowning = action 26 (V52), wildman death = spirit climb V31, anim 16 = pre-fight kick not tornado; see pop3-rev-analysis.md "Poses, invisibility, cursors and spell art".
 - Bored poses: the gate on warrior/firewarrior push-ups. **DONE 2026-12-08**: +0x82 is the shared standing-spot byte; push-ups only when alone on the spot; see pop3-rev-analysis.md "Sermon and wildmen timings".
 
 ### spells.md
 - Vault-learned spell: charges on landing, refill of a known spell, provided-shot high nibble kept? **DONE 2026-12-08**: +1 charge on landing (known or not, up to the cap), gifted nibble kept; a once reward adds +1 to both nibbles; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Bloodlust (model 20): which levels/scripts grant it. **DONE 2026-12-08**: only once-discoveries (level 16 things 4/7, levl2128); header bit 20 is un-learned in single player; no script grants it; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Follow-up: hidden-spell gate 0x4C2CA0 returns false for a hidden spell in single player: can a discovered Bloodlust (level 16) be seen and cast at all? Live: pray at the head, read the panel and 0x96071E+20. **DONE 2026-12-08** (live, level 16): it gets a tile and casts; see cheat.md "Discovered Bloodlust in single player".
-- Magical Shield and Bloodlust panel icons: where the sprites live.
-- Spell cursors: 40 = Armageddon, 43 = Ghost Army; gold arrow frame order and speed.
-- Lightning's original bolt sprites: where they live.
+- Magical Shield and Bloodlust panel icons: where the sprites live. **DONE 2026-12-08**: hfx0 408-410 (Shield) and 411-413 (Bloodlust); see pop3-rev-analysis.md "Poses, invisibility, cursors and spell art".
+- Spell cursors: 40 = Armageddon, 43 = Ghost Army; gold arrow frame order and speed. **DONE 2026-12-08**: 40 Armageddon and 43 Ghost Army confirmed; gold arrow 30-33 looping one per drawn frame; see pop3-rev-analysis.md "Poses, invisibility, cursors and spell art".
+- Lightning's original bolt sprites: where they live. **DONE 2026-12-08**: none: the bolt is generated white line segments plus a spark burst; the flash is hfx 1361; see pop3-rev-analysis.md "Poses, invisibility, cursors and spell art".
 - Burning tree length to size 0 (ours 127 turns): what arms it. **DONE 2026-12-08**: 76 turns (timer armed on entering scenery state 5, -4 wood per turn); matches the spec; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Do Volcano fireballs and Blast's direct blast set the "panicking" blast flag like Firestorm? **DONE 2026-12-08**: no, only Firestorm's impact sets it; see pop3-rev-analysis.md "Blast panic flag and burning people".
 - Follow-up: what sets global 0x895DA7 bit 4 (no burn damage, vehicles skip too). (0x89C668 bit 0x4 is the known tutorial/special-level flag, clear in campaign play.) **DONE 2026-12-08**: cheat-menu item 38 "Blow Damage Off" (level_flags_2 bit 0x4000000), only reachable with cheats; skips all damage; see pop3-rev-analysis.md "Cheat flags".
@@ -57,7 +57,7 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Conversion flash (effect 7/0x3A): its look (sprite, size, anchor). **DONE 2026-12-08**: ground billboard hfx 1240-1247 (100x100), draw class 0x2D, 8 turns; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Angel of Death: kill-count/duration check (outer sub-states of state 28), per-kill HP cost, angel-vs-angel
   scaling, building attacks, how a dead angel leaves, vehicle passengers. See "Angel of Death" below. **DONE 2026-12-08**: end check deferred until the carry ends; no HP cost on the angel; angel vs angel each loses the other's whole life; the loser explodes; dead-angel victim goes on fire; see pop3-rev-analysis.md "Angel of Death: end, kills, rivals, buildings and flight constants".
-- Follow-up: 0x89C661 bit 0x8 is named "multiplayer game" in 0x41A500's row and "cheat mode" in 0x479840's row; settle which (it gates the statue-to-AoD effect and the swirl countdown cut).
+- Follow-up: 0x89C661 bit 0x8 is named "multiplayer game" in 0x41A500's row and "cheat mode" in 0x479840's row; settle which (it gates the statue-to-AoD effect and the swirl countdown cut). **DONE 2026-12-08**: the multiplayer-game flag (one setter, the lobby start); the cheat reading is wrong; see pop3-rev-analysis.md "Vault order, guard-post groups and the multiplayer flag".
 
 ### mana.md
 - Cast cost: `incoming -= cost` alone, or also prepaid charges? **DONE 2026-12-08**: a player cast spends one charge and no mana (cost pushed as 0); only AI casts without a charge pay mana; see pop3-rev-analysis.md "Mana distribution and cast cost".
@@ -94,8 +94,13 @@ section below already covers the topic, it says so; start there. Strike an item 
   (lvl 5); `NumOccurences` 0. **DONE 2026-12-08**: 5 burn cell (sets the trees on fire), 39 explosion 2 (cosmetic), 92 fill one-shots, 91 statue to AoD (angel of the praying tribe); see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
 - Vault reward cinematic: flight timing, burst trail sprites 318-321 bank, heading; mana/other rewards' swirl. **DONE 2026-12-08**: trails hfx0-0 318-321 by age; burst heads to screen (0,0); swirl stages traced; out-of-view start = minimap centre; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
 - Imprisoned shaman (level 15): what protects her, what ejects her. **DONE 2026-12-08**: only being an occupant protects her; the prison's removal frees her; a non-local Lightning kills her in state 42; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
-- Follow-up: level 15 prison: live check that a non-local Lightning kills the imprisoned shaman (state 42) and that destroying the prison frees her (walk out, 32-turn kneel).
-- Follow-up: vault cinematic frame rate (drawn frames per second) and the reader of 0x98F74C ("panel kept open 4"); live check of the burst heading toward screen pixel (0,0).
+- Follow-up: level 15 prison: live check that a non-local Lightning kills the imprisoned shaman (state 42) and that destroying the prison frees her (walk out, 32-turn kneel). **PARTLY DONE 2026-12-08**: start in state 42 verified live (+0x89 = 586); the Lightning execution and the release walk are still to watch; see pop3-rev-analysis.md "Vault order, guard-post groups and the multiplayer flag".
+- Follow-up: vault cinematic frame rate (drawn frames per second) and the reader of 0x98F74C ("panel kept open 4"); live check of the burst heading toward screen pixel (0,0). **PARTLY DONE 2026-12-08**: 0x98F74C is read only by process_rddata during recorded-command playback (turns; re-hides the panel); frame rate and burst heading still live checks; see pop3-rev-analysis.md "Vault order, guard-post groups and the multiplayer flag".
+- Follow-up: the reveal (spy) cursor: no order kind is gated on a disguised spy in 0x437750; live: hover an enemy spy disguised as yours, read 0x89CE33/0x895EA0.
+- Follow-up: ring radius and angular speed of guards circling a guard post with 1, 3 and 8 braves (live).
+- Follow-up: is the tile-92 flame face texture animated by the renderer (guard post and vault torches)?
+- Follow-up: level 2 training timeline live (green +0xC22 phase, +0x95D last_income, training time).
+- Follow-up: human training pass-2 split live: log a human hut store +0x98 per income turn with and without a spell charging (explains the measured 100 turns).
 
 ### tribes.md / triggers.md
 - Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts). **DONE 2026-12-08**: N = byte 88 makes tribes 0..N-1 active, N-1 scripts loaded, things owned by tribe >= N skipped; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
@@ -105,9 +110,9 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Type 0: "units pray" on a head vs "unit walks in" on a cell, same type? **DONE 2026-12-08**: same type; PrayTime 0 means walk-in (any person standing there), PrayTime > 0 needs praying people; see pop3-rev-analysis.md "Level triggers: walk-in, timed, tribe gone, firing and re-arming".
 
 ### ai.md
-- Level 2 training timeline per computer tribe (as done for level 1).
-- Time inside a training hut: 100 (human) vs 130-286 (computer), why.
-- Shaman standing guard beside a building under repair: which generic DEFEND/guard logic.
+- Level 2 training timeline per computer tribe (as done for level 1). **PARTLY DONE 2026-12-08**: predicted from cpscr074: green trains only after losing 5+ warriors, one at a time, 132-170 turns each (live confirmation open); see pop3-rev-analysis.md "Training speed and shaman stationing".
+- Time inside a training hut: 100 (human) vs 130-286 (computer), why. **DONE 2026-12-08**: training is paid from the hut store per income turn, at most cost/32; a computer tribe gets only pass 1 (half its income) and a refund, so 130/250/286 follow its income; see pop3-rev-analysis.md "Training speed and shaman stationing".
+- Shaman standing guard beside a building under repair: which generic DEFEND/guard logic. **DONE 2026-12-08**: STATE_SPELL_DEFENCE stationing (0x45FF30): she enters her drum tower near the point, or waits on a reachable cell beside it while it is in building state 1 (repair); see pop3-rev-analysis.md "Training speed and shaman stationing".
 - `SET_BUCKET_USAGE`/`SET_BUCKET_COUNT_FOR_SPELL` meaning. **DONE 2026-12-08**: a per-spell recent-cast bucket limiting AI casts to SP_1_OFF_MAX, one drained every n*64 turns; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
 - `SET_ATTACK_VARIABLE` input, `NAV_CHECK`'s `remember`, `I_HAVE_ONE_SHOT`'s `BUILDING_TYPE` form. **DONE 2026-12-08**: raw variable slot (default 0); NAV_CHECK remember stores the target for the next ATTACK only; one-shot = held building one-shot; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
 - `GET_HEAD_TRIGGER_COUNT` = activations left? `PARTIAL_BUILDING_COUNT` lasts one read? **DONE 2026-12-08**: yes, NumOccurences left (unlimited also reads 0); PARTIAL_BUILDING_COUNT lasts until the next building-count read; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
@@ -122,15 +127,15 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Which level is the fog-exempt "level 99". **DONE 2026-12-08**: id 54, a pseudo-level that only returns to the star map; no real map is fog-exempt; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 - Fogged units clickable? **DONE 2026-12-08**: no: never drawn so never hovered; no click-select, query or unit-targeted spell; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 - Follow-up: drag-box and hotkey selection of fogged units (not traced). **DONE 2026-12-08**: only own units are ever candidates, so fogged/invisible enemies cannot be selected; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
-- What counts as "in view" for the sky dim.
+- What counts as "in view" for the sky dim. **DONE 2026-12-08**: explored cells walked by the drawn landscape rows; live: the camera view quad (render-block +0x54 = 1); see pop3-rev-analysis.md "Terrain shading, footprints, sky and water scroll".
 - Which language text number names each level. **DONE 2026-12-08**: a per-id switch, campaign 610..718 (not contiguous), MP 720-734, others 1240-1243; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 
 ### terrain.md
-- Per-cell object shadow (0-15 ambient nibble): per-object-type weighting.
-- Runtime table read after `cliff0-X.dat` with a 4th per-corner fixed-point attribute: role.
+- Per-cell object shadow (0-15 ambient nibble): per-object-type weighting. **DONE 2026-12-08**: building type +0x35 (6) plus scenery +0x13 per object on the cell, capped 15, footprint cells only; see pop3-rev-analysis.md "Terrain shading, footprints, sky and water scroll".
+- Runtime table read after `cliff0-X.dat` with a 4th per-corner fixed-point attribute: role. **DONE 2026-12-08**: data/fade0-X.dat (64 darken/brighten rows); the 4th corner attribute is the fog explored factor (32 or 0); the same pass draws footprints; see pop3-rev-analysis.md "Terrain shading, footprints, sky and water scroll".
 - `levl2010.dat` plaza at (18,126) showing sea colours: same in the original? (live)
-- How the sky is drawn.
-- Exact `watdisp` scroll addressing.
+- How the sky is drawn. **DONE 2026-12-08**: DSky0-X backdrop + two skylens.dat cloud layers turning at half the camera yaw, dimmed by row; live: mode 2, Sky On; see pop3-rev-analysis.md "Terrain shading, footprints, sky and water scroll".
+- Exact `watdisp` scroll addressing. **DONE 2026-12-08**: base 4096z+16x, two layers offset +-(turn&0xFF)*257 with +0x4C on the first, period 256 turns; see pop3-rev-analysis.md "Terrain shading, footprints, sky and water scroll".
 
 ### ui.md
 - What triggers each alert kind; in-world alert's enemy-spell and preaching triggers. See "Notifications" below. **DONE 2026-12-08**: spell cast by an enemy (record +0x35), fight/preaching/firebolt (0x431EA0, away from the camera), worship at a head; kind 7 creator not found; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
@@ -150,8 +155,8 @@ section below already covers the topic, it says so; start there. Strike an item 
 
 ### sound.md / campfire.md / tooling.md
 - Sound 0xCF: person low-health loop vs building "tweets"; who plays it. **DONE 2026-12-08**: person low-health loop (life <= max/4), not a building sound; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
-- Camp fire: purpose, burn time alone, ring size, flatness rule, when object 12 is used.
-- Guard post torches (objects 190-193, tile 92): what lights them.
+- Camp fire: purpose, burn time alone, ring size, flatness rule, when object 12 is used. **DONE 2026-12-08**: the camp fire is the Guard Post (building type 17 marker, local player only): ~3000 turns alone, kept alive while guarded, flat = 4 walkable quarters; object 12 is the ground fire, not the post; see pop3-rev-analysis.md "Guard posts (the camp fire)".
+- Guard post torches (objects 190-193, tile 92): what lights them. **DONE 2026-12-08**: objects 190-193 are the Vault of Knowledge, whose tile-92 torch faces are always drawn; nothing lights them; see pop3-rev-analysis.md "Guard posts (the camp fire)".
 - Try d7vk as the Direct3D7 layer under Wine for live checks; write the result either way.
 
 ### Untagged guesses a trace would settle
@@ -166,15 +171,15 @@ fact first). Same file-heading rule; the todo/plan line has the context.
   the ">= 568 units off slot" drop condition, joining together or one at a time. **DONE 2026-12-08**: grid 4x3 or wedge, 11 members max, rhythm is shape switching (no jitter), advances in a straight line, drop rule is 568 from the member's own target, initial group joins together; see pop3-rev-analysis.md "Formations, guard posts and sidestepping".
 - combat.md: is a "challenge escalation" step needed once the auto-attack filter treats fight/pre-fight alike
   (`escalate_challenges` is a guess).
-- units.md: invisibility ends on attack only? flicker speed-up near its end; the shield/status colour tables;
+- units.md: invisibility ends on attack only? flicker speed-up near its end; the shield/status colour tables; **PARTLY DONE 2026-12-08**: ends on its timer or break_invisibility (arson, preach strike, building attack, firewarrior firing, fight entry); own-tribe flicker below 24 (masks 4/2/1); D3D tint tables decoded (shield rings per tribe, gold markers); re-disguise worklist and reveal cursor still open; see pop3-rev-analysis.md "Poses, invisibility, cursors and spell art".
   attack-party spy re-disguise worklist filling; the reveal cursor sprite.
 - spells.md: Angel of Death: `ACCEL`/`TURN_RATE`/`CLIMB_RATE`/`CARRY_SPEED`, throw speed, angel-vs-angel damage
   (ours a quarter), wear when pulled from a building, victim of a dead angel, panic sparing people inside,
   firewarriors' reaction, the clearance heights (building 400 / tree 300 / drum tower 250), bank rate 56, wing loop
   rate, the per-cell map bitmap in the carry look-ahead, the rival-angel scan radius. Whirlwind: the vehicle
-  spin-then-explode code, a bee caught (the bee's side). Who plays `WoodCrack`/`BranchSnap`. **DONE 2026-12-08**: constants traced (accel 38/32 and 30/32, turn 56/112, climb per case, no fixed clearance heights, throw 400, angel vs angel whole life, map-wide rival scan); see pop3-rev-analysis.md "Angel of Death: end, kills, rivals, buildings and flight constants".
+  spin-then-explode code, a bee caught (the bee's side). Who plays `WoodCrack`/`BranchSnap` (**DONE 2026-12-08**: whirlwind/earthquake building hits and whirlwind tree hits only; see "Guard posts (the camp fire)"). **DONE 2026-12-08**: constants traced (accel 38/32 and 30/32, turn 56/112, climb per case, no fixed clearance heights, throw 400, angel vs angel whole life, map-wide rival scan); see pop3-rev-analysis.md "Angel of Death: end, kills, rivals, buildings and flight constants".
 - buildings.md: reincarnation-site pillar: replaced pillar size, site relocation to a dead shaman's position.
-- wood.md: trees as walking obstacles; the shadow under wood pieces (`hfx0-0.dat` 22?); tree angle field.
+- wood.md: trees as walking obstacles; the shadow under wood pieces (`hfx0-0.dat` 22?); tree angle field. **PARTLY DONE 2026-12-08**: no walk reader of the tree cell flag (trees block placement only); tree yaw = level record i16 +0xA -> +0x26, mesh yaw, never changed; wood-piece shadow still open; see pop3-rev-analysis.md "Guard posts (the camp fire)".
 - worship.md: the discovery cinematic's frame rate (ours 30/s), stop of sound 0xCE, panel kept open 4 turns,
   out-of-view fallback start. **PARTLY DONE 2026-12-08**: out-of-view start = minimap centre, 0xCE stop at stage-4 frame 24; frame rate and the 0x98F74C reader still open; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
 - ui.md: message dialog font metrics, box rounding, info-window edge tiles 1455-1461 alternation, shrink on
