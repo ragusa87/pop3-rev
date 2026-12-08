@@ -149,7 +149,9 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
     Icons on unexplored cells are hidden too (see "Visibility").
 - **Lighting**, per vertex, from its screen position n = (screen − centre)/R with y down:
   - L = 0.8·√(1.05 − |n|²) − 0.4·n_y + 0.4·n_x;
-  - shade = max(0.4L, −0.2) + max(2(|n|² − 0.9), 0) + 0.2·L⁴ + 0.4, times 16, clamped to 20..63 (32 = neutral).
+  - shade = max(0.4L, −0.2) + max(2(|n|² − 0.9), 0) + 0.2·L⁴ + 0.4, times 64 (corrected 2026-12-08: the
+    multiplier is 64, not 16), clamped to 20..63 (32 = neutral); vertex grey = min(8 * shade, 255), plus a specular
+    (8 * shade - 352)^2 / 200 above shade 44 when the device allows; during a morph shade += (32 - shade) * t / 256.
   - So the light comes from the upper right, the rim brightens like an atmosphere, and there is a small highlight.
 - **Stars** (`0x42EDB0`): 1000 points from a fixed seed (123456789), so the same sky every time.
   - Positions are kept out of the central square and spread radially (`0x42DBF0`).

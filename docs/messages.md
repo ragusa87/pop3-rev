@@ -118,7 +118,7 @@ icon slot (0xFF = none), `+6` animation flag, `+7` animation step, `+8` text num
 - Text: wrapped (`0x45EC10`, 512-char lines) into a block `tw` x `th`; lines left-aligned, one `ah` apart.
 - Button height `bh = ah * 22/16`; button width = label width + 2 `bh`; gap between buttons `3 aw`; padding
   `pad = 1.5 aw`.
-- Box width = `max(tw, buttons)` + 2 `pad`, rounded **up to whole frame tiles** (tile = hfx 1462); box height =
+- Box width = `max(tw, buttons)` + 4 `pad` (corrected 2026-12-08, was "+ 2"), rounded **up to whole frame tiles** (tile = hfx 1462); box height =
   `th + bh + 5 pad`, rounded up to tiles.
 - Position: centred horizontally in the 3D view, top at view top + view height / 32 (near the top, as in the
   screenshot).
@@ -129,6 +129,10 @@ icon slot (0xFF = none), `+6` animation flag, `+7` animation step, `+8` text num
 ### Drawing (`draw_message_dialog` `0x525650`, from `draw_1`)
 - Grow/shrink: centre and size go linearly from the icon rect to the box over `fps/5` frames (clamped 4-16,
   about 0.2 s); only the empty frame is drawn while animating.
+- Frame tiles (2026-12-08): corners 1450-1453, fill 1462; top/bottom edges alternate per tile i = 1..cols-2 (odd i
+  1455/1457, even i 1454/1456); left/right edges do not alternate (1459/1461 when cols is even or <= 2, else
+  1458/1460). Font: 0x8928DE = 3 (f00t3, "A" 10x19) at 640x480 or more, else 4 (f00t4, 6x10). Button labels 227 OK,
+  278 Save, 279 Exit, 323 Delete. OK/Delete shrink back to the icon only when the dialog grew from one; Exit does not.
 - Open: the info-window frame (`0x523D40`, hfx 1450-1461, see-through over the 3D view), then the text in the
   body colour `0x89C6F4` (pale yellow in the screenshot), then the buttons (`0x4A2560`: gold plate, hover and
   pressed states) with their labels centred.

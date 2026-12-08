@@ -55,7 +55,7 @@ three looks, they are listed as normal / hover or pressed / selected.
 | Strip behind the tabs | `0x4A1C60` | 700, tiled | 0,90 100x32 |
 | Tabs: Build / Spells / Followers | `0x4A18C0` | body 9-slices 740 / 749 / 758; icons 676 / 678 / 680, +1 when hovered | x 0/32/64, y 86, 34x27 |
 | Info and followers backing | `0x4A1BE0` | 9-slice 701-705, fill 706, bottom edge 559/562/560 | y 110 and 149, 100x64 |
-| Commandee toggle, globe icon (tribe `+0x93D` bit 0x80, tribe_cmd 0x5F) | `0x4A1A30`, click `0x4A1680` | frames 767 / 776 / 785; icon 875-878 | 6,122 24x18 |
+| Commandee toggle, globe icon (tribe `+0x93D` bit 0x80, tribe_cmd 0x5F) | `0x4A1A30`, click `0x4A1680` | frames 767 / 776 / 785; icon 875 off / 877 on, +1 pressed (2026-12-08) | 6,122 24x18 |
 | Shaman box | `0x49FE70` | frames 713 / 722; live figure via `0x450E60` | 33,114 30x35 |
 | "?" query button | `0x49D1D0`, click `0x49D150` | frames 1005 / 1014 / 996; glyph 105, or 106 when the screen is wider than 800 px | 64,114 13x12 |
 | Shaman life bar (vertical) | `0x4A0050` | thin frame 1014-1021, palette fill | 64,126 10x22 |
@@ -305,3 +305,14 @@ used by the in-game panel either.
 
 ## Open
 - **Minimap contents:** see `docs/minimap.md`.
+
+## Spell tile order and tooltip names (2026-12-08)
+- Spell tiles show an order array (`0x9FCFE0`, built by `0x4C2FE0`): entry 0 is the hidden spell set by `0x4C2FC0`
+  (a discovered Bloodlust/Armageddon/Teleport), else 0; entries 1.. are every spell whose record `+0` is not 0,
+  bubble-sorted by cost (`+4`) ascending. Not the learned mask. The single-player page has slots 0-16, multiplayer
+  0-17, so Armageddon (cost 999999, entry 18) shows only through entry 0. Open: with the shipped costs entry 17 is
+  Volcano, also off the single-player page - needs a live dump.
+- Colour-button tooltip: text 952 with the tribe name at `0x8A035C + 34*tribe` (the n-th tribe skipping the local
+  one); single player fills them with 287 Player, 296 Dakini, 298 Chumara, 297 Matak (`0x42BF20`), multiplayer
+  with the players' names.
+

@@ -1312,3 +1312,16 @@ is what made the `+0x28`-vs-`M21` regression above possible (earlier captures ne
 same file). Also reproduces `cam4.txt`/`cam5.txt`'s `+0x2c` zoom-channel numbers almost exactly
 (idle 1932, minimum 1733 at the same turn region, maximum ~1976) - third independent confirmation of
 that trajectory, mechanism still unsolved (open question 6).
+
+## VCONFIG0.DAT sub-records and the pitch field (2026-12-08)
+`VCONFIG0.DAT` is 50 records of 94 bytes, `row * 5 + sub`: the row matches the resolution, sub 0-4 are presets.
+The flyby ZOOM channel (`0x41C700`) blends sub 0 toward sub 2 (script zoom < 0, "out") or sub 3 (zoom > 0, "in"):
+`f = |trunc(-(z*256)/100) << 6| / 16384`, `field = sub0 + (subB - sub0) * f`; zoom 0 copies sub 0 and clears
+`0x89C6EC`. Fields: K `+0`, Q `+8` (focal), pitch `+0x20`, `+0x2C`, `+0x2E`. The "smoothly changing field no channel
+writes" is the pitch: tribe `+0x2E` copies render block `+0x20` (0x88F024), applied by `0x47F4CD` via `0x47FAB0`;
+pitch angle = (2048 - v) * 360 / 2048, idle 1932 = 20.39 degrees. Row 0 (640x480): sub 0 K 46000 Q 40786 pitch 1932;
+sub 2 K 0 Q 39250 pitch 1732 (55.55 deg); sub 3 K 58800 Q 79186 pitch 1988 (10.55 deg); sub 4 (globe) K 0 Q 17746
+pitch 1536 (90 deg). Checked against the live captures (zoom 80 predicts K 56200 / live 56140, pitch 12.66 / 12.70).
+Manual zoom presets (ui_cmd 0x26-0x29 = slots 0-3, the planet view slot 4) are eased by `0x417510`, Q and pitch
+included, so manual zoom changes the FOV whenever the slot's Q differs (inferred from the data).
+
