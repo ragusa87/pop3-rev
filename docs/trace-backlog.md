@@ -22,12 +22,14 @@ section below already covers the topic, it says so; start there. Strike an item 
 ### units.md
 - Settling (live): tumbled wood-carrier pose and per-100-wood debris puff + sound; can a unit be juggled forever?
 - Wildmen: shore cooldown reroll, state 6 walk timer, state 16 drinking length, tree-search rhythm.
-- Spies: the computer's spy-discovery task cadence (ours 32 turns). See "Spy disguise and infiltration" below.
-- Shaman reincarnation delay: length and what it depends on (mana, population).
+- Spies: the computer's spy-discovery task cadence (ours 32 turns). See "Spy disguise and infiltration" below. **DONE 2026-12-08**: task 9 (STATE_DEFEND_BASE only), offered every 64 turns per tribe, one roll per disguised spy per run (ours 32); see pop3-rev-analysis.md "Spy discovery cadence".
+- Shaman reincarnation delay: length and what it depends on (mana, population). **DONE 2026-12-08**: fixed 467 turns (332 if she drowned), no mana/population dependence; live 468 on level 1; see pop3-rev-analysis.md "Shaman reincarnation timing".
+- Follow-up: a non-shaman spirit makes a wildman when 0x4DA9E0 (world population under a cap) is true, contradicting "wildmen never respawn"; live: watch a dead brave's spirit for 467 turns.
+- Follow-up: level flag 0x20 ("no reincarnation time"): no reader found yet (0x96EAD2 / 0x89B7A3).
 - Physics: do two firebolt knockbacks add up; landing in water; is a flung unit's task dropped or kept. **DONE 2026-12-08**: bolt pushes add (64 horizontal, +110 vertical), no airborne exemption; a flung person slides on water then drowns (state 2); order kept, state reset to the per-type default on settling; see pop3-rev-analysis.md "Knockback and landing".
-- Which spells the shaman may cast from a vehicle (fire-type likely yes).
+- Which spells the shaman may cast from a vehicle (fire-type likely yes). **DONE 2026-12-08**: all but Land Bridge; none while still boarding; see pop3-rev-analysis.md "Vehicle huts: crew and wood trips".
 - Vehicle huts: per-turn accumulator increment (replaces `LAUNCH_WORK`), crew 4/6 vs the 6/~20 occupant field,
-  door queue for types 13-16.
+  door queue for types 13-16. **DONE 2026-12-08**: no per-turn increment: crew wood trips of 100 (boat 600, balloon 1000), crew 4 boat / 6 balloon, no door queue; see pop3-rev-analysis.md "Vehicle huts: crew and wood trips".
 - Steep ground: does the original stop walkers on steep cells at all, and at what slope (tutorial Blast lesson
   shaman walks down a 400-500 edge face). **DONE 2026-12-08**: yes: a quarter-cell whose triangle corner spread exceeds WALK_ALT_DIFF2 384 is non-walkable (route blocked, step refused, a unit standing on one slides down); see pop3-rev-analysis.md "Walkable slope".
 - Follow-up: does map-cell flag 0x4 mark sea cells? If so a person blown out to sea gets no friction and never settles (live: Blast a brave into the sea, watch +0xC bit 0x80000). **DONE 2026-12-08** (live): no cell carries it, sea quarters are walkable; see cheat.md "Sea quarters are walkable".
@@ -35,21 +37,22 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Bored poses: the gate on warrior/firewarrior push-ups.
 
 ### spells.md
-- Vault-learned spell: charges on landing, refill of a known spell, provided-shot high nibble kept?
-- Bloodlust (model 20): which levels/scripts grant it.
+- Vault-learned spell: charges on landing, refill of a known spell, provided-shot high nibble kept? **DONE 2026-12-08**: +1 charge on landing (known or not, up to the cap), gifted nibble kept; a once reward adds +1 to both nibbles; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
+- Bloodlust (model 20): which levels/scripts grant it. **DONE 2026-12-08**: only once-discoveries (level 16 things 4/7, levl2128); header bit 20 is un-learned in single player; no script grants it; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
+- Follow-up: hidden-spell gate 0x4C2CA0 returns false for a hidden spell in single player: can a discovered Bloodlust (level 16) be seen and cast at all? Live: pray at the head, read the panel and 0x96071E+20.
 - Magical Shield and Bloodlust panel icons: where the sprites live.
 - Spell cursors: 40 = Armageddon, 43 = Ghost Army; gold arrow frame order and speed.
 - Lightning's original bolt sprites: where they live.
-- Burning tree length to size 0 (ours 127 turns): what arms it.
+- Burning tree length to size 0 (ours 127 turns): what arms it. **DONE 2026-12-08**: 76 turns (timer armed on entering scenery state 5, -4 wood per turn); matches the spec; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Do Volcano fireballs and Blast's direct blast set the "panicking" blast flag like Firestorm? **DONE 2026-12-08**: no, only Firestorm's impact sets it; see pop3-rev-analysis.md "Blast panic flag and burning people".
-- Follow-up: what sets global 0x895DA7 bit 4 (no burn damage, vehicles skip too). (0x89C668 bit 0x4 is the known tutorial/special-level flag, clear in campaign play.)
+- Follow-up: what sets global 0x895DA7 bit 4 (no burn damage, vehicles skip too). (0x89C668 bit 0x4 is the known tutorial/special-level flag, clear in campaign play.) **DONE 2026-12-08**: cheat-menu item 38 "Blow Damage Off" (level_flags_2 bit 0x4000000), only reachable with cheats; skips all damage; see pop3-rev-analysis.md "Cheat flags".
 - Person on fire (person state 31) movement: Panic's or its own. **DONE 2026-12-08**: its own: full random heading re-roll every 8 turns at speed 110, LIFE/32 damage per turn, never extinguished; see pop3-rev-analysis.md "Blast panic flag and burning people".
 - Fireball on water: splash/hiss (sound 0x55, hfx 1152); do Volcano fireballs light ground fires. **DONE 2026-12-08**: Firestorm on water: sound 0x55 + splash 7/0x2B (hfx 1152, sound 0x2C); Volcano fireballs have no water branch and light no ground fire directly, only via the burn cell igniting a tree; see pop3-rev-analysis.md "Blast panic flag and burning people".
 - Alpha effects (dust, markers): coloured through `alpha.dat` gold like the whirlwind?
 - Whirlwind, play reports vs trace: thrown-out landing loss, funnel colour over sea, its end, drawn height.
-- Earthquake: one or two lava flows.
-- Swamp: which input sends "remove my swamp".
-- Conversion flash (effect 7/0x3A): its look (sprite, size, anchor).
+- Earthquake: one or two lava flows. **DONE 2026-12-08**: 0-2: one candidate at each long-edge end of the fissure, all-land and a 50 % roll each, 24-turn growth; see pop3-rev-analysis.md "Earthquake lava flows".
+- Swamp: which input sends "remove my swamp". **DONE 2026-12-08**: Shift + right mouse release over an own swamp (ui_cmd 0xB3 -> tribe_cmd 0x78); see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
+- Conversion flash (effect 7/0x3A): its look (sprite, size, anchor). **DONE 2026-12-08**: ground billboard hfx 1240-1247 (100x100), draw class 0x2D, 8 turns; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Angel of Death: kill-count/duration check (outer sub-states of state 28), per-kill HP cost, angel-vs-angel
   scaling, building attacks, how a dead angel leaves, vehicle passengers. See "Angel of Death" below.
 
@@ -60,20 +63,21 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Mana bar flat-colour flash flags; the "mana had nowhere to go" advisor message and its text number. **DONE 2026-12-08**: one bit set when spare mana meets only blocked spells: whole bar flashes in tribe colour, text 1187; see pop3-rev-analysis.md "Mana distribution and cast cost".
 
 ### buildings.md
-- Spacing rule between buildings (candidate: shape mask ring bit 0x4): walls or footprints kept apart?
-- Facing of kinds other than the boat hut; cells each footprint takes.
+- Spacing rule between buildings (candidate: shape mask ring bit 0x4): walls or footprints kept apart? **DONE 2026-12-08**: footprints kept apart by a free cell (Chebyshev >= 2), ring bit 0x4 only checks scenery; corner spread <= 160; see pop3-rev-analysis.md "Building placement: spacing, facing, footprints, styles, add-ons".
+- Facing of kinds other than the boat hut; cells each footprint takes. **DONE 2026-12-08**: every kind rotates through 4 shapes (shapes.dat), Space cycles; footprint table written; see pop3-rev-analysis.md "Building placement: spacing, facing, footprints, styles, add-ons".
 - Braves gathering before flattening; one jump per point?
 - Idle-unit work-site search: AI-only or also the human tribe?
 - Units inside a building: box-selectable?
 - Temple = prayer hut object? (reconversion, wall, gate, guard post have none).
-- Villager hut style (3 styles): what picks it.
-- General model 9 "building add-on" (91 of them near medium/large huts): what it is.
+- Villager hut style (3 styles): what picks it. **DONE 2026-12-08**: rand % 3 at init, re-rolled on each load, kept on growth; see pop3-rev-analysis.md "Building placement: spacing, facing, footprints, styles, add-ons".
+- General model 9 "building add-on" (91 of them near medium/large huts): what it is. **DONE 2026-12-08**: a decoration the medium/large hut creates itself (6 in 16), objects 51-53, built with the hut; the file ones are skipped at load; see pop3-rev-analysis.md "Building placement: spacing, facing, footprints, styles, add-ons".
 - Burning building: a second building-local flame intensity besides the door fire?
 - Flooded sinking: lean target, oscillator, final spiral/splash.
 - Attacked buildings: occupants out one per turn or all; enemies on a plan's cells; partial explosion faces; ±2
   jitter; player warned once; does Firestorm's blast wear buildings.
 - Moving ground damage (level 10 atlantis): Earthquake-type shake? do repairs need wood?
 - Who fetches/builds on hut growth or repair: occupants or sent braves.
+- Follow-up: hut growth allocates the next size with 100 wood (0x405269); who brings the rest is still untraced.
 - Training huts: one at a time or five; the 100-turn spacing (live log of a fresh warrior hut first); queue ripple.
 - 5-cell levelling across the torus wrap.
 
@@ -92,27 +96,27 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts). **DONE 2026-12-08**: N = byte 88 makes tribes 0..N-1 active, N-1 scripts loaded, things owned by tribe >= N skipped; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 - Trigger types 0/1/2 on no object (30 walk-in triggers): what they wait for; `TriggerCount`, `InactiveTime`,
   `StartInactive`. **DONE 2026-12-08**: PrayTime 0 = any tribe's person standing in the square, else praying people; type 1 = turn count, type 2 = tribe TriggerCount gone ~96 turns; InactiveTime adds InactiveTime/4 to PrayTime once; NumOccurences 0 = unlimited; see pop3-rev-analysis.md "Level triggers: walk-in, timed, tribe gone, firing and re-arming".
-- Follow-up: StartInactive != 0 looks like it never fires (no code re-enables it); check a level/script that uses it.
+- Follow-up: StartInactive != 0 looks like it never fires (no code re-enables it); check a level/script that uses it. **DONE 2026-12-08**: confirmed: only the loader, defaults and countdown set the enabled bit; 0x4FBB0C is a bug enabling the firing trigger itself; see pop3-rev-analysis.md "Level triggers: walk-in, timed, tribe gone, firing and re-arming".
 - Type 0: "units pray" on a head vs "unit walks in" on a cell, same type? **DONE 2026-12-08**: same type; PrayTime 0 means walk-in (any person standing there), PrayTime > 0 needs praying people; see pop3-rev-analysis.md "Level triggers: walk-in, timed, tribe gone, firing and re-arming".
 
 ### ai.md
 - Level 2 training timeline per computer tribe (as done for level 1).
 - Time inside a training hut: 100 (human) vs 130-286 (computer), why.
 - Shaman standing guard beside a building under repair: which generic DEFEND/guard logic.
-- `SET_BUCKET_USAGE`/`SET_BUCKET_COUNT_FOR_SPELL` meaning.
-- `SET_ATTACK_VARIABLE` input, `NAV_CHECK`'s `remember`, `I_HAVE_ONE_SHOT`'s `BUILDING_TYPE` form.
-- `GET_HEAD_TRIGGER_COUNT` = activations left? `PARTIAL_BUILDING_COUNT` lasts one read?
-- `FLYBY_SET_END_TARGET` 4th field.
+- `SET_BUCKET_USAGE`/`SET_BUCKET_COUNT_FOR_SPELL` meaning. **DONE 2026-12-08**: a per-spell recent-cast bucket limiting AI casts to SP_1_OFF_MAX, one drained every n*64 turns; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
+- `SET_ATTACK_VARIABLE` input, `NAV_CHECK`'s `remember`, `I_HAVE_ONE_SHOT`'s `BUILDING_TYPE` form. **DONE 2026-12-08**: raw variable slot (default 0); NAV_CHECK remember stores the target for the next ATTACK only; one-shot = held building one-shot; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
+- `GET_HEAD_TRIGGER_COUNT` = activations left? `PARTIAL_BUILDING_COUNT` lasts one read? **DONE 2026-12-08**: yes, NumOccurences left (unlimited also reads 0); PARTIAL_BUILDING_COUNT lasts until the next building-count read; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
+- `FLYBY_SET_END_TARGET` 4th field. **DONE 2026-12-08**: the zoom; the end target is only used when the player skips the flyby; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
 - Flyby camera leftovers: the smoothly changing field no channel writes, what advances the preset (zoom 80..100),
   manual zoom vs FOV, the ~50 px screen origin X offset. See `docs/camera.md`.
 - Native AI follow-ups: see "Native AI / AI scripting" below.
 
 ### level-data.md
 - Shaman omni flag (0x02, level 25): the rest of "God mode". **DONE 2026-12-08**: no shaman: casts always allowed, start at once, unlimited range, 2D shout; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
-- Follow-up: where a shaman-less (omni) spell takes its start point.
+- Follow-up: where a shaman-less (omni) spell takes its start point. **DONE 2026-12-08**: the shot starts 7168 units from the camera focus, opposite the view, out of the sky (height 0xA80); see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 - Which level is the fog-exempt "level 99". **DONE 2026-12-08**: id 54, a pseudo-level that only returns to the star map; no real map is fog-exempt; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 - Fogged units clickable? **DONE 2026-12-08**: no: never drawn so never hovered; no click-select, query or unit-targeted spell; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
-- Follow-up: drag-box and hotkey selection of fogged units (not traced).
+- Follow-up: drag-box and hotkey selection of fogged units (not traced). **DONE 2026-12-08**: only own units are ever candidates, so fogged/invisible enemies cannot be selected; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 - What counts as "in view" for the sky dim.
 - Which language text number names each level. **DONE 2026-12-08**: a per-id switch, campaign 610..718 (not contiguous), MP 720-734, others 1240-1243; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 
@@ -124,21 +128,23 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Exact `watdisp` scroll addressing.
 
 ### ui.md
-- What triggers each alert kind; in-world alert's enemy-spell and preaching triggers. See "Notifications" below.
-- Tower alert sound; key of the "dismiss/clear all notifications" pair.
-- Followers page vehicle-row flag: its setter.
-- Drum tower height bonus to `<TYPE>_DT_RADIUS`, in cells.
+- What triggers each alert kind; in-world alert's enemy-spell and preaching triggers. See "Notifications" below. **DONE 2026-12-08**: spell cast by an enemy (record +0x35), fight/preaching/firebolt (0x431EA0, away from the camera), worship at a head; kind 7 creator not found; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
+- Follow-up: alert kind 7 ("Return Zoom"): no creator found.
+- Tower alert sound; key of the "dismiss/clear all notifications" pair. **DONE 2026-12-08**: sound 0x23 for an enemy inside your tower coverage; the "dismiss" pair is the hold-`,` group-number display; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
+- Followers page vehicle-row flag: its setter. **DONE 2026-12-08**: the tribe recount sets tribe+0x941 bit 0x100 (owns a boat) / 0x200 (a balloon); see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
+- Drum tower height bonus to `<TYPE>_DT_RADIUS`, in cells. **DONE 2026-12-08**: R + floor(h * R / 2048), so at most +R/2 at height 1024; not used for spell range; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
 - Planet view: reincarnation stone mark, balloon icon colours, towers' sight mark (ring vs 0.16 filled disc), what
   arrow/camera keys do on the globe, globe light scale/clamp (shade stays under 20 as written).
 
 ### menu.md (and plans/main-menu.md)
 - Campaign progress: what marks level N+1 reached, the 88-byte header, other record bytes and flag bits (0x8,
-  0x200, 0x400, 0xE00); the `SAVGAMnn` named saves.
-- Tutorial mode's rule changes (~30 checks) and the screen after a tutorial win.
-- What `COUNT_BLUE_SHAPES` counts as a shape.
+  0x200, 0x400, 0xE00); the `SAVGAMnn` named saves. **DONE 2026-12-08**: REACHED is set when leaving a won level (branching rules for 16-21), flag 0x8 = fought, 0x200/0x400/0x800 = bonus objectives; see pop3-rev-analysis.md "Campaign progress and the tutorial flag".
+- Tutorial mode's rule changes (~30 checks) and the screen after a tutorial win. **DONE 2026-12-08**: 23 reader sites tabled; a tutorial win returns to the main menu with no progress write; see pop3-rev-analysis.md "Campaign progress and the tutorial flag".
+- Follow-up: the 4 in-game window items the tutorial hides every frame (windows 5,6 / 11,0 / 5,4 / 7,0, 0x4B1F10): identify them live.
+- What `COUNT_BLUE_SHAPES` counts as a shape. **DONE 2026-12-08**: tribe 0's plans (class 9) with no building yet; see pop3-rev-analysis.md "Campaign progress and the tutorial flag".
 
 ### sound.md / campfire.md / tooling.md
-- Sound 0xCF: person low-health loop vs building "tweets"; who plays it.
+- Sound 0xCF: person low-health loop vs building "tweets"; who plays it. **DONE 2026-12-08**: person low-health loop (life <= max/4), not a building sound; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
 - Camp fire: purpose, burn time alone, ring size, flatness rule, when object 12 is used.
 - Guard post torches (objects 190-193, tile 92): what lights them.
 - Try d7vk as the Direct3D7 layer under Wine for live checks; write the result either way.
@@ -150,7 +156,7 @@ fact first). Same file-heading rule; the todo/plan line has the context.
 - ai.md: the original's default `PREF_*_PEOPLE` and other attributes when no script sets them (live: 0 for
   red on level 1, `SPELL_DELAY` 12; re-check the rest); the walk/circle order of a marker guard group
   (`GUARD_AT_MARKER`/`GUARD_BETWEEN_MARKERS`/`SET_MARKER_ENTRY`, also tick.md); worker selection and site-search
-  tie-breaking; `constant.dat` key names for `FIGHT_DAMAGE_<P>`, `WOOD_*`, `TREE*_WOOD_*`, the `LIFE_<P>` suffixes.
+  tie-breaking; `constant.dat` key names for `FIGHT_DAMAGE_<P>`, `WOOD_*`, `TREE*_WOOD_*`, the `LIFE_<P>` suffixes. **DONE 2026-12-08**: every attribute 0 unless a script sets it (CPATR attributes are wiped at load), except SPELL_DELAY 12; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
 - tick.md: formations: slot table and 16-unit pitch, the controller's jitter rhythm, does it advance across the map,
   the ">= 568 units off slot" drop condition, joining together or one at a time.
 - combat.md: is a "challenge escalation" step needed once the auto-attack filter treats fight/pre-fight alike
