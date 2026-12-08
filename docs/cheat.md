@@ -1830,3 +1830,7 @@ the level clear removes it). Flag 0x80000 is the per-cell blocking-object flag (
 0x10: prayer head 9 and an active portal 14). The diagonal bit matched, on every cell, "the corner farthest from the
 4-corner average is (x,z) or (x+1,z+1)"; the opposite-pair hypothesis matched only 14009. Spec: pop3-rev-analysis.md
 "Walkable slope".
+Same check on levels 2, 9 and 18 (`set_star_map_level.py`, cell table read at start): diagonal rule 16384/16384 on
+each; flag 0x4 = the file's NoAccessSquares on each (level 2: 40 cells, 9 and 18: none); flag 0x80000 cells = the
+cells of the prayer heads in state 10 (level 2: 2, level 9: 4, level 18: 3). In the tutorial only 1 of 9 heads
+flags its cell: the other 8 are state-0 templates (trigger clone targets, not linked to a cell).
