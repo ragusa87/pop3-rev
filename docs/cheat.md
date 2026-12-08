@@ -1798,3 +1798,11 @@ the first 5 friendly pushes (BLAST_FRIEND_AFFECT, duplicates counted) - which al
 1024/1145 that were never pushed. 5 ms sampling (`mesurements/blast_push_hf.log`): the push turn moves the person
 twice (no intermediate state), later turns once. Spec: pop3-rev-analysis.md "Blast push and flight", "Who is
 pushed, how often, and the launch".
+
+## Blast: which turns move a pushed person twice, live (2026-12-08)
+Asked after the open-populous tutorial rerun. Level 16, Blast on brave 1770, life poked to 0 the moment it was launched
+(`mesurements/blast_dead_flyer.log`): after the launch turn (+328 up, -382 z) it moved once per turn (-188, -186...)
+although dead, so death does not double. With the patched-run push records (enemy 1060 pushed on all three ticks, at
+0, 382, 764 from the centre) and the tutorial brave (an enemy, -382 z on each of 3 turns): a person moves two steps
+on every turn it is pushed, one otherwise. The ring iterator's repeat happens only when it moves to the next ring:
+the last ring of a tick is not walked twice. Spec: pop3-rev-analysis.md "Who is pushed, how often, and the launch".

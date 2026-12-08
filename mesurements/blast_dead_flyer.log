@@ -1,0 +1,270 @@
+ 0.000 turn 11 id 1766 st 19 pos (9984,4352) h 177 vel (-32,0,40) life 966
+ 0.000 turn 11 id 1767 st 19 pos (9472,4352) h 157 vel (18,0,-84) life 886
+ 0.000 turn 11 id 1768 st 19 pos (9472,5376) h 112 vel (-4,0,-74) life 889
+ 0.000 turn 11 id 1769 st 19 pos (9984,5376) h 164 vel (-13,0,-64) life 750
+ 0.000 turn 11 id 1770 st 19 pos (10496,5376) h 149 vel (-46,0,-46) life 943
+ 0.000 turn 11 id 1771 st 19 pos (10496,4352) h 159 vel (-63,0,-63) life 762
+ 0.447 turn 17 id 1766 st 19 pos (9954,4390) h 176 vel (-30,-32,38) life 966
+ 0.447 turn 17 id 1769 st 19 pos (9984,5376) h 170 vel (-13,0,-64) life 750
+ 0.706 turn 20 id 1766 st 19 pos (9954,4390) h 192 vel (-30,-32,38) life 966
+ 0.707 turn 20 id 1767 st 19 pos (9472,4352) h 192 vel (18,0,-84) life 886
+ 0.707 turn 20 id 1768 st 19 pos (9472,5376) h 191 vel (-4,0,-74) life 889
+ 0.707 turn 20 id 1769 st 19 pos (9984,5376) h 192 vel (-13,0,-64) life 750
+ 0.707 turn 20 id 1770 st 19 pos (10496,5376) h 191 vel (-46,0,-46) life 943
+ 0.707 turn 20 id 1771 st 19 pos (10496,4352) h 192 vel (-63,0,-63) life 762
+ 0.774 turn 21 id 1768 st 19 pos (9472,5376) h 192 vel (-4,0,-74) life 889
+ 0.774 turn 21 id 1770 st 19 pos (10496,5376) h 192 vel (-46,0,-46) life 943
+ 5.502 turn 78 id 1769 st 19 pos (9782,5250) h 244 vel (-100,-6,-62) life 750
+turn 78: id 1770 launched, life set 0
+ 5.503 turn 78 id 1770 st 19 pos (10406,4994) h 520 vel (-44,132,-190) life 943
+ 5.503 turn 78 id 1771 st 19 pos (10372,4170) h 192 vel (-61,-45,-90) life 762
+ 5.506 turn 78 id 1770 st 19 pos (10406,4994) h 520 vel (-44,132,-190) life 0
+ 5.588 turn 79 id 1769 st 19 pos (9684,5190) h 206 vel (-98,-38,-60) life 750
+ 5.588 turn 79 id 1770 st 19 pos (10364,4806) h 620 vel (-42,100,-188) life 0
+ 5.588 turn 79 id 1771 st 19 pos (10339,4108) h 192 vel (-33,-45,-62) life 762
+ 5.668 turn 80 id 1769 st 19 pos (9588,5132) h 192 vel (-96,-70,-58) life 750
+ 5.668 turn 80 id 1770 st 19 pos (10324,4620) h 688 vel (-40,68,-186) life 0
+ 5.668 turn 80 id 1771 st 19 pos (10334,4074) h 192 vel (-5,-45,-34) life 762
+ 5.759 turn 81 id 1769 st 19 pos (9520,5102) h 192 vel (-68,-70,-30) life 750
+ 5.760 turn 81 id 1770 st 19 pos (10286,4436) h 724 vel (-38,36,-184) life 0
+ 5.760 turn 81 id 1771 st 19 pos (10383,4002) h 192 vel (49,0,-72) life 762
+ 5.842 turn 82 id 1769 st 19 pos (9480,5100) h 192 vel (-40,-70,-2) life 750
+ 5.842 turn 82 id 1770 st 19 pos (10250,4254) h 728 vel (-36,4,-182) life 0
+ 5.842 turn 82 id 1771 st 19 pos (10429,3935) h 192 vel (46,0,-67) life 762
+ 5.920 turn 83 id 1769 st 19 pos (9426,5041) h 192 vel (-54,0,-59) life 750
+ 5.920 turn 83 id 1770 st 19 pos (10216,4074) h 700 vel (-34,-28,-180) life 0
+ 5.920 turn 83 id 1771 st 19 pos (10496,3840) h 192 vel (46,0,-67) life 762
+ 6.014 turn 84 id 1769 st 19 pos (9445,4964) h 192 vel (19,0,-77) life 750
+ 6.014 turn 84 id 1770 st 19 pos (10184,3896) h 640 vel (-32,-60,-178) life 0
+ 6.094 turn 85 id 1769 st 19 pos (9472,4864) h 192 vel (19,0,-77) life 750
+ 6.094 turn 85 id 1770 st 19 pos (10154,3720) h 548 vel (-30,-92,-176) life 0
+ 6.190 turn 86 id 1770 st 19 pos (10126,3546) h 424 vel (-28,-124,-174) life 0
+ 6.247 turn 87 id 1770 st 19 pos (10100,3374) h 268 vel (-26,-156,-172) life 0
+ 6.339 turn 88 id 1770 st 19 pos (10076,3204) h 192 vel (-24,-188,-170) life 0
+ 6.428 turn 89 id 1770 st 19 pos (10076,3062) h 190 vel (0,-188,-142) life 0
+ 6.498 turn 90 id 1770 st 19 pos (10076,2922) h 172 vel (0,-188,-140) life 0
+ 6.589 turn 91 id 1770 st 19 pos (10076,2784) h 154 vel (0,-188,-138) life 0
+ 6.682 turn 92 id 1770 st 19 pos (10076,2648) h 131 vel (0,-188,-136) life 0
+ 6.766 turn 93 id 1770 st 19 pos (10076,2505) h 116 vel (0,-188,-143) life 0
+ 6.825 turn 94 id 1770 st 19 pos (10076,2390) h 116 vel (0,-188,-115) life 0
+ 6.911 turn 95 id 1770 st 19 pos (10076,2316) h 121 vel (0,-188,-74) life 0
+ 7.010 turn 96 id 1770 st 3 pos (10076,2283) h 124 vel (0,-188,-33) life 0
+14.225 turn 183 id 1770 st 1 pos (55144,22834) h 121 vel (0,0,0) life 0
+18.202 turn 231 id 1770 st 1 pos (47098,52473) h 256 vel (0,0,0) life 0
+18.304 turn 232 id 1770 st 1 pos (47050,52416) h 256 vel (0,0,0) life 0
+18.371 turn 233 id 1770 st 1 pos (47002,52359) h 256 vel (0,0,0) life 0
+18.459 turn 234 id 1770 st 1 pos (46954,52302) h 256 vel (0,0,0) life 0
+18.548 turn 235 id 1770 st 1 pos (46906,52245) h 256 vel (0,0,0) life 0
+18.637 turn 236 id 1770 st 1 pos (46858,52188) h 256 vel (0,0,0) life 0
+18.704 turn 237 id 1770 st 1 pos (46810,52131) h 256 vel (0,0,0) life 0
+18.803 turn 238 id 1770 st 1 pos (46762,52074) h 256 vel (0,0,0) life 0
+18.876 turn 239 id 1770 st 1 pos (46714,52017) h 256 vel (0,0,0) life 0
+18.968 turn 240 id 1770 st 1 pos (46666,51960) h 256 vel (0,0,0) life 0
+19.032 turn 241 id 1770 st 1 pos (46618,51903) h 256 vel (0,0,0) life 0
+19.118 turn 242 id 1770 st 1 pos (46570,51846) h 256 vel (0,0,0) life 0
+19.204 turn 243 id 1770 st 1 pos (46522,51789) h 256 vel (0,0,0) life 0
+19.289 turn 244 id 1770 st 1 pos (46474,51732) h 256 vel (0,0,0) life 0
+19.384 turn 245 id 1770 st 1 pos (46426,51675) h 256 vel (0,0,0) life 0
+19.441 turn 246 id 1770 st 1 pos (46378,51618) h 256 vel (0,0,0) life 0
+19.530 turn 247 id 1770 st 1 pos (46330,51561) h 256 vel (0,0,0) life 0
+19.633 turn 248 id 1770 st 1 pos (46282,51504) h 256 vel (0,0,0) life 0
+20.045 turn 253 id 1770 st 1 pos (50767,21065) h 114 vel (0,0,0) life 0
+20.117 turn 254 id 1770 st 1 pos (50769,21004) h 114 vel (0,0,0) life 0
+20.212 turn 255 id 1770 st 1 pos (50771,20943) h 114 vel (0,0,0) life 0
+20.276 turn 255 id 1770 st 1 pos (50773,20882) h 114 vel (0,0,0) life 0
+20.372 turn 257 id 1770 st 1 pos (50775,20821) h 114 vel (0,0,0) life 0
+20.461 turn 258 id 1770 st 1 pos (50777,20760) h 114 vel (0,0,0) life 0
+20.528 turn 259 id 1770 st 1 pos (50779,20699) h 114 vel (0,0,0) life 0
+20.618 turn 260 id 1770 st 1 pos (50781,20638) h 114 vel (0,0,0) life 0
+20.713 turn 261 id 1770 st 1 pos (50783,20577) h 114 vel (0,0,0) life 0
+20.776 turn 262 id 1770 st 1 pos (50785,20516) h 114 vel (0,0,0) life 0
+20.877 turn 263 id 1770 st 1 pos (50787,20455) h 114 vel (0,0,0) life 0
+20.936 turn 264 id 1770 st 1 pos (50789,20394) h 114 vel (0,0,0) life 0
+21.039 turn 265 id 1770 st 1 pos (50791,20333) h 114 vel (0,0,0) life 0
+21.108 turn 266 id 1770 st 1 pos (50793,20272) h 114 vel (0,0,0) life 0
+21.215 turn 267 id 1770 st 1 pos (50795,20211) h 114 vel (0,0,0) life 0
+21.289 turn 268 id 1770 st 1 pos (50797,20150) h 114 vel (0,0,0) life 0
+21.355 turn 269 id 1770 st 1 pos (50799,20089) h 114 vel (0,0,0) life 0
+21.452 turn 270 id 1770 st 1 pos (50801,20028) h 114 vel (0,0,0) life 0
+21.540 turn 271 id 1770 st 1 pos (50803,19967) h 114 vel (0,0,0) life 0
+21.613 turn 272 id 1770 st 1 pos (50805,19906) h 114 vel (0,0,0) life 0
+21.708 turn 273 id 1770 st 1 pos (50807,19845) h 114 vel (0,0,0) life 0
+21.772 turn 274 id 1770 st 1 pos (50809,19784) h 114 vel (0,0,0) life 0
+21.858 turn 275 id 1770 st 1 pos (50811,19723) h 114 vel (0,0,0) life 0
+21.953 turn 276 id 1770 st 1 pos (50813,19662) h 114 vel (0,0,0) life 0
+22.048 turn 277 id 1770 st 1 pos (50815,19601) h 114 vel (0,0,0) life 0
+22.109 turn 278 id 1770 st 1 pos (50817,19540) h 114 vel (0,0,0) life 0
+22.205 turn 279 id 1770 st 1 pos (50819,19479) h 114 vel (0,0,0) life 0
+22.291 turn 280 id 1770 st 1 pos (50821,19418) h 114 vel (0,0,0) life 0
+22.356 turn 281 id 1770 st 1 pos (50823,19357) h 114 vel (0,0,0) life 0
+22.444 turn 282 id 1770 st 1 pos (50825,19296) h 114 vel (0,0,0) life 0
+22.539 turn 283 id 1770 st 1 pos (50827,19235) h 114 vel (0,0,0) life 0
+22.602 turn 284 id 1770 st 1 pos (50829,19174) h 114 vel (0,0,0) life 0
+22.691 turn 285 id 1770 st 1 pos (50831,19113) h 114 vel (0,0,0) life 0
+22.779 turn 286 id 1770 st 1 pos (50833,19052) h 114 vel (0,0,0) life 0
+22.863 turn 287 id 1770 st 1 pos (50835,18991) h 114 vel (0,0,0) life 0
+22.933 turn 288 id 1770 st 1 pos (50837,18930) h 114 vel (0,0,0) life 0
+23.026 turn 289 id 1770 st 1 pos (50839,18869) h 114 vel (0,0,0) life 0
+23.127 turn 290 id 1770 st 1 pos (50841,18808) h 114 vel (0,0,0) life 0
+23.189 turn 291 id 1770 st 1 pos (50843,18747) h 114 vel (0,0,0) life 0
+23.281 turn 292 id 1770 st 1 pos (50845,18686) h 114 vel (0,0,0) life 0
+23.373 turn 293 id 1770 st 1 pos (50847,18625) h 114 vel (0,0,0) life 0
+23.431 turn 294 id 1770 st 1 pos (50849,18564) h 114 vel (0,0,0) life 0
+23.520 turn 294 id 1770 st 1 pos (50851,18503) h 114 vel (0,0,0) life 0
+23.617 turn 296 id 1770 st 1 pos (50853,18442) h 114 vel (0,0,0) life 0
+23.681 turn 297 id 1770 st 1 pos (50855,18381) h 114 vel (0,0,0) life 0
+23.773 turn 298 id 1770 st 1 pos (50857,18320) h 114 vel (0,0,0) life 0
+23.863 turn 299 id 1770 st 1 pos (50859,18259) h 114 vel (0,0,0) life 0
+23.924 turn 300 id 1770 st 1 pos (50861,18198) h 114 vel (0,0,0) life 0
+24.023 turn 301 id 1770 st 1 pos (50863,18137) h 114 vel (0,0,0) life 0
+24.120 turn 302 id 1770 st 1 pos (50865,18076) h 114 vel (0,0,0) life 0
+24.192 turn 303 id 1770 st 1 pos (50867,18015) h 114 vel (0,0,0) life 0
+24.284 turn 304 id 1770 st 1 pos (50869,17954) h 114 vel (0,0,0) life 0
+24.348 turn 304 id 1770 st 1 pos (50871,17893) h 114 vel (0,0,0) life 0
+24.439 turn 306 id 1770 st 1 pos (50873,17832) h 114 vel (0,0,0) life 0
+24.529 turn 307 id 1770 st 1 pos (50875,17771) h 114 vel (0,0,0) life 0
+24.854 turn 311 id 1770 st 10 pos (46848,49856) h 100 vel (0,0,0) life 879
+24.949 turn 312 id 1770 st 17 pos (46848,49856) h 100 vel (0,0,0) life 879
+25.010 turn 313 id 1770 st 17 pos (46848,49856) h 100 vel (-80,0,0) life 879
+25.118 turn 314 id 1770 st 17 pos (46848,49856) h 100 vel (-57,0,56) life 879
+25.178 turn 315 id 1770 st 17 pos (46848,49856) h 100 vel (0,0,80) life 879
+25.265 turn 316 id 1770 st 17 pos (46848,49936) h 100 vel (0,0,80) life 879
+25.354 turn 317 id 1770 st 17 pos (46848,50016) h 100 vel (0,0,80) life 879
+25.448 turn 318 id 1770 st 17 pos (46848,50096) h 100 vel (0,0,80) life 879
+25.515 turn 319 id 1770 st 17 pos (46848,50176) h 100 vel (0,0,80) life 879
+25.605 turn 320 id 1770 st 17 pos (46848,50256) h 100 vel (0,0,80) life 879
+25.697 turn 321 id 1770 st 17 pos (46848,50336) h 100 vel (0,0,80) life 879
+25.752 turn 322 id 1770 st 17 pos (46848,50416) h 100 vel (0,0,80) life 879
+25.841 turn 323 id 1770 st 17 pos (46848,50496) h 100 vel (0,0,80) life 879
+25.930 turn 324 id 1770 st 17 pos (46848,50576) h 100 vel (0,0,80) life 879
+26.015 turn 325 id 1770 st 17 pos (46848,50656) h 100 vel (0,0,80) life 879
+26.083 turn 326 id 1770 st 19 pos (46848,50736) h 100 vel (0,0,80) life 879
+26.175 turn 327 id 1770 st 19 pos (46848,50812) h 100 vel (0,0,76) life 879
+26.261 turn 328 id 1770 st 19 pos (46848,50944) h 100 vel (0,0,85) life 879
+26.689 turn 333 id 1770 st 14 pos (46848,50944) h 100 vel (0,0,85) life 879
+27.326 turn 341 id 1770 st 10 pos (46790,50893) h 100 vel (-58,0,-51) life 879
+27.416 turn 342 id 1770 st 10 pos (46700,50897) h 100 vel (-90,0,4) life 879
+27.516 turn 343 id 1770 st 10 pos (46610,50901) h 100 vel (-90,0,4) life 879
+27.578 turn 344 id 1770 st 10 pos (46520,50905) h 100 vel (-90,0,4) life 879
+27.667 turn 345 id 1770 st 10 pos (46430,50909) h 100 vel (-90,0,4) life 879
+27.760 turn 346 id 1770 st 10 pos (46340,50913) h 100 vel (-90,0,4) life 879
+27.827 turn 347 id 1770 st 10 pos (46250,50918) h 95 vel (-90,0,5) life 879
+27.936 turn 348 id 1770 st 10 pos (46155,50923) h 89 vel (-95,0,5) life 879
+27.994 turn 349 id 1770 st 10 pos (46060,50928) h 85 vel (-95,0,5) life 879
+28.092 turn 349 id 1770 st 10 pos (45970,50933) h 84 vel (-90,0,5) life 879
+28.161 turn 351 id 1770 st 10 pos (45900,50893) h 87 vel (-70,0,-40) life 879
+28.261 turn 352 id 1770 st 10 pos (45830,50853) h 89 vel (-70,0,-40) life 879
+28.326 turn 353 id 1770 st 10 pos (45760,50813) h 92 vel (-70,0,-40) life 879
+28.424 turn 354 id 1770 st 10 pos (45690,50773) h 94 vel (-70,0,-40) life 879
+28.495 turn 355 id 1770 st 10 pos (45620,50733) h 97 vel (-70,0,-40) life 879
+28.593 turn 356 id 1770 st 10 pos (45550,50693) h 99 vel (-70,0,-40) life 879
+28.654 turn 357 id 1770 st 10 pos (45480,50653) h 100 vel (-70,0,-40) life 879
+28.745 turn 357 id 1770 st 10 pos (45401,50608) h 100 vel (-79,0,-45) life 879
+28.844 turn 359 id 1770 st 10 pos (45322,50564) h 100 vel (-79,0,-44) life 879
+28.915 turn 360 id 1770 st 10 pos (45243,50520) h 100 vel (-79,0,-44) life 879
+29.008 turn 361 id 1770 st 10 pos (45164,50476) h 100 vel (-79,0,-44) life 879
+29.069 turn 362 id 1770 st 10 pos (45085,50432) h 100 vel (-79,0,-44) life 879
+29.163 turn 363 id 1770 st 10 pos (45006,50388) h 96 vel (-79,0,-44) life 879
+29.266 turn 364 id 1770 st 10 pos (44918,50339) h 89 vel (-88,0,-49) life 879
+29.323 turn 365 id 1770 st 10 pos (44825,50287) h 76 vel (-93,0,-52) life 879
+29.418 turn 366 id 1770 st 10 pos (44744,50241) h 65 vel (-81,0,-46) life 879
+29.485 turn 367 id 1770 st 10 pos (44683,50206) h 57 vel (-61,0,-35) life 879
+29.580 turn 368 id 1770 st 10 pos (44615,50167) h 49 vel (-68,0,-39) life 879
+29.669 turn 369 id 1770 st 10 pos (44559,50135) h 45 vel (-56,0,-32) life 879
+29.758 turn 370 id 1770 st 10 pos (44497,50100) h 45 vel (-62,0,-35) life 879
+29.830 turn 371 id 1770 st 10 pos (44431,50063) h 46 vel (-66,0,-37) life 879
+29.925 turn 372 id 1770 st 10 pos (44373,50030) h 48 vel (-58,0,-33) life 879
+29.985 turn 373 id 1770 st 10 pos (44312,49995) h 50 vel (-61,0,-35) life 879
+30.070 turn 374 id 1770 st 10 pos (44250,49960) h 52 vel (-62,0,-35) life 879
+30.162 turn 375 id 1770 st 10 pos (44189,49925) h 54 vel (-61,0,-35) life 879
+30.251 turn 376 id 1770 st 10 pos (44127,49890) h 56 vel (-62,0,-35) life 879
+30.314 turn 377 id 1770 st 10 pos (44066,49855) h 58 vel (-61,0,-35) life 879
+30.409 turn 378 id 1770 st 10 pos (44004,49820) h 56 vel (-62,0,-35) life 879
+30.501 turn 379 id 1770 st 10 pos (43931,49779) h 51 vel (-73,0,-41) life 879
+30.586 turn 380 id 1770 st 10 pos (43844,49730) h 43 vel (-87,0,-49) life 879
+30.671 turn 381 id 1770 st 10 pos (43761,49684) h 36 vel (-83,0,-46) life 879
+30.729 turn 382 id 1770 st 10 pos (43674,49635) h 30 vel (-87,0,-49) life 879
+30.817 turn 383 id 1770 st 10 pos (43591,49589) h 24 vel (-83,0,-46) life 879
+30.914 turn 384 id 1770 st 10 pos (43508,49543) h 19 vel (-83,0,-46) life 879
+30.980 turn 385 id 1770 st 10 pos (43443,49507) h 22 vel (-65,0,-36) life 879
+31.066 turn 386 id 1770 st 10 pos (43354,49501) h 22 vel (-89,0,-6) life 879
+31.152 turn 387 id 1770 st 10 pos (43265,49495) h 21 vel (-89,0,-6) life 879
+31.243 turn 388 id 1770 st 10 pos (43176,49489) h 19 vel (-89,0,-6) life 879
+31.328 turn 389 id 1770 st 10 pos (43118,49449) h 22 vel (-58,0,-40) life 879
+31.417 turn 390 id 1770 st 10 pos (43060,49409) h 25 vel (-58,0,-40) life 879
+31.487 turn 391 id 1770 st 10 pos (43002,49368) h 28 vel (-58,0,-41) life 879
+31.579 turn 392 id 1770 st 10 pos (42960,49338) h 27 vel (-42,0,-30) life 879
+32.642 turn 405 id 1770 st 10 pos (42926,49433) h 15 vel (-34,0,95) life 879
+32.742 turn 406 id 1770 st 10 pos (42892,49528) h 3 vel (-34,0,95) life 879
+32.809 turn 407 id 1770 st 10 pos (42861,49613) h 1 vel (-31,0,85) life 879
+32.901 turn 408 id 1770 st 10 pos (42832,49694) h 0 vel (-29,0,81) life 879
+32.995 turn 409 id 1770 st 10 pos (42803,49775) h 0 vel (-29,0,81) life 879
+33.062 turn 410 id 1770 st 10 pos (42774,49856) h 0 vel (-29,0,81) life 879
+33.157 turn 411 id 1770 st 10 pos (42751,49923) h 0 vel (-23,0,67) life 879
+33.246 turn 412 id 1770 st 10 pos (42750,49925) h 0 vel (-1,0,2) life 879
+34.963 turn 433 id 1770 st 10 pos (42810,49863) h 0 vel (60,0,-62) life 879
+35.048 turn 434 id 1770 st 10 pos (42870,49801) h 0 vel (60,0,-62) life 879
+35.146 turn 435 id 1770 st 10 pos (42930,49740) h 0 vel (60,0,-61) life 879
+35.211 turn 436 id 1770 st 10 pos (42990,49679) h 0 vel (60,0,-61) life 879
+35.300 turn 437 id 1770 st 10 pos (43043,49625) h 4 vel (53,0,-54) life 879
+35.381 turn 438 id 1770 st 10 pos (43051,49559) h 11 vel (8,0,-66) life 879
+35.461 turn 439 id 1770 st 10 pos (43059,49493) h 17 vel (8,0,-66) life 879
+35.568 turn 440 id 1770 st 10 pos (43067,49427) h 24 vel (8,0,-66) life 879
+36.303 turn 449 id 1770 st 10 pos (42981,49403) h 23 vel (-86,0,-24) life 879
+36.390 turn 450 id 1770 st 10 pos (42937,49391) h 20 vel (-44,0,-12) life 879
+37.469 turn 463 id 1770 st 17 pos (42937,49391) h 20 vel (-44,0,-12) life 879
+37.555 turn 464 id 1770 st 17 pos (42942,49326) h 27 vel (5,0,-65) life 879
+37.642 turn 465 id 1770 st 17 pos (42971,49273) h 34 vel (29,0,-53) life 879
+37.718 turn 466 id 1770 st 17 pos (42998,49225) h 42 vel (27,0,-48) life 879
+37.783 turn 467 id 1770 st 17 pos (43030,49168) h 48 vel (32,0,-57) life 879
+37.872 turn 468 id 1770 st 17 pos (43062,49111) h 54 vel (32,0,-57) life 879
+37.953 turn 469 id 1770 st 17 pos (43096,49050) h 59 vel (34,0,-61) life 879
+38.037 turn 470 id 1770 st 17 pos (43128,48993) h 66 vel (32,0,-57) life 879
+38.119 turn 471 id 1770 st 17 pos (43160,48936) h 72 vel (32,0,-57) life 879
+38.209 turn 472 id 1770 st 17 pos (43194,48875) h 78 vel (34,0,-61) life 879
+38.291 turn 473 id 1770 st 17 pos (43228,48814) h 84 vel (34,0,-61) life 879
+38.383 turn 474 id 1770 st 17 pos (43260,48757) h 89 vel (32,0,-57) life 879
+38.475 turn 475 id 1770 st 17 pos (43292,48700) h 94 vel (32,0,-57) life 879
+38.530 turn 476 id 1770 st 17 pos (43324,48643) h 99 vel (32,0,-57) life 879
+38.622 turn 477 id 1770 st 17 pos (43366,48569) h 94 vel (42,0,-74) life 879
+38.720 turn 478 id 1770 st 17 pos (43411,48491) h 95 vel (45,0,-78) life 879
+38.784 turn 479 id 1770 st 17 pos (43438,48443) h 104 vel (27,0,-48) life 879
+38.870 turn 480 id 1770 st 17 pos (43463,48399) h 112 vel (25,0,-44) life 879
+38.950 turn 481 id 1770 st 17 pos (43488,48355) h 120 vel (25,0,-44) life 879
+39.043 turn 482 id 1770 st 17 pos (43513,48311) h 128 vel (25,0,-44) life 879
+39.128 turn 483 id 1770 st 17 pos (43538,48268) h 137 vel (25,0,-43) life 879
+39.215 turn 484 id 1770 st 17 pos (43563,48225) h 146 vel (25,0,-43) life 879
+39.300 turn 485 id 1770 st 17 pos (43591,48177) h 156 vel (28,0,-48) life 879
+39.384 turn 486 id 1770 st 17 pos (43614,48138) h 166 vel (23,0,-39) life 879
+39.470 turn 487 id 1770 st 19 pos (43642,48090) h 175 vel (28,0,-48) life 879
+39.527 turn 488 id 1770 st 19 pos (43671,48041) h 183 vel (29,0,-49) life 879
+39.616 turn 489 id 1770 st 19 pos (43709,48024) h 192 vel (38,0,-17) life 879
+39.702 turn 490 id 1770 st 19 pos (43752,48005) h 203 vel (43,0,-19) life 879
+39.786 turn 491 id 1770 st 19 pos (43799,47984) h 213 vel (47,0,-21) life 879
+39.875 turn 492 id 1770 st 19 pos (43842,47965) h 223 vel (43,0,-19) life 879
+39.963 turn 493 id 1770 st 19 pos (43897,47942) h 236 vel (31,0,-14) life 879
+40.295 turn 497 id 1770 st 19 pos (43834,47863) h 226 vel (-63,0,-79) life 879
+40.384 turn 498 id 1770 st 19 pos (43776,47792) h 217 vel (-63,0,-79) life 879
+42.273 turn 521 id 1770 st 19 pos (43776,47792) h 229 vel (-63,0,-79) life 879
+42.614 turn 525 id 1770 st 35 pos (43776,47792) h 229 vel (-63,0,-79) life 879
+42.936 turn 529 id 1770 st 35 pos (43776,47792) h 241 vel (-63,0,-79) life 879
+43.621 turn 537 id 1770 st 35 pos (43776,47792) h 253 vel (-63,0,-79) life 879
+44.277 turn 545 id 1770 st 35 pos (43776,47792) h 261 vel (-63,0,-79) life 879
+44.524 turn 548 id 1770 st 10 pos (43776,47792) h 261 vel (-63,0,-79) life 879
+44.615 turn 549 id 1770 st 19 pos (43776,47792) h 261 vel (-63,0,-79) life 879
+44.675 turn 550 id 1770 st 19 pos (43776,47883) h 254 vel (0,0,91) life 879
+44.763 turn 551 id 1770 st 19 pos (43776,48012) h 227 vel (0,0,112) life 879
+44.853 turn 552 id 1770 st 14 pos (43776,48012) h 227 vel (0,0,112) life 879
+45.590 turn 561 id 1770 st 19 pos (43776,48012) h 227 vel (0,0,112) life 879
+45.670 turn 562 id 1770 st 19 pos (43771,47963) h 237 vel (-5,0,-49) life 879
+45.752 turn 563 id 1770 st 19 pos (43776,48012) h 227 vel (6,0,66) life 879
+46.937 turn 577 id 1770 st 19 pos (43776,47952) h 240 vel (0,0,-34) life 879
+51.653 turn 634 id 1770 st 14 pos (43776,47920) h 246 vel (0,-32,-32) life 879
+52.572 turn 645 id 1770 st 10 pos (43715,47869) h 244 vel (-61,0,-51) life 879
+52.660 turn 646 id 1770 st 10 pos (43766,47869) h 255 vel (51,0,0) life 879
+52.724 turn 647 id 1770 st 10 pos (43842,47869) h 256 vel (76,0,0) life 879
+52.835 turn 648 id 1770 st 10 pos (43928,47869) h 256 vel (86,0,0) life 879
+52.905 turn 649 id 1770 st 10 pos (44014,47869) h 256 vel (86,0,0) life 879
+53.004 turn 650 id 1770 st 10 pos (44100,47869) h 256 vel (86,0,0) life 879
+53.066 turn 651 id 1770 st 10 pos (44185,47869) h 256 vel (85,0,0) life 879
+53.171 turn 652 id 1770 st 10 pos (44270,47869) h 256 vel (85,0,0) life 879
