@@ -1806,3 +1806,9 @@ although dead, so death does not double. With the patched-run push records (enem
 0, 382, 764 from the centre) and the tutorial brave (an enemy, -382 z on each of 3 turns): a person moves two steps
 on every turn it is pushed, one otherwise. The ring iterator's repeat happens only when it moves to the next ring:
 the last ring of a tick is not walked twice. Spec: pop3-rev-analysis.md "Who is pushed, how often, and the launch".
+
+## MWSEARCH.DAT format, checked (2026-12-08)
+32 header records (u16 byte offset from byte 128, u16 count), then signed byte pairs (dx, dz); 3205 cells. Verified
+against the whole file: ring r = all (dx, dz) with floor(sqrt(dx^2 + dz^2)) == r, ordered by atan2(dx, dz) in
+0..2*pi (clockwise from +z), no exceptions. Person-table arrival bytes (0x5A708E + type*50): shaman 5, every other
+person 12, so move-order arrival tolerance 216 / 440 per axis.
