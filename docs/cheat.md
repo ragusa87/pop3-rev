@@ -1766,3 +1766,20 @@ launch 164, vel 132 next turn (units 1827, 1831, both exactly on the blast centr
 (-52,-190 after drag). Flight on the centre: about 40 degrees, peak 536 above ground at turn 5, down after about 11
 turns, about 2200 units away. Tutorial brave (vert_k 30): rose 56 = 2 * 28 on its commit turn, a 3-turn hop.
 Written up in pop3-rev-analysis.md "Blast push and flight", "Measured flight".
+
+## Blast at several offsets, live (level 16, 2026-12-08)
+Asked to blast around a unit at a few distances. Level 16 via `set_star_map_level.py 16`, Blast charges poked
+(`0x960720` low nibble), wildmen 1672-1674 given life 1000, `scripts/watch_blast_flight.py` logging
+(`mesurements/blast_level16_offsets.csv`). Three casts (blast turns 828-830, 2280-2282, 3195-3197), R 1280, push 140,
+vert 98 every time:
+- On brave 1770 (d 0): the same as the October trial: +328 on the launch turn, vel (-38, 132, -190): the old x
+  velocity kept, z pushed toward -z (angle 0x400 on the exact centre), a curve to 728 up.
+- On ground cell (19,9), braves at d 642 / 836 / 1012: each got exactly one push 140*f sideways (vel deltas
+  (1,-71), (-28,-40), (-28,-3) against predicted (0,-70), (-28,-39), (-29,-5)) and 98*f up, then two gravity steps
+  on the launch turn (vel.y -48 / -30 / -44 = old + 98f - 64): never airborne, a 90-250 unit slide, standing again
+  next turn. Shaman at 1.41-2.14 cells and braves beyond the radius untouched.
+- Walking wildman 1674 at d 787: one push, no lift (its walk overrides part of the slide).
+Corrects the "2 * 98 * f - 32" fit in "Blast flight shape" above: it is n * 98 * f - 64 after the launch turn, n = 2
+within about a cell (d 0, 151, 512), 1 beyond; the launch turn runs two physics steps (rise 196 + 132 = 328 at d 0).
+What decides n is not traced. The blast centre is the clicked point (one cast landed at (9958,5032), not a cell
+centre). Written up in pop3-rev-analysis.md "Blast push and flight", "Measured flight".
