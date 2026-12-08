@@ -9,8 +9,8 @@ section below already covers the topic, it says so; start there. Strike an item 
 `original-game-spec` skill) once answered.
 
 ### combat.md
-- Direct attack order on an invisible enemy: allowed? Any tribe flag for seeing invisible people (live, per tribe). **DONE 2026-12-08**: never hoverable, so no attack-this-person order; a cell-attack order arms but its target check rejects invisible people; only the free-spells cheat bit makes them visible; see pop3-rev-analysis.md "Order validation".
-- Explicit attack order on a wildman: let through? (only the auto-scan skip is traced). **DONE 2026-12-08**: refused at order time: no attack kind arms on tribe 0xFF, the click becomes a plain move; see pop3-rev-analysis.md "Order validation".
+- Direct attack order on an invisible enemy: allowed? Any tribe flag for seeing invisible people (live, per tribe). **DONE 2026-12-08**: never hoverable, so no attack-this-person order; a cell-attack order arms but its target check rejects invisible people; only the free-spells cheat bit makes them visible; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
+- Explicit attack order on a wildman: let through? (only the auto-scan skip is traced). **DONE 2026-12-08**: refused at order time: no attack kind arms on tribe 0xFF, the click becomes a plain move; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 - Sermon residue: building-target variant, the soul flying to the convert, the halving flag of the first check,
   listeners at once and range, preach anims 20-24 order, who is a conversion candidate. See "Combat" below.
 
@@ -42,7 +42,7 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Lightning's original bolt sprites: where they live.
 - Burning tree length to size 0 (ours 127 turns): what arms it.
 - Do Volcano fireballs and Blast's direct blast set the "panicking" blast flag like Firestorm? **DONE 2026-12-08**: no, only Firestorm's impact sets it; see pop3-rev-analysis.md "Blast panic flag and burning people".
-- Follow-up: what sets global 0x89C668 bit 0x4 (small lethal blasts) and 0x895DA7 bit 4 (no burn damage, vehicles skip too).
+- Follow-up: what sets global 0x895DA7 bit 4 (no burn damage, vehicles skip too). (0x89C668 bit 0x4 is the known tutorial/special-level flag, clear in campaign play.)
 - Person on fire (person state 31) movement: Panic's or its own. **DONE 2026-12-08**: its own: full random heading re-roll every 8 turns at speed 110, LIFE/32 damage per turn, never extinguished; see pop3-rev-analysis.md "Blast panic flag and burning people".
 - Fireball on water: splash/hiss (sound 0x55, hfx 1152); do Volcano fireballs light ground fires. **DONE 2026-12-08**: Firestorm on water: sound 0x55 + splash 7/0x2B (hfx 1152, sound 0x2C); Volcano fireballs have no water branch and light no ground fire directly, only via the burn cell igniting a tree; see pop3-rev-analysis.md "Blast panic flag and burning people".
 - Alpha effects (dust, markers): coloured through `alpha.dat` gold like the whirlwind?
@@ -78,7 +78,7 @@ section below already covers the topic, it says so; start there. Strike an item 
 - 5-cell levelling across the torus wrap.
 
 ### wood.md
-- Brave ordered onto an empty tree: refused or redirected at order time. **DONE 2026-12-08**: neither: the order holds only the clicked cell, the brave searches wood rings 0..8 around it on arrival and re-searches when its target goes; an emptied tree is gone or dormant (no wood source); see pop3-rev-analysis.md "Order validation".
+- Brave ordered onto an empty tree: refused or redirected at order time. **DONE 2026-12-08**: neither: the order holds only the clicked cell, the brave searches wood rings 0..8 around it on arrival and re-searches when its target goes; an emptied tree is gone or dormant (no wood source); see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 
 ### worship.md
 - Stone totem after a non-final completion (or no limit), and its smoke; soft curve `n < TriggerCount`.
@@ -89,11 +89,11 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Imprisoned shaman (level 15): what protects her, what ejects her.
 
 ### tribes.md / triggers.md
-- Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts). **DONE 2026-12-08**: N = byte 88 makes tribes 0..N-1 active, N-1 scripts loaded, things owned by tribe >= N skipped; see pop3-rev-analysis.md "Level header tribes".
+- Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts). **DONE 2026-12-08**: N = byte 88 makes tribes 0..N-1 active, N-1 scripts loaded, things owned by tribe >= N skipped; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 - Trigger types 0/1/2 on no object (30 walk-in triggers): what they wait for; `TriggerCount`, `InactiveTime`,
-  `StartInactive`. **DONE 2026-12-08**: PrayTime 0 = any tribe's person standing in the square, else praying people; type 1 = turn count, type 2 = tribe TriggerCount gone ~96 turns; InactiveTime adds InactiveTime/4 to PrayTime once; NumOccurences 0 = unlimited; see pop3-rev-analysis.md "Level triggers".
+  `StartInactive`. **DONE 2026-12-08**: PrayTime 0 = any tribe's person standing in the square, else praying people; type 1 = turn count, type 2 = tribe TriggerCount gone ~96 turns; InactiveTime adds InactiveTime/4 to PrayTime once; NumOccurences 0 = unlimited; see pop3-rev-analysis.md "Level triggers: walk-in, timed, tribe gone, firing and re-arming".
 - Follow-up: StartInactive != 0 looks like it never fires (no code re-enables it); check a level/script that uses it.
-- Type 0: "units pray" on a head vs "unit walks in" on a cell, same type? **DONE 2026-12-08**: same type; PrayTime 0 means walk-in (any person standing there), PrayTime > 0 needs praying people; see pop3-rev-analysis.md "Level triggers".
+- Type 0: "units pray" on a head vs "unit walks in" on a cell, same type? **DONE 2026-12-08**: same type; PrayTime 0 means walk-in (any person standing there), PrayTime > 0 needs praying people; see pop3-rev-analysis.md "Level triggers: walk-in, timed, tribe gone, firing and re-arming".
 
 ### ai.md
 - Level 2 training timeline per computer tribe (as done for level 1).
@@ -108,13 +108,13 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Native AI follow-ups: see "Native AI / AI scripting" below.
 
 ### level-data.md
-- Shaman omni flag (0x02, level 25): the rest of "God mode". **DONE 2026-12-08**: no shaman: casts always allowed, start at once, unlimited range, 2D shout; see pop3-rev-analysis.md "Shaman omnipresence".
+- Shaman omni flag (0x02, level 25): the rest of "God mode". **DONE 2026-12-08**: no shaman: casts always allowed, start at once, unlimited range, 2D shout; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 - Follow-up: where a shaman-less (omni) spell takes its start point.
-- Which level is the fog-exempt "level 99". **DONE 2026-12-08**: id 54, a pseudo-level that only returns to the star map; no real map is fog-exempt; see pop3-rev-analysis.md "Special level 54 and level names".
-- Fogged units clickable? **DONE 2026-12-08**: no: never drawn so never hovered; no click-select, query or unit-targeted spell; see pop3-rev-analysis.md "Order validation".
+- Which level is the fog-exempt "level 99". **DONE 2026-12-08**: id 54, a pseudo-level that only returns to the star map; no real map is fog-exempt; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
+- Fogged units clickable? **DONE 2026-12-08**: no: never drawn so never hovered; no click-select, query or unit-targeted spell; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 - Follow-up: drag-box and hotkey selection of fogged units (not traced).
 - What counts as "in view" for the sky dim.
-- Which language text number names each level. **DONE 2026-12-08**: a per-id switch, campaign 610..718 (not contiguous), MP 720-734, others 1240-1243; see pop3-rev-analysis.md "Special level 54 and level names".
+- Which language text number names each level. **DONE 2026-12-08**: a per-id switch, campaign 610..718 (not contiguous), MP 720-734, others 1240-1243; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
 
 ### terrain.md
 - Per-cell object shadow (0-15 ambient nibble): per-object-type weighting.
