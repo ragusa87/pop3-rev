@@ -84,7 +84,7 @@ sound_id	name	priority	volume	sync_frame	feature_area	status	trigger	role
 0x52	v_hdprey01..v_hdprey04 [269-272]	0x80	40	-	worship	named	0x43C21A	Worship prayer chant ('v_hdprey') while praying at a head/totem (order kind 27, 0x43BCC0 sub-state 2), any non-shaman with no sound attached.
 0x53	Bldg_fire04..Bldg_fire01 [368-371]	0x50	90	-	buildings	traced	0x408B65 (stop 0x408B80)	Burning building crackle loop (flags 0x40): every turn while the burn countdown is above 79 (the first ~48 turns). STOPPED (0x48A770) on the damage turn at countdown 79, so the remaining ~79 turns are silent. Live-confirmed timeline 2026-11-12.
 0x54	amb_spc007..amb_spc001 [325-331]	0x40	32	-	objects	traced	0x489A15	Space ambience ('amb_spc'), 1/128 per frame, only in the special/overlay view.
-0x55	Bouldersplash01..Bouldersplash03 [336-338]	0x80	127	-	spells	traced	0x511937	Firestorm/volcano fireball hits a WATER cell ('Bouldersplash'), with the type-0x2B splash (and its own 0x2C).
+0x55	Bouldersplash01..Bouldersplash03 [336-338]	0x80	127	-	spells	traced	0x511937	Firestorm fireball hits a WATER cell ('Bouldersplash'), played on the type-0x2B splash it creates (0x511914); Volcano fireballs have no water branch and never play it (2026-12-08).
 0x56	v_spy_bow001..v_spy_bow003 [196-198]	0x80	127	-	units	traced	0x489C8C, 0x489CED	Spy selection voice: a spy selected alone, or 1 spy in a group.
 0x57	v_pre_bow001..v_pre_bow004 [207-210]	0x80	127	-	units	traced	0x489C7A, 0x489D53	Preacher selection voice: a preacher selected alone, or 1 preacher in a group.
 0x58	v_bow001..v_bow007 [170-176]	0x80	127	-	units	traced	0x489C68, 0x489DA0	Follower selection voice ('v_bow', 7 variants): brave/warrior/firewarrior/wildman selected alone, or 1 such follower in a group.
