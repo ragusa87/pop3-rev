@@ -1695,3 +1695,14 @@ ground seen behind it; clicking empty ground aims at the exact sub-cell point.
 8. Kill a brave by life `+0x6E` = 0 (only takes effect while the sim runs - check no dialog is up).
 9. Clicks: `hov.sh`-style move -> `cursor_resync.py X Y` -> 1 px nudge -> wait 0.6 s -> mousedown/up; confirm with
    `pick.py` before clicking. Return with no dialog open toggles the planet view.
+
+## Mana income cadence and human bank, live (2026-12-08)
+Level 1, container rig (`scripts/docker/start_level1.sh`; a first container start runs `wineboot` for minutes, so
+the scripted keys can land on the main menu - re-send Return/Escape/Return; the opening message dialog pauses the
+game until Return). Player tribe 0x89D1C8, sampled with `livemem.py` through `scripts/docker/capture.sh`:
+- `+0x94D` (bank) stayed 0 the whole time: a human tribe never banks.
+- `+0x969 + 4*spell` (poured) counts up: Blast's (+0x971) went 1340 -> 7066 over turns 76-316, and `+0x959` equals
+  it (the only spell charging).
+- It grows by exactly `+0x95D` (last_income, 105 at the end) every 4 turns (turns 301, 306, 308, 313, 316). The
+  income gate (0x4ECADD) tests the turn against dword 0x5AA44C, live value 3; that slot is not among the exe's
+  named constants, so `constant.dat`'s `MANA_UPDATE_FREQ` 15 never reaches it: income every 4 turns, not 16.
