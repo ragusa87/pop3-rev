@@ -39,7 +39,7 @@ section below already covers the topic, it says so; start there. Strike an item 
 ### spells.md
 - Vault-learned spell: charges on landing, refill of a known spell, provided-shot high nibble kept? **DONE 2026-12-08**: +1 charge on landing (known or not, up to the cap), gifted nibble kept; a once reward adds +1 to both nibbles; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Bloodlust (model 20): which levels/scripts grant it. **DONE 2026-12-08**: only once-discoveries (level 16 things 4/7, levl2128); header bit 20 is un-learned in single player; no script grants it; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
-- Follow-up: hidden-spell gate 0x4C2CA0 returns false for a hidden spell in single player: can a discovered Bloodlust (level 16) be seen and cast at all? Live: pray at the head, read the panel and 0x96071E+20.
+- Follow-up: hidden-spell gate 0x4C2CA0 returns false for a hidden spell in single player: can a discovered Bloodlust (level 16) be seen and cast at all? Live: pray at the head, read the panel and 0x96071E+20. **DONE 2026-12-08** (live, level 16): it gets a tile and casts; see cheat.md "Discovered Bloodlust in single player".
 - Magical Shield and Bloodlust panel icons: where the sprites live.
 - Spell cursors: 40 = Armageddon, 43 = Ghost Army; gold arrow frame order and speed.
 - Lightning's original bolt sprites: where they live.

@@ -1725,3 +1725,13 @@ mousedown/mouseup). Reborn at turn 18834: **468 turns** after state 3, matching 
 Group-number key (ui_cmd 0xB7/0xB8, scan code 0x33 = `,`): `xdotool keydown comma` held 2-3 s, five tries, while
 reading 0x89D168..D16D: always 0. Inconclusive (this rig drops most keys, see the input notes); the keymap records
 94/95 (0x5D6250/0x5D625C: `33 b7 .. 09` press, `33 b8 .. 0c 40` release) support the static reading.
+
+## Discovered Bloodlust in single player, live (2026-12-08)
+Level 16 via `set_star_map_level.py 16` (saves backed up first). Level start: learned mask 0x96070A = 0xFFC9F7FC,
+bits 18/20/21 cleared despite the header. The two Bloodlust discoveries (6/2, +0x74 = 20, +0x80 = 3 "once") sit
+behind triggers 1833 (cell 231,5) and 1836 (93,69); setting trigger 1833's `+0x6D |= 2` fired it. After the opening
+dialog (closed by a mouse click on OK, window (233,180)), charge byte 0x960732 = 0x11 by turn 42, learned bit still
+clear. The bottom-left spell tile changed from "?" to the Bloodlust face with a red one-shot gem; clicking it
+(window (17,452)) showed the yellow range markers, clicking near the followers (420,225) cast it: byte 0, tile "?"
+again, 3 of 7 tribe-0 persons with +0x14 bit 0x80000. So the hidden-spell gate 0x4C2CA0 does not block a
+discovered hidden spell.
