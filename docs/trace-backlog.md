@@ -1,5 +1,143 @@
 # Trace backlog
 
+## Open-populous `[spec]` queue (snapshot 2026-12-08)
+
+Every `[spec]` item open in `open-populous/docs/todo/*.md` (plus `docs/plans/main-menu.md`), grouped by its todo
+file, roughly in the TODO.md priority order. Each line names the question; the todo file named in the heading has the
+full wording and the spec link. "live" = needs the running original, "static" = disassembly should do. Where an older
+section below already covers the topic, it says so; start there. Strike an item (and update the todo file via the
+`original-game-spec` skill) once answered.
+
+### combat.md
+- Direct attack order on an invisible enemy: allowed? Any tribe flag for seeing invisible people (live, per tribe).
+- Explicit attack order on a wildman: let through? (only the auto-scan skip is traced).
+- Sermon residue: building-target variant, the soul flying to the convert, the halving flag of the first check,
+  listeners at once and range, preach anims 20-24 order, who is a conversion candidate. See "Combat" below.
+
+### tick.md
+- Patrol: a deliberate "attack this unit" slot, or only reactive engagement? Can an attack point target a building
+  (engine yes, UI exposure open).
+- Panicking unit at an obstacle: turns or halts (live: push a unit toward a wall). Does a panic scream exist?
+
+### units.md
+- Settling (live): tumbled wood-carrier pose and per-100-wood debris puff + sound; can a unit be juggled forever?
+- Wildmen: shore cooldown reroll, state 6 walk timer, state 16 drinking length, tree-search rhythm.
+- Spies: the computer's spy-discovery task cadence (ours 32 turns). See "Spy disguise and infiltration" below.
+- Shaman reincarnation delay: length and what it depends on (mana, population).
+- Physics: do two firebolt knockbacks add up; landing in water; is a flung unit's task dropped or kept.
+- Which spells the shaman may cast from a vehicle (fire-type likely yes).
+- Vehicle huts: per-turn accumulator increment (replaces `LAUNCH_WORK`), crew 4/6 vs the 6/~20 occupant field,
+  door queue for types 13-16.
+- Steep ground: does the original stop walkers on steep cells at all, and at what slope (tutorial Blast lesson
+  shaman walks down a 400-500 edge face).
+- Unidentified anims: stranded pose, wildman death, drowning pose, anim 16 vs tornado.
+- Bored poses: the gate on warrior/firewarrior push-ups.
+
+### spells.md
+- Vault-learned spell: charges on landing, refill of a known spell, provided-shot high nibble kept?
+- Bloodlust (model 20): which levels/scripts grant it.
+- Magical Shield and Bloodlust panel icons: where the sprites live.
+- Spell cursors: 40 = Armageddon, 43 = Ghost Army; gold arrow frame order and speed.
+- Lightning's original bolt sprites: where they live.
+- Burning tree length to size 0 (ours 127 turns): what arms it.
+- Do Volcano fireballs and Blast's direct blast set the "panicking" blast flag like Firestorm?
+- Person on fire (person state 31) movement: Panic's or its own.
+- Fireball on water: splash/hiss (sound 0x55, hfx 1152); do Volcano fireballs light ground fires.
+- Alpha effects (dust, markers): coloured through `alpha.dat` gold like the whirlwind?
+- Whirlwind, play reports vs trace: thrown-out landing loss, funnel colour over sea, its end, drawn height.
+- Earthquake: one or two lava flows.
+- Swamp: which input sends "remove my swamp".
+- Conversion flash (effect 7/0x3A): its look (sprite, size, anchor).
+- Angel of Death: kill-count/duration check (outer sub-states of state 28), per-kill HP cost, angel-vs-angel
+  scaling, building attacks, how a dead angel leaves, vehicle passengers. See "Angel of Death" below.
+
+### mana.md
+- Cast cost: `incoming -= cost` alone, or also prepaid charges?
+- Odd mana in the spell share: where the remainder goes.
+- `advisor_eta`: decode the global byte the pacing estimate is scaled by.
+- Mana bar flat-colour flash flags; the "mana had nowhere to go" advisor message and its text number.
+
+### buildings.md
+- Spacing rule between buildings (candidate: shape mask ring bit 0x4): walls or footprints kept apart?
+- Facing of kinds other than the boat hut; cells each footprint takes.
+- Braves gathering before flattening; one jump per point?
+- Idle-unit work-site search: AI-only or also the human tribe?
+- Units inside a building: box-selectable?
+- Temple = prayer hut object? (reconversion, wall, gate, guard post have none).
+- Villager hut style (3 styles): what picks it.
+- General model 9 "building add-on" (91 of them near medium/large huts): what it is.
+- Burning building: a second building-local flame intensity besides the door fire?
+- Flooded sinking: lean target, oscillator, final spiral/splash.
+- Attacked buildings: occupants out one per turn or all; enemies on a plan's cells; partial explosion faces; ±2
+  jitter; player warned once; does Firestorm's blast wear buildings.
+- Moving ground damage (level 10 atlantis): Earthquake-type shake? do repairs need wood?
+- Who fetches/builds on hut growth or repair: occupants or sent braves.
+- Training huts: one at a time or five; the 100-turn spacing (live log of a fresh warrior hut first); queue ripple.
+- 5-cell levelling across the torus wrap.
+
+### wood.md
+- Brave ordered onto an empty tree: refused or redirected at order time.
+
+### worship.md
+- Stone totem after a non-final completion (or no limit), and its smoke; soft curve `n < TriggerCount`.
+- Woken totem rising: damage reach on a building in its place.
+- Gift targets unhandled: effects 5 (lvl 9), 39 (lvl 21), 91 (lvl 5), 92 (lvl 22); the AoD a type 5 trigger brings
+  (lvl 5); `NumOccurences` 0.
+- Vault reward cinematic: flight timing, burst trail sprites 318-321 bank, heading; mana/other rewards' swirl.
+- Imprisoned shaman (level 15): what protects her, what ejects her.
+
+### tribes.md / triggers.md
+- Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts).
+- Trigger types 0/1/2 on no object (30 walk-in triggers): what they wait for; `TriggerCount`, `InactiveTime`,
+  `StartInactive`.
+- Type 0: "units pray" on a head vs "unit walks in" on a cell, same type?
+
+### ai.md
+- Level 2 training timeline per computer tribe (as done for level 1).
+- Time inside a training hut: 100 (human) vs 130-286 (computer), why.
+- Shaman standing guard beside a building under repair: which generic DEFEND/guard logic.
+- `SET_BUCKET_USAGE`/`SET_BUCKET_COUNT_FOR_SPELL` meaning.
+- `SET_ATTACK_VARIABLE` input, `NAV_CHECK`'s `remember`, `I_HAVE_ONE_SHOT`'s `BUILDING_TYPE` form.
+- `GET_HEAD_TRIGGER_COUNT` = activations left? `PARTIAL_BUILDING_COUNT` lasts one read?
+- `FLYBY_SET_END_TARGET` 4th field.
+- Flyby camera leftovers: the smoothly changing field no channel writes, what advances the preset (zoom 80..100),
+  manual zoom vs FOV, the ~50 px screen origin X offset. See `docs/camera.md`.
+- Native AI follow-ups: see "Native AI / AI scripting" below.
+
+### level-data.md
+- Shaman omni flag (0x02, level 25): the rest of "God mode".
+- Which level is the fog-exempt "level 99".
+- Fogged units clickable?
+- What counts as "in view" for the sky dim.
+- Which language text number names each level.
+
+### terrain.md
+- Per-cell object shadow (0-15 ambient nibble): per-object-type weighting.
+- Runtime table read after `cliff0-X.dat` with a 4th per-corner fixed-point attribute: role.
+- `levl2010.dat` plaza at (18,126) showing sea colours: same in the original? (live)
+- How the sky is drawn.
+- Exact `watdisp` scroll addressing.
+
+### ui.md
+- What triggers each alert kind; in-world alert's enemy-spell and preaching triggers. See "Notifications" below.
+- Tower alert sound; key of the "dismiss/clear all notifications" pair.
+- Followers page vehicle-row flag: its setter.
+- Drum tower height bonus to `<TYPE>_DT_RADIUS`, in cells.
+- Planet view: reincarnation stone mark, balloon icon colours, towers' sight mark (ring vs 0.16 filled disc), what
+  arrow/camera keys do on the globe, globe light scale/clamp (shade stays under 20 as written).
+
+### menu.md (and plans/main-menu.md)
+- Campaign progress: what marks level N+1 reached, the 88-byte header, other record bytes and flag bits (0x8,
+  0x200, 0x400, 0xE00); the `SAVGAMnn` named saves.
+- Tutorial mode's rule changes (~30 checks) and the screen after a tutorial win.
+- What `COUNT_BLUE_SHAPES` counts as a shape.
+
+### sound.md / campfire.md / tooling.md
+- Sound 0xCF: person low-health loop vs building "tweets"; who plays it.
+- Camp fire: purpose, burn time alone, ring size, flatness rule, when object 12 is used.
+- Guard post torches (objects 190-193, tile 92): what lights them.
+- Try d7vk as the Direct3D7 layer under Wine for live checks; write the result either way.
+
 ## Ghost Army, two items left open after this session's full trace (2026-11-11)
 
 **RESOLVED 2026-11-27** (static): both items. Cast: the generic class-11 pipeline with no per-type branch
