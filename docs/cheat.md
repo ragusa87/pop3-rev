@@ -1783,3 +1783,18 @@ Corrects the "2 * 98 * f - 32" fit in "Blast flight shape" above: it is n * 98 *
 within about a cell (d 0, 151, 512), 1 beyond; the launch turn runs two physics steps (rise 196 + 132 = 328 at d 0).
 What decides n is not traced. The blast centre is the clicked point (one cast landed at (9958,5032), not a cell
 centre). Written up in pop3-rev-analysis.md "Blast push and flight", "Measured flight".
+
+## Blast push rule, traced with a patched logging stub (2026-12-08)
+Asked by the open-populous session: what makes one push vs two. gdb breakpoints crash on resume in this rig, so
+instead `scripts/blast_push_probe.py` writes a 89-byte stub (`scripts/blast_push_probe.s`, assembled with `as
+--32`) into the zero padding after `.text` (0x585B00) and redirects the vertical-push `add` at 0x50BA05 to it; the
+stub logs (turn, person id, blast id, tick counter +0x68, vertical add, clamped d, vel.y) into the zero padding after
+`.data` (0xD0B9C0). Restored afterwards (original bytes checked). Level 16, two casts on a brave
+(`mesurements/blast_push_records.txt`): the brave on the centre pushed TWICE in the last tick (+98 +98); an enemy
+(1060) pushed on all three ticks, twice on the tick it stood on the centre; others once on the last tick. Cause:
+the ring iterator 0x49A3F0 (mode 2) re-emits each ring's first cell when it moves to the next ring, so (0,0), (0,1),
+(0,2)... are processed twice; friendly people (own, allied, wildmen) are pushed only on the last tick and only for
+the first 5 friendly pushes (BLAST_FRIEND_AFFECT, duplicates counted) - which also explains the October units at
+1024/1145 that were never pushed. 5 ms sampling (`mesurements/blast_push_hf.log`): the push turn moves the person
+twice (no intermediate state), later turns once. Spec: pop3-rev-analysis.md "Blast push and flight", "Who is
+pushed, how often, and the launch".

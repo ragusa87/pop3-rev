@@ -1,0 +1,17 @@
+records 16
+turn 75 person 1060 blast 1007 tick-counter 3 vert+98 d 0 vel_y now 98
+turn 75 person 1060 blast 1007 tick-counter 3 vert+98 d 0 vel_y now 196
+turn 76 person 1060 blast 1007 tick-counter 2 vert+68 d 382 vel_y now 232
+turn 77 person 1770 blast 1007 tick-counter 1 vert+98 d 0 vel_y now 98
+turn 77 person 1770 blast 1007 tick-counter 1 vert+98 d 0 vel_y now 196
+turn 77 person 1060 blast 1007 tick-counter 1 vert+39 d 764 vel_y now 239
+turn 77 person 1769 blast 1007 tick-counter 1 vert+58 d 512 vel_y now 58
+turn 77 person 1771 blast 1007 tick-counter 1 vert+19 d 1024 vel_y now 19
+turn 1496 person 1037 blast 778 tick-counter 3 vert+98 d 0 vel_y now 98
+turn 1496 person 1037 blast 778 tick-counter 3 vert+98 d 0 vel_y now 196
+turn 1497 person 1037 blast 778 tick-counter 2 vert+68 d 382 vel_y now 232
+turn 1498 person 1768 blast 778 tick-counter 1 vert+98 d 0 vel_y now 98
+turn 1498 person 1768 blast 778 tick-counter 1 vert+98 d 0 vel_y now 196
+turn 1498 person 1037 blast 778 tick-counter 1 vert+39 d 764 vel_y now 239
+turn 1498 person 1769 blast 778 tick-counter 1 vert+58 d 512 vel_y now 58
+turn 1498 person 1766 blast 778 tick-counter 1 vert+14 d 1097 vel_y now -18
