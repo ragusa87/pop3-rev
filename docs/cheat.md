@@ -1743,3 +1743,11 @@ the spirit's sub-state 5 (0x4DA9E0) never spawns a wildman in shipped play. With
 killed, the wildman count rose about 15 times over 860 turns (first +1 at 50 turns, from earlier deaths whose spirits
 reached sub-state 5) while the computer tribes' fights kept killing people; at the normal cap it only fell. Which
 increment came from the poked brave's own 467-turn spirit was not isolated (too many overlapping deaths).
+
+## Level 15 imprisoned shaman and sky settings, live (2026-12-08)
+Level 15 via `set_star_map_level.py 15`, read at turn 4: the player's shaman (tribe 0, pointer 0x89DA65 =
+0x92BA4F) is person state 42 (imprisoned), `+0x89` = 586 (the prison's id), as traced (0x419880 -> state 42 when
+she stands on a prison at load). Same session, D3D build defaults: sky mode 0x5D54D0 = 2 (backdrop + both lens
+layers), `level_flags_2` 0x895DA4 = 0xB0809712 so "Sky On" (bit 0x8000) is set (the moving skylens sky is drawn),
+render-block +0x54 (0x88F058) = 1 so the fog "in view" count walks the camera's view quadrilateral, not a disc;
+render-block +0x4 (0x88F008) = 50.
