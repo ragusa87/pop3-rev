@@ -12,20 +12,22 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Direct attack order on an invisible enemy: allowed? Any tribe flag for seeing invisible people (live, per tribe). **DONE 2026-12-08**: never hoverable, so no attack-this-person order; a cell-attack order arms but its target check rejects invisible people; only the free-spells cheat bit makes them visible; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 - Explicit attack order on a wildman: let through? (only the auto-scan skip is traced). **DONE 2026-12-08**: refused at order time: no attack kind arms on tribe 0xFF, the click becomes a plain move; see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 - Sermon residue: building-target variant, the soul flying to the convert, the halving flag of the first check,
-  listeners at once and range, preach anims 20-24 order, who is a conversion candidate. See "Combat" below.
+  listeners at once and range, preach anims 20-24 order, who is a conversion candidate. See "Combat" below. **DONE 2026-12-08**: no limit on listeners, every eligible person in the 3x3 (5x5 in a building) square struck every even turn; nothing flies, the convert is created at the candidate and walks to the preacher; halving flag = tutorial flag; anims 20 raise, 21 hold, 22/23 gestures (24 unused); candidates brave/warrior/spy/firewarrior; see pop3-rev-analysis.md "Sermon and wildmen timings".
+- Follow-up: who issues order kind 33 (the preacher handler's building branch, library type 18) and what it does in play.
+- Follow-up: does a kind-11 guard-post order ever advance to a second queued post (it never reports done)? Live: place 2 camp fires with Ctrl.
 
 ### tick.md
 - Patrol: a deliberate "attack this unit" slot, or only reactive engagement? Can an attack point target a building
-  (engine yes, UI exposure open).
-- Panicking unit at an obstacle: turns or halts (live: push a unit toward a wall). Does a panic scream exist?
+  (engine yes, UI exposure open). **DONE 2026-12-08**: no attack slot: the 8-slot queue is plan placement and guard posts (cell targets, never a building); engagement is reactive only; see pop3-rev-analysis.md "Formations, guard posts and sidestepping".
+- Panicking unit at an obstacle: turns or halts (live: push a unit toward a wall). Does a panic scream exist? **DONE 2026-12-08**: it sidesteps (alternating +-170k heading search), never halts; the scream is sound 0x51 (v_onfire) every turn of state 26; see pop3-rev-analysis.md "Formations, guard posts and sidestepping".
 
 ### units.md
 - Settling (live): tumbled wood-carrier pose and per-100-wood debris puff + sound; can a unit be juggled forever?
-- Wildmen: shore cooldown reroll, state 6 walk timer, state 16 drinking length, tree-search rhythm.
+- Wildmen: shore cooldown reroll, state 6 walk timer, state 16 drinking length, tree-search rhythm. **DONE 2026-12-08**: shore cooldown 29+rng%29 per 4 turns, tree 32+rng%32, state 6 gives up after 128 turns, drinking 50-99 turns, search every 16 turns; see pop3-rev-analysis.md "Sermon and wildmen timings".
 - Spies: the computer's spy-discovery task cadence (ours 32 turns). See "Spy disguise and infiltration" below. **DONE 2026-12-08**: task 9 (STATE_DEFEND_BASE only), offered every 64 turns per tribe, one roll per disguised spy per run (ours 32); see pop3-rev-analysis.md "Spy discovery cadence".
 - Shaman reincarnation delay: length and what it depends on (mana, population). **DONE 2026-12-08**: fixed 467 turns (332 if she drowned), no mana/population dependence; live 468 on level 1; see pop3-rev-analysis.md "Shaman reincarnation timing".
-- Follow-up: a non-shaman spirit makes a wildman when 0x4DA9E0 (world population under a cap) is true, contradicting "wildmen never respawn"; live: watch a dead brave's spirit for 467 turns.
-- Follow-up: level flag 0x20 ("no reincarnation time"): no reader found yet (0x96EAD2 / 0x89B7A3).
+- Follow-up: a non-shaman spirit makes a wildman when 0x4DA9E0 (world population under a cap) is true, contradicting "wildmen never respawn"; live: watch a dead brave's spirit for 467 turns. **DONE 2026-12-08**: real but gated: any non-shaman death can spawn a wildman at a random spot only below wildmen-at-load + 6 per tribe; verified live with the cap raised, shipped levels sit far above it; see pop3-rev-analysis.md "Wildman respawn and hut-growth wood".
+- Follow-up: level flag 0x20 ("no reincarnation time"): no reader found yet (0x96EAD2 / 0x89B7A3). **DONE 2026-12-08**: no reader in the exe (only bits 0x1 fog and 0x2 omni of the stored flags are read); see pop3-rev-analysis.md "Wildman respawn and hut-growth wood".
 - Physics: do two firebolt knockbacks add up; landing in water; is a flung unit's task dropped or kept. **DONE 2026-12-08**: bolt pushes add (64 horizontal, +110 vertical), no airborne exemption; a flung person slides on water then drowns (state 2); order kept, state reset to the per-type default on settling; see pop3-rev-analysis.md "Knockback and landing".
 - Which spells the shaman may cast from a vehicle (fire-type likely yes). **DONE 2026-12-08**: all but Land Bridge; none while still boarding; see pop3-rev-analysis.md "Vehicle huts: crew and wood trips".
 - Vehicle huts: per-turn accumulator increment (replaces `LAUNCH_WORK`), crew 4/6 vs the 6/~20 occupant field,
@@ -34,7 +36,7 @@ section below already covers the topic, it says so; start there. Strike an item 
   shaman walks down a 400-500 edge face). **DONE 2026-12-08**: yes: a quarter-cell whose triangle corner spread exceeds WALK_ALT_DIFF2 384 is non-walkable (route blocked, step refused, a unit standing on one slides down); see pop3-rev-analysis.md "Walkable slope".
 - Follow-up: does map-cell flag 0x4 mark sea cells? If so a person blown out to sea gets no friction and never settles (live: Blast a brave into the sea, watch +0xC bit 0x80000). **DONE 2026-12-08** (live): no cell carries it, sea quarters are walkable; see cheat.md "Sea quarters are walkable".
 - Unidentified anims: stranded pose, wildman death, drowning pose, anim 16 vs tornado.
-- Bored poses: the gate on warrior/firewarrior push-ups.
+- Bored poses: the gate on warrior/firewarrior push-ups. **DONE 2026-12-08**: +0x82 is the shared standing-spot byte; push-ups only when alone on the spot; see pop3-rev-analysis.md "Sermon and wildmen timings".
 
 ### spells.md
 - Vault-learned spell: charges on landing, refill of a known spell, provided-shot high nibble kept? **DONE 2026-12-08**: +1 charge on landing (known or not, up to the cap), gifted nibble kept; a once reward adds +1 to both nibbles; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
@@ -54,7 +56,8 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Swamp: which input sends "remove my swamp". **DONE 2026-12-08**: Shift + right mouse release over an own swamp (ui_cmd 0xB3 -> tribe_cmd 0x78); see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Conversion flash (effect 7/0x3A): its look (sprite, size, anchor). **DONE 2026-12-08**: ground billboard hfx 1240-1247 (100x100), draw class 0x2D, 8 turns; see pop3-rev-analysis.md "Spell grants: vaults, Bloodlust, hidden spells".
 - Angel of Death: kill-count/duration check (outer sub-states of state 28), per-kill HP cost, angel-vs-angel
-  scaling, building attacks, how a dead angel leaves, vehicle passengers. See "Angel of Death" below.
+  scaling, building attacks, how a dead angel leaves, vehicle passengers. See "Angel of Death" below. **DONE 2026-12-08**: end check deferred until the carry ends; no HP cost on the angel; angel vs angel each loses the other's whole life; the loser explodes; dead-angel victim goes on fire; see pop3-rev-analysis.md "Angel of Death: end, kills, rivals, buildings and flight constants".
+- Follow-up: 0x89C661 bit 0x8 is named "multiplayer game" in 0x41A500's row and "cheat mode" in 0x479840's row; settle which (it gates the statue-to-AoD effect and the swirl countdown cut).
 
 ### mana.md
 - Cast cost: `incoming -= cost` alone, or also prepaid charges? **DONE 2026-12-08**: a player cast spends one charge and no mana (cost pushed as 0); only AI casts without a charge pay mana; see pop3-rev-analysis.md "Mana distribution and cast cost".
@@ -77,7 +80,7 @@ section below already covers the topic, it says so; start there. Strike an item 
   jitter; player warned once; does Firestorm's blast wear buildings.
 - Moving ground damage (level 10 atlantis): Earthquake-type shake? do repairs need wood?
 - Who fetches/builds on hut growth or repair: occupants or sent braves.
-- Follow-up: hut growth allocates the next size with 100 wood (0x405269); who brings the rest is still untraced.
+- Follow-up: hut growth allocates the next size with 100 wood (0x405269); who brings the rest is still untraced. **DONE 2026-12-08**: growth: the hut's occupants (one pre-fetches at 3/4, all get the build order); repair: nobody is dispatched, idle braves join on their own; see pop3-rev-analysis.md "Wildman respawn and hut-growth wood".
 - Training huts: one at a time or five; the 100-turn spacing (live log of a fresh warrior hut first); queue ripple.
 - 5-cell levelling across the torus wrap.
 
@@ -85,12 +88,14 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Brave ordered onto an empty tree: refused or redirected at order time. **DONE 2026-12-08**: neither: the order holds only the clicked cell, the brave searches wood rings 0..8 around it on arrival and re-searches when its target goes; an emptied tree is gone or dormant (no wood source); see pop3-rev-analysis.md "Order validation: invisible enemies, wildmen, empty trees".
 
 ### worship.md
-- Stone totem after a non-final completion (or no limit), and its smoke; soft curve `n < TriggerCount`.
-- Woken totem rising: damage reach on a building in its place.
+- Stone totem after a non-final completion (or no limit), and its smoke; soft curve `n < TriggerCount`. **DONE 2026-12-08**: it snaps back to its fresh pose one turn after a non-final firing; no smoke; curve gauge += C^2/(C-n+1)^2 confirmed; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
+- Woken totem rising: damage reach on a building in its place. **DONE 2026-12-08**: 3x3 cells, threshold/4 per structure cell every 32 turns, full threshold at the end of the rise; also ignites trees; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
 - Gift targets unhandled: effects 5 (lvl 9), 39 (lvl 21), 91 (lvl 5), 92 (lvl 22); the AoD a type 5 trigger brings
-  (lvl 5); `NumOccurences` 0.
-- Vault reward cinematic: flight timing, burst trail sprites 318-321 bank, heading; mana/other rewards' swirl.
-- Imprisoned shaman (level 15): what protects her, what ejects her.
+  (lvl 5); `NumOccurences` 0. **DONE 2026-12-08**: 5 burn cell (sets the trees on fire), 39 explosion 2 (cosmetic), 92 fill one-shots, 91 statue to AoD (angel of the praying tribe); see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
+- Vault reward cinematic: flight timing, burst trail sprites 318-321 bank, heading; mana/other rewards' swirl. **DONE 2026-12-08**: trails hfx0-0 318-321 by age; burst heads to screen (0,0); swirl stages traced; out-of-view start = minimap centre; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
+- Imprisoned shaman (level 15): what protects her, what ejects her. **DONE 2026-12-08**: only being an occupant protects her; the prison's removal frees her; a non-local Lightning kills her in state 42; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
+- Follow-up: level 15 prison: live check that a non-local Lightning kills the imprisoned shaman (state 42) and that destroying the prison frees her (walk out, 32-turn kneel).
+- Follow-up: vault cinematic frame rate (drawn frames per second) and the reader of 0x98F74C ("panel kept open 4"); live check of the burst heading toward screen pixel (0,0).
 
 ### tribes.md / triggers.md
 - Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts). **DONE 2026-12-08**: N = byte 88 makes tribes 0..N-1 active, N-1 scripts loaded, things owned by tribe >= N skipped; see pop3-rev-analysis.md "Level header tribes, level 54 and level names".
@@ -129,7 +134,7 @@ section below already covers the topic, it says so; start there. Strike an item 
 
 ### ui.md
 - What triggers each alert kind; in-world alert's enemy-spell and preaching triggers. See "Notifications" below. **DONE 2026-12-08**: spell cast by an enemy (record +0x35), fight/preaching/firebolt (0x431EA0, away from the camera), worship at a head; kind 7 creator not found; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
-- Follow-up: alert kind 7 ("Return Zoom"): no creator found.
+- Follow-up: alert kind 7 ("Return Zoom"): no creator found. **DONE 2026-12-08**: nothing creates kind 7; the return-zoom is slot flag 0x100/0x200000 on alert icons; see pop3-rev-analysis.md "Wildman respawn and hut-growth wood".
 - Tower alert sound; key of the "dismiss/clear all notifications" pair. **DONE 2026-12-08**: sound 0x23 for an enemy inside your tower coverage; the "dismiss" pair is the hold-`,` group-number display; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
 - Followers page vehicle-row flag: its setter. **DONE 2026-12-08**: the tribe recount sets tribe+0x941 bit 0x100 (owns a boat) / 0x200 (a balloon); see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
 - Drum tower height bonus to `<TYPE>_DT_RADIUS`, in cells. **DONE 2026-12-08**: R + floor(h * R / 2048), so at most +R/2 at height 1024; not used for spell range; see pop3-rev-analysis.md "Alerts, group numbers and tower coverage".
@@ -156,9 +161,9 @@ fact first). Same file-heading rule; the todo/plan line has the context.
 - ai.md: the original's default `PREF_*_PEOPLE` and other attributes when no script sets them (live: 0 for
   red on level 1, `SPELL_DELAY` 12; re-check the rest); the walk/circle order of a marker guard group
   (`GUARD_AT_MARKER`/`GUARD_BETWEEN_MARKERS`/`SET_MARKER_ENTRY`, also tick.md); worker selection and site-search
-  tie-breaking; `constant.dat` key names for `FIGHT_DAMAGE_<P>`, `WOOD_*`, `TREE*_WOOD_*`, the `LIFE_<P>` suffixes. **DONE 2026-12-08**: every attribute 0 unless a script sets it (CPATR attributes are wiped at load), except SPELL_DELAY 12; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end".
+  tie-breaking; `constant.dat` key names for `FIGHT_DAMAGE_<P>`, `WOOD_*`, `TREE*_WOOD_*`, the `LIFE_<P>` suffixes. **DONE 2026-12-08**: every attribute 0 unless a script sets it (CPATR attributes are wiped at load), except SPELL_DELAY 12; see pop3-rev-analysis.md "AI script opcodes: buckets, NAV_CHECK, one-shots, head triggers, flyby end". **Marker guard order DONE 2026-12-08**: recruits get kind-11 guard rings at m1 (and m2) through the AI template queue; kind 11 never completes, so the group holds m1; see pop3-rev-analysis.md "Formations, guard posts and sidestepping".
 - tick.md: formations: slot table and 16-unit pitch, the controller's jitter rhythm, does it advance across the map,
-  the ">= 568 units off slot" drop condition, joining together or one at a time.
+  the ">= 568 units off slot" drop condition, joining together or one at a time. **DONE 2026-12-08**: grid 4x3 or wedge, 11 members max, rhythm is shape switching (no jitter), advances in a straight line, drop rule is 568 from the member's own target, initial group joins together; see pop3-rev-analysis.md "Formations, guard posts and sidestepping".
 - combat.md: is a "challenge escalation" step needed once the auto-attack filter treats fight/pre-fight alike
   (`escalate_challenges` is a guess).
 - units.md: invisibility ends on attack only? flicker speed-up near its end; the shield/status colour tables;
@@ -167,11 +172,11 @@ fact first). Same file-heading rule; the todo/plan line has the context.
   (ours a quarter), wear when pulled from a building, victim of a dead angel, panic sparing people inside,
   firewarriors' reaction, the clearance heights (building 400 / tree 300 / drum tower 250), bank rate 56, wing loop
   rate, the per-cell map bitmap in the carry look-ahead, the rival-angel scan radius. Whirlwind: the vehicle
-  spin-then-explode code, a bee caught (the bee's side). Who plays `WoodCrack`/`BranchSnap`.
+  spin-then-explode code, a bee caught (the bee's side). Who plays `WoodCrack`/`BranchSnap`. **DONE 2026-12-08**: constants traced (accel 38/32 and 30/32, turn 56/112, climb per case, no fixed clearance heights, throw 400, angel vs angel whole life, map-wide rival scan); see pop3-rev-analysis.md "Angel of Death: end, kills, rivals, buildings and flight constants".
 - buildings.md: reincarnation-site pillar: replaced pillar size, site relocation to a dead shaman's position.
 - wood.md: trees as walking obstacles; the shadow under wood pieces (`hfx0-0.dat` 22?); tree angle field.
 - worship.md: the discovery cinematic's frame rate (ours 30/s), stop of sound 0xCE, panel kept open 4 turns,
-  out-of-view fallback start.
+  out-of-view fallback start. **PARTLY DONE 2026-12-08**: out-of-view start = minimap centre, 0xCE stop at stage-4 frame 24; frame rate and the 0x98F74C reader still open; see pop3-rev-analysis.md "Worship: totem re-arm, head damage, gift effects, cinematic, prison".
 - ui.md: message dialog font metrics, box rounding, info-window edge tiles 1455-1461 alternation, shrink on
   OK/Delete, button label text numbers, icon-stack push; panel: count digit font sprites, Commandee toggle icons
   875-878, Armageddon's place on the single-player Spells page, colour-button tooltip tribe names.
