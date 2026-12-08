@@ -1735,3 +1735,11 @@ clear. The bottom-left spell tile changed from "?" to the Bloodlust face with a 
 (window (17,452)) showed the yellow range markers, clicking near the followers (420,225) cast it: byte 0, tile "?"
 again, 3 of 7 tribe-0 persons with +0x14 bit 0x80000. So the hidden-spell gate 0x4C2CA0 does not block a
 discovered hidden spell.
+
+## Wildman respawn below the cap, live (2026-12-08)
+Level 16, normal state: wildmen now 0x89BC76 = 34, tribe persons (+0x91D) 7/59/41/27 = 134, wildmen at load
+0x96AA7E = 104, +0x921 = 6 for each of the 4 active tribes: 34 + 134 = 168 is far above the cap 104 + 24 = 128, so
+the spirit's sub-state 5 (0x4DA9E0) never spawns a wildman in shipped play. With 0x96AA7E poked to 500 and one brave
+killed, the wildman count rose about 15 times over 860 turns (first +1 at 50 turns, from earlier deaths whose spirits
+reached sub-state 5) while the computer tribes' fights kept killing people; at the normal cap it only fell. Which
+increment came from the poked brave's own 467-turn spirit was not isolated (too many overlapping deaths).
