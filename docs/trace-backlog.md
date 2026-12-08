@@ -9,8 +9,8 @@ section below already covers the topic, it says so; start there. Strike an item 
 `original-game-spec` skill) once answered.
 
 ### combat.md
-- Direct attack order on an invisible enemy: allowed? Any tribe flag for seeing invisible people (live, per tribe).
-- Explicit attack order on a wildman: let through? (only the auto-scan skip is traced).
+- Direct attack order on an invisible enemy: allowed? Any tribe flag for seeing invisible people (live, per tribe). **DONE 2026-12-08**: never hoverable, so no attack-this-person order; a cell-attack order arms but its target check rejects invisible people; only the free-spells cheat bit makes them visible; see pop3-rev-analysis.md "Order validation".
+- Explicit attack order on a wildman: let through? (only the auto-scan skip is traced). **DONE 2026-12-08**: refused at order time: no attack kind arms on tribe 0xFF, the click becomes a plain move; see pop3-rev-analysis.md "Order validation".
 - Sermon residue: building-target variant, the soul flying to the convert, the halving flag of the first check,
   listeners at once and range, preach anims 20-24 order, who is a conversion candidate. See "Combat" below.
 
@@ -24,12 +24,13 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Wildmen: shore cooldown reroll, state 6 walk timer, state 16 drinking length, tree-search rhythm.
 - Spies: the computer's spy-discovery task cadence (ours 32 turns). See "Spy disguise and infiltration" below.
 - Shaman reincarnation delay: length and what it depends on (mana, population).
-- Physics: do two firebolt knockbacks add up; landing in water; is a flung unit's task dropped or kept.
+- Physics: do two firebolt knockbacks add up; landing in water; is a flung unit's task dropped or kept. **DONE 2026-12-08**: bolt pushes add (64 horizontal, +110 vertical), no airborne exemption; a flung person slides on water then drowns (state 2); order kept, state reset to the per-type default on settling; see pop3-rev-analysis.md "Knockback and landing".
 - Which spells the shaman may cast from a vehicle (fire-type likely yes).
 - Vehicle huts: per-turn accumulator increment (replaces `LAUNCH_WORK`), crew 4/6 vs the 6/~20 occupant field,
   door queue for types 13-16.
 - Steep ground: does the original stop walkers on steep cells at all, and at what slope (tutorial Blast lesson
-  shaman walks down a 400-500 edge face).
+  shaman walks down a 400-500 edge face). **DONE 2026-12-08**: yes: a quarter-cell whose triangle corner spread exceeds WALK_ALT_DIFF2 384 is non-walkable (route blocked, step refused, a unit standing on one slides down); see pop3-rev-analysis.md "Walkable slope".
+- Follow-up: does map-cell flag 0x4 mark sea cells? If so a person blown out to sea gets no friction and never settles (live: Blast a brave into the sea, watch +0xC bit 0x80000).
 - Unidentified anims: stranded pose, wildman death, drowning pose, anim 16 vs tornado.
 - Bored poses: the gate on warrior/firewarrior push-ups.
 
@@ -40,9 +41,10 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Spell cursors: 40 = Armageddon, 43 = Ghost Army; gold arrow frame order and speed.
 - Lightning's original bolt sprites: where they live.
 - Burning tree length to size 0 (ours 127 turns): what arms it.
-- Do Volcano fireballs and Blast's direct blast set the "panicking" blast flag like Firestorm?
-- Person on fire (person state 31) movement: Panic's or its own.
-- Fireball on water: splash/hiss (sound 0x55, hfx 1152); do Volcano fireballs light ground fires.
+- Do Volcano fireballs and Blast's direct blast set the "panicking" blast flag like Firestorm? **DONE 2026-12-08**: no, only Firestorm's impact sets it; see pop3-rev-analysis.md "Blast panic flag and burning people".
+- Follow-up: what sets global 0x89C668 bit 0x4 (small lethal blasts) and 0x895DA7 bit 4 (no burn damage, vehicles skip too).
+- Person on fire (person state 31) movement: Panic's or its own. **DONE 2026-12-08**: its own: full random heading re-roll every 8 turns at speed 110, LIFE/32 damage per turn, never extinguished; see pop3-rev-analysis.md "Blast panic flag and burning people".
+- Fireball on water: splash/hiss (sound 0x55, hfx 1152); do Volcano fireballs light ground fires. **DONE 2026-12-08**: Firestorm on water: sound 0x55 + splash 7/0x2B (hfx 1152, sound 0x2C); Volcano fireballs have no water branch and light no ground fire directly, only via the burn cell igniting a tree; see pop3-rev-analysis.md "Blast panic flag and burning people".
 - Alpha effects (dust, markers): coloured through `alpha.dat` gold like the whirlwind?
 - Whirlwind, play reports vs trace: thrown-out landing loss, funnel colour over sea, its end, drawn height.
 - Earthquake: one or two lava flows.
@@ -52,10 +54,10 @@ section below already covers the topic, it says so; start there. Strike an item 
   scaling, building attacks, how a dead angel leaves, vehicle passengers. See "Angel of Death" below.
 
 ### mana.md
-- Cast cost: `incoming -= cost` alone, or also prepaid charges?
-- Odd mana in the spell share: where the remainder goes.
-- `advisor_eta`: decode the global byte the pacing estimate is scaled by.
-- Mana bar flat-colour flash flags; the "mana had nowhere to go" advisor message and its text number.
+- Cast cost: `incoming -= cost` alone, or also prepaid charges? **DONE 2026-12-08**: a player cast spends one charge and no mana (cost pushed as 0); only AI casts without a charge pay mana; see pop3-rev-analysis.md "Mana distribution and cast cost".
+- Odd mana in the spell share: where the remainder goes. **DONE 2026-12-08**: stays in incoming, re-split only if a spell filled up that pass, else lost; human tribes never bank; see pop3-rev-analysis.md "Mana distribution and cast cost".
+- `advisor_eta`: decode the global byte the pacing estimate is scaled by. **DONE 2026-12-08**: turns_per_sec (option byte copy); formula and message 605 traced; see pop3-rev-analysis.md "Mana distribution and cast cost".
+- Mana bar flat-colour flash flags; the "mana had nowhere to go" advisor message and its text number. **DONE 2026-12-08**: one bit set when spare mana meets only blocked spells: whole bar flashes in tribe colour, text 1187; see pop3-rev-analysis.md "Mana distribution and cast cost".
 
 ### buildings.md
 - Spacing rule between buildings (candidate: shape mask ring bit 0x4): walls or footprints kept apart?
@@ -76,7 +78,7 @@ section below already covers the topic, it says so; start there. Strike an item 
 - 5-cell levelling across the torus wrap.
 
 ### wood.md
-- Brave ordered onto an empty tree: refused or redirected at order time.
+- Brave ordered onto an empty tree: refused or redirected at order time. **DONE 2026-12-08**: neither: the order holds only the clicked cell, the brave searches wood rings 0..8 around it on arrival and re-searches when its target goes; an emptied tree is gone or dormant (no wood source); see pop3-rev-analysis.md "Order validation".
 
 ### worship.md
 - Stone totem after a non-final completion (or no limit), and its smoke; soft curve `n < TriggerCount`.
@@ -87,10 +89,11 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Imprisoned shaman (level 15): what protects her, what ejects her.
 
 ### tribes.md / triggers.md
-- Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts).
+- Header byte 88 (tribe count): which owner slots, which tribes get instantiated (level 1: 2 vs 3 scripts). **DONE 2026-12-08**: N = byte 88 makes tribes 0..N-1 active, N-1 scripts loaded, things owned by tribe >= N skipped; see pop3-rev-analysis.md "Level header tribes".
 - Trigger types 0/1/2 on no object (30 walk-in triggers): what they wait for; `TriggerCount`, `InactiveTime`,
-  `StartInactive`.
-- Type 0: "units pray" on a head vs "unit walks in" on a cell, same type?
+  `StartInactive`. **DONE 2026-12-08**: PrayTime 0 = any tribe's person standing in the square, else praying people; type 1 = turn count, type 2 = tribe TriggerCount gone ~96 turns; InactiveTime adds InactiveTime/4 to PrayTime once; NumOccurences 0 = unlimited; see pop3-rev-analysis.md "Level triggers".
+- Follow-up: StartInactive != 0 looks like it never fires (no code re-enables it); check a level/script that uses it.
+- Type 0: "units pray" on a head vs "unit walks in" on a cell, same type? **DONE 2026-12-08**: same type; PrayTime 0 means walk-in (any person standing there), PrayTime > 0 needs praying people; see pop3-rev-analysis.md "Level triggers".
 
 ### ai.md
 - Level 2 training timeline per computer tribe (as done for level 1).
@@ -105,11 +108,13 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Native AI follow-ups: see "Native AI / AI scripting" below.
 
 ### level-data.md
-- Shaman omni flag (0x02, level 25): the rest of "God mode".
-- Which level is the fog-exempt "level 99".
-- Fogged units clickable?
+- Shaman omni flag (0x02, level 25): the rest of "God mode". **DONE 2026-12-08**: no shaman: casts always allowed, start at once, unlimited range, 2D shout; see pop3-rev-analysis.md "Shaman omnipresence".
+- Follow-up: where a shaman-less (omni) spell takes its start point.
+- Which level is the fog-exempt "level 99". **DONE 2026-12-08**: id 54, a pseudo-level that only returns to the star map; no real map is fog-exempt; see pop3-rev-analysis.md "Special level 54 and level names".
+- Fogged units clickable? **DONE 2026-12-08**: no: never drawn so never hovered; no click-select, query or unit-targeted spell; see pop3-rev-analysis.md "Order validation".
+- Follow-up: drag-box and hotkey selection of fogged units (not traced).
 - What counts as "in view" for the sky dim.
-- Which language text number names each level.
+- Which language text number names each level. **DONE 2026-12-08**: a per-id switch, campaign 610..718 (not contiguous), MP 720-734, others 1240-1243; see pop3-rev-analysis.md "Special level 54 and level names".
 
 ### terrain.md
 - Per-cell object shadow (0-15 ambient nibble): per-object-type weighting.
