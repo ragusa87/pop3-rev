@@ -2,7 +2,8 @@
 # Headless-automate: launch the 3D exe (D3DPOPTB.EXE) in the pop3 container and
 # click/key through to level 1 being loaded and running.
 #
-# Resolution chain (see docker/entrypoint.sh for why): Xvfb virtual screen is
+# Resolution chain (see docker/entrypoint.sh for why; DESKTOP=WxH overrides the
+# Wine desktop size, e.g. DESKTOP=1600x1200 for a higher in-game resolution): Xvfb virtual screen is
 # 2256x1504x24; Wine's virtual-desktop window inside it is 800x600 at (0,0);
 # the game's own window inside that is 640x480 at (0,0) - so game-relative
 # pixel coordinates equal Xvfb-root coordinates throughout, no offset.
@@ -36,7 +37,7 @@ sleep 1
 # can change this shared prefix's registry between runs.
 docker compose exec pop3 wine reg add "HKCU\Software\Wine\Drivers" /v Audio /t REG_SZ /d "" /f >/dev/null
 docker compose exec pop3 wine reg add "HKCU\Software\Wine\Explorer" /v Desktop /d Default /f >/dev/null
-docker compose exec pop3 wine reg add "HKCU\Software\Wine\Explorer\Desktops" /v Default /d "800x600" /f >/dev/null
+docker compose exec pop3 wine reg add "HKCU\Software\Wine\Explorer\Desktops" /v Default /d "${DESKTOP:-800x600}" /f >/dev/null
 
 docker compose exec -d pop3 bash -c 'wine "C:\\Program Files (x86)\\Bullfrog\\Populous - A l'"'"'aube de la création\\D3DPOPTB.EXE" -allres'
 
