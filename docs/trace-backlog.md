@@ -163,7 +163,7 @@ section below already covers the topic, it says so; start there. Strike an item 
 - Follow-up: launch the rig with a quoted or space-free path so al0-X loads, and re-screenshot the real alpha colours.
 - Follow-up: who sets the fight-controller candidate bits (fight +0x10 bit 0x100000 / 0x200000)?
 - Follow-up: training huts one-at-a-time and the 100-turn spacing, live (a human warrior hut sent 5 braves at once).
-- Follow-up: vehicle state 9 (spin then explode) has no writer found: dead code?
+- Follow-up: vehicle state 9 (spin then explode) has no writer found: dead code? **DONE 2026-12-13** (static, v1.03 exe): yes, dead code. Nothing in the exe writes 9 to a vehicle's state: every direct state-byte write, every set_state 0x401B10 call and every enter-hook 0x4ED640 call was checked. Vehicles only reach states 1-4 (per-type table 0x5A7942/0x5A7943) and 5-8 (life step 0x463CB0); the state-9 enter 0x463635 and per-turn 0x4649B0 are orphans. See functions.tsv 0x4649b0 and 0x5a7940.
 
 ### Untagged guesses a trace would settle
 Items open-populous marks `[guess]`/"untraced"/"not found" without a `[spec]` tag (implementation items that wait on a

@@ -75,8 +75,8 @@ sound_id	name	priority	volume	sync_frame	feature_area	status	trigger	role
 0x49	v_pre_bow001..v_pre_bow004 [207-210]	0x80	127	-	units	traced	0x489D53	Selection voice, 2 preachers.
 0x4A	v_pre_bow001..v_pre_bow004 [207-210]	0x80	127	-	units	traced	0x489D53	Selection voice, 3 preachers.
 0x4B	v_pre_bow001..v_pre_bow004 [207-210]	0x80	127	-	units	traced	0x489D53	Selection voice, 4+ preachers.
-0x4C	bloonpop [189]	0x80	127	-	vehicles	traced	0x4639BB, 0x463A70, 0x464AC7	Balloon burst ('bloonpop'), with a simple blast. Balloon going down over land (vehicle state 5), carried above 1024 (state 6), or tumbling with its countdown out (state 9).
-0x4D	boatexp [190]	0x80	127	-	vehicles	traced	0x4639AB, 0x463A63, 0x464AB9	Boat explodes ('boatexp'): same three cases as 0x4C for a boat; in state 9 also when it hits the ground.
+0x4C	bloonpop [189]	0x80	127	-	vehicles	traced	0x4639BB, 0x463A70, 0x464AC7	Balloon burst ('bloonpop'), with a simple blast. Balloon going down over land (vehicle state 5), carried above 1024 (state 6), or tumbling with its countdown out (state 9). The state-9 trigger (0x464AC7) never fires: no code puts a vehicle in state 9 (dead code, see functions.tsv 0x4649b0).
+0x4D	boatexp [190]	0x80	127	-	vehicles	traced	0x4639AB, 0x463A63, 0x464AB9	Boat explodes ('boatexp'): same three cases as 0x4C for a boat; in state 9 also when it hits the ground. The state-9 trigger (0x464AB9) never fires: vehicle state 9 is dead code.
 0x4E	bloonrid_4..bloonrid_1 [487-490]	0x80	70	-	vehicles	traced	0x46445A (stop 0x464375, 0x46371A)	Balloon flight loop (flags 0x40) while flying (vehicle state 4). Stopped on landing, or when it enters any other state.
 0x4F	boatrid_1..boatrid_4 [483-486]	0x80	70	-	vehicles	traced	0x4641B2 (stop 0x4640DD, 0x4636F8)	Boat rowing loop (flags 0x40) while under way (vehicle state 3). Stopped on beaching, or when it enters any other state.
 0x50	amb_gull001..amb_gull007 [279-285]	0x40	32	-	objects	traced	0x4898F4	Seagulls (UI): 1/256 per frame when every near cell drawn is water. Not in theme 30.
