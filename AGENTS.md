@@ -153,3 +153,16 @@ function catalog (`pop3-rev/docs/functions.tsv`), the state catalogs
 (`person_states.tsv`/`effect_states.csv`/`controller_states.csv`), the sound catalog
 (`sound.tsv`), the command catalog (`commands.tsv`, all via the `exe-function-map` skill) and the implementable spec
 (`rev/README.md`, via the `original-game-spec` skill) alike.
+
+**Level content is the original's expression too.** The AI scripts (`cpscrNNN.dat`), the levels (`levl2NNN.dat`:
+markers, triggers, placements) and the language texts are Bullfrog's creative content, read by `open-populous`
+from the user's own install at run time and never shipped. So never transcribe them: no script listing or
+line-by-line pseudocode of a script's sequence (its `EVERY` rhythms, thresholds, variable logic, marker order), no
+dumped marker/trigger tables, no quoted texts - not in the docs, not as a scratch file (dump a script to stdout,
+read it, discard it). What to write instead:
+- **The engine side, fully**: what each script command, query, trigger or effect does in the exe (pseudocode,
+  constants, gates, timing), so that ours runs the original's own files the same way. A script is evidence for
+  which commands matter, the spec is the command.
+- **A level only as behaviour**, in a sentence: what the player sees ("the computer erodes the player's start
+  island with a chain of Erosions"), plus an acceptance check stated the same way. No counts, delays or
+  coordinates taken from the script or level file.
