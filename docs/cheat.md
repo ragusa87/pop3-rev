@@ -1869,3 +1869,19 @@ Measuring: the globe's centre and radius from the sea pixels along a row and a c
 1600 x 1200; 370,240 r 191 at 640 x 480); shading as 13 x 13 averages at the same fractions of R from the centre;
 mark shapes by classifying each pixel near a mark (near-black / tribe blue / white / other) and printing the grid.
 Stars: count lit pixels in empty corners.
+
+## Planet view hut icons by owner, live (level 1, 2026-12-13)
+Check of the hut icons in rev/ui.md "Planet view, dialog and panel details": occupants shown on the player's own
+huts only. Same session as the section above, level 1 about 10 000 turns in, 1600 x 1200.
+- `scripts/list_hut_occupants.py` (read-only) printed: player (tribe 0) large huts #621 at cell 2,103 and #623 at
+  126,107, 5 braves each; red (tribe 1) large hut #639 at 2,12 with 5 (a warrior and 4 braves; `+0xA6` = the
+  count, matching the resolved `+0x86` list).
+- Globe: the player's huts drew sprite 148 (five white dots), red's hut drew 143 (the dark grid, no dots).
+  Sprites 143-148 decoded from `hfx0-0.dat` (PSFB, palette `pal0-0.dat`) to match the icons by eye: 143 the
+  empty grid, then one more dot per occupant up to 148.
+- Red's hut was past the 40-cell hemisphere. Poking the camera focus (`cam_focus.py`) does nothing in the planet
+  view (the globe centre overwrites it every frame); a left drag does: mousedown on the sphere, 70 x 8 px
+  relative steps down with 30 ms pauses, hold 0.8 s before mouseup so no spin is left (moved the centre from
+  z 97 to 126, about 0.05 cells per pixel = 25 / R).
+- `cursor_resync.py` used to reject points outside 640 x 480; it now checks the window's real size, so
+  `click.sh` works at 1600 x 1200 too.

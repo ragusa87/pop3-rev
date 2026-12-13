@@ -54,13 +54,20 @@ def pointer_local():
     return mx - wx, my - wy
 
 
+def window_size():
+    wid = xdotool("search", "--name", WIN_NAME).split()[0]
+    geo = xdotool("getwindowgeometry", wid)
+    return tuple(int(m) for m in re.search(r"Geometry: (\d+)x(\d+)", geo).groups())
+
+
 def main():
     if len(sys.argv) == 3:
         x, y = int(sys.argv[1]), int(sys.argv[2])
     else:
         x, y = pointer_local()
-    if not (0 <= x <= 639 and 0 <= y <= 479):
-        sys.exit(f"pointer ({x},{y}) is outside the 640x480 window - move it inside first")
+    w, h = window_size()
+    if not (0 <= x < w and 0 <= y < h):
+        sys.exit(f"pointer ({x},{y}) is outside the {w}x{h} window - move it inside first")
     pid = game_pid()
     with open(f"/proc/{pid}/mem", "r+b", buffering=0) as mem:
         for addr in ADDRS:
