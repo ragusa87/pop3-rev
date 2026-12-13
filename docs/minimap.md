@@ -153,7 +153,7 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
     multiplier is 64, not 16), clamped to 20..63 (32 = neutral); vertex grey = min(8 * shade, 255), plus a specular
     (8 * shade - 352)^2 / 200 above shade 44 when the device allows; during a morph shade += (32 - shade) * t / 256.
   - Specular detail (`0x42E6C0`, 2026-12-13): g = 8·shade; specular is neutral grey (R = G = B), computed only when
-    g > 255, non-zero above g = 352, integer `(g − 352)² / 200` capped 255: 18 at shade 50, 41 at 52, 115 at 63.
+    g > 255, non-zero above g = 352, integer `(g − 352)² / 200` capped 255: 11 at shade 50, 20 at 52, 115 at 63 (re-read 2026-12-13: g = the 16.16 shade >> 13, clamped at 0).
     Written only when the device-caps flag (`0xAFC2F4`+0x6DC) is set. Diffuse is opaque grey min(g, 255).
   - So the light comes from the upper right, the rim brightens like an atmosphere, and there is a small highlight.
 - **Stars** (`0x42EDB0`): 1000 points from a fixed seed (123456789), so the same sky every time.
