@@ -1834,3 +1834,38 @@ Same check on levels 2, 9 and 18 (`set_star_map_level.py`, cell table read at st
 each; flag 0x4 = the file's NoAccessSquares on each (level 2: 40 cells, 9 and 18: none); flag 0x80000 cells = the
 cells of the prayer heads in state 10 (level 2: 2, level 9: 4, level 18: 3). In the tutorial only 1 of 9 heads
 flags its cell: the other 8 are state-0 templates (trigger clone targets, not linked to a cell).
+
+## Planet view side by side with open-populous, high resolution (level 1, 2026-12-13)
+How the comparison shots in rev/ui.md "Planet view, dialog and panel details" (live look 2026-12-13) were taken.
+
+Original, in the Docker rig:
+1. Back up `SAVE/` first (a new game rewrites it; the options also write `CONFIG00.DAT`).
+2. `docker compose up -d`. If the container exits at once with "Server is already active for display 99", a
+   stale `/tmp/.X99-lock` survived a restart: `docker compose up -d --force-recreate`. A fresh container then
+   shows Wine's rundll32 "could not be started" dialog that blocks every `wine` call (even `wine reg add`):
+   click No (root 1164,791) once.
+3. The menus always run at 640 x 480; the game switches to the Options resolution only once a level runs. So:
+   `DESKTOP=1600x1200` for the Wine desktop (`start_level1.sh` takes it, or `wine reg add
+   "HKCU\Software\Wine\Explorer\Desktops" /v Default /d 1600x1200 /f` by hand), launch with `-allres`, then
+   in the main menu Options > Affichage click "Résolution d'écran" (window 320,153) to cycle: 640x480, 800x600,
+   960x540, 1024x768, 1152x864, 1280x720, 1280x768, 1280x960, 1280x1024, 1440x900, 1440x960, 1600x900,
+   1600x1200 (12 clicks); Retour at (320,468).
+4. Nouvelle partie, Escape skips the intro video, Return on the star map starts level 1. Wait for the "Tour
+   d'horizon" flyby to end (about a minute; its message dialog pauses it until Return), else the globe key does
+   nothing.
+5. Open the globe: Return, or right click on the minimap (`click.sh 125 110 3` at 1600 x 1200) when Return
+   does not reach the game (focus, see "process_cmd breakpoint method"). Move the pointer off the globe with
+   small `mousemove_relative` steps so no tooltip covers it.
+6. `scripts/docker/snap.sh out.png` crops the game window out of the Xvfb root (the window moves with the
+   desktop size: 728,455 at 800 x 600 desktop and 640 x 480, 328,155 at 1600 x 1200). `scripts/docker/click.sh X
+   Y [button]` clicks window-local points with the cursor resync (menus need the mouse, keys drop).
+7. `scripts/docker/capture.sh scripts/read_focus.py` prints the camera focus = the globe centre in cells.
+
+Ours, same framing: in open-populous, `AERIAL=1 SHOT_FRAME=60 FOCUS=<the read focus> SHOT_RESOLUTION=1600x1200
+HEADLESS=1 SCREENSHOT=out.png cargo run -p game-client -- <game>/levels/levl2001.dat` (also at 640x480).
+Unit positions differ (the original is a minute in), so compare the frame, shading and mark shapes only.
+
+Measuring: the globe's centre and radius from the sea pixels along a row and a column (both 925,600 r 479 at
+1600 x 1200; 370,240 r 191 at 640 x 480); shading as 13 x 13 averages at the same fractions of R from the centre;
+mark shapes by classifying each pixel near a mark (near-black / tribe blue / white / other) and printing the grid.
+Stars: count lit pixels in empty corners.
