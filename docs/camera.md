@@ -4,9 +4,9 @@ Working notes for the original game's live camera (`D3DPOPTB.EXE`), built to cal
 `open-populous`'s `flyby.rs` zoom/angle guesses against level 1's opening flyby script
 (`open-populous` `docs/specs/ai-scripts.md` "Worked example: level 1's opening flyby"). Clean-room
 findings (pseudocode/formulas, no literal decompiled code) go to `open-populous`
-`docs/specs/pop3-rev-analysis.md` "Camera flyby state (tribe_struct)" and `TODO.md`; this file is
+`docs/specs/rev/camera.md` "Camera flyby state (tribe_struct)" and `TODO.md`; this file is
 the fuller working log behind that - raw addresses, candidate fields, confidence levels, dead ends,
-and the tools used, kept here because `pop3-rev-analysis.md` is the addressable reference for
+and the tools used, kept here because `rev/README.md` is the addressable reference for
 `open-populous` and shouldn't carry every intermediate step.
 
 ## Tool
@@ -51,7 +51,7 @@ yaw   = atan2(M02, M00)      # M02 at +0x08, NOT +0x0C - a transcription slip br
 pitch = asin(M21 / 16384)     # M21 at +0x1C
 ```
 Internally self-consistent (every slot cross-checks against the others to rounding). Resolves
-`pop3-rev-analysis.md`'s former "yaw not decoded" note.
+`rev/README.md`'s former "yaw not decoded" note.
 
 ### Pitch is not a fixed per-game constant
 Earlier sessions only ever sampled idle holds, both of which read the same pitch (`cosP=15357/16384`,
@@ -340,7 +340,7 @@ simplification. Three independent checks, all from data already on hand (no new 
   not proof by itself, just the same kind of half-scale blind spot this investigation's early passes had more
   than once.
 
-**Practical fix, written up for `open-populous`** (`docs/specs/pop3-rev-analysis.md` "Camera flyby state",
+**Practical fix, written up for `open-populous`** (`docs/specs/rev/camera.md` "Camera flyby state",
 `TODO.md`): `crates/game-client/src/flyby.rs`'s `drive_camera`/`final_pose` currently use the raw
 `PosKeyframe`/`EndTarget` x/z bytes unscaled as `CameraRig.focus` cell coordinates (`k.x as f32`, `k.z as f32`,
 `end.x as f32`, `end.z as f32`) - each needs `* 0.5` before use. The existing `rem_euclid(MAP_SIZE)`
@@ -365,7 +365,7 @@ is asymmetric around 0, not the straight line `flyby.rs::zoom_to_pitch` currentl
 the already-documented "out"/"in" slope asymmetry in the raw zoom accumulator (Δraw/Δzoom ≈ +2.0 "out" vs
 +0.55 "in" per zoom unit) - same lopsidedness, seen from a different angle. **Not yet solved**: the actual
 curve shape between the two confirmed endpoints and this new zoom=0 anchor - three points constrain it, they
-don't determine it. Written up for `open-populous` in `pop3-rev-analysis.md`/`TODO.md`.
+don't determine it. Written up for `open-populous` in `rev/README.md`/`TODO.md`.
 
 ## INT_POINT and TOOLTIP channels traced - neither writes `+0x2c` either, but TOOLTIP's timing correlates
 Followed up on the user's own observation (playing level 1: a building/pyramid is presented and a tooltip
@@ -560,7 +560,7 @@ D3D's coordinate convention is left-handed, differing from `open-populous`'s own
 the Z axis. Any of the candidates above, once their scale/offset is pinned down, will need an
 explicit axis/handedness conversion before they're used to correct `flyby.rs` or written as settled
 facts - don't treat raw fitted constants as drop-in. One concrete instance already found: the
-matrix's pitch sign came out flipped relative to how `pop3-rev-analysis.md`'s "Landscape projection"
+matrix's pitch sign came out flipped relative to how `rev/README.md`'s "Landscape projection"
 used to state the pitch constants (now corrected there).
 
 ## D3D axis caveat for YAW - RESOLVED for the ANGLE channel: `open-populous`'s existing mirror convention is already correct
@@ -681,7 +681,7 @@ the table above gives 4 real (zoom, pitch) pairs to fit against instead of the t
 `(-100,-55.4) (0,-20.4) (10,-19.5) (80,-12.7)` would already match this level's own script far better than the
 current single linear span across `PITCH_RANGE`; more data points (other levels' own flyby scripts, run through
 the same pipeline) would pin the shape further, especially past zoom=80 up to 100, not exercised by level 1's
-own script. Written up for `open-populous` in `TODO.md`/`pop3-rev-analysis.md`.
+own script. Written up for `open-populous` in `TODO.md`/`rev/README.md`.
 
 ## Distance vs. FOV: `open-populous`'s `D=25.4 cells` is measured, `DEFAULT_FOV=35 deg` is an admitted guess - and there's a second, untraced camera-distance mechanism
 User's own instinct (comparing the original screenshot's strong foreground perspective against `open-populous`'s
@@ -690,7 +690,7 @@ are confounded in a single still image (on-screen size scales with `1/(distance 
 what's actually measured from what's guessed before touching either number:
 
 - **This exe's landscape renderer does NOT use a standard D3D perspective matrix at all** - "Landscape
-  projection" (`pop3-rev-analysis.md`) already documents the real formula, a bespoke fixed-point integer
+  projection" (`rev/README.md`) already documents the real formula, a bespoke fixed-point integer
   pipeline: `screen = (x', y') * (1 << (S+16)) / z'` after the rotation+bend+distance steps. There is no `P[1][1]
   = 1/tan(fov_y/2)` matrix to read `fov` off - the closest equivalent is `S` ("perspective shift", measured
   default 11), which acts as a focal-length-like scale exponent, not an angle.
@@ -751,7 +751,7 @@ invocation this session but its scripts work standalone) - the user handed over 
 (`.../Bullfrog/Populous - A l'aube de la création/`), closing what "Landscape projection"'s own note flagged
 as unchecked.
 
-**Full pipeline, past where `pop3-rev-analysis.md` previously stopped** (`(x',y',z')` = the already-documented
+**Full pipeline, past where `rev/README.md` previously stopped** (`(x',y',z')` = the already-documented
 rotated+bent point, `z' += D` already applied):
 
 ```text
@@ -1034,7 +1034,7 @@ those presets' own `K`/`D`-adjacent fields directly (once `vconfig_dat_mem`'s on
 a static read, no live capture) would settle the pitch-at-extreme-zoom question exactly instead of extrapolating.
 
 ## Screen origin (`origin_x`/`origin_y`) asymmetry SOLVED: the ~50px X offset is a real, deliberate UI-panel inset, not a bug or a bad measurement
-`open-populous3`'s own `TODO.md`/`pop3-rev-analysis.md` "Landscape projection" flags an open item from the per-axis
+`open-populous3`'s own `TODO.md`/`rev/camera.md` "Landscape projection" flags an open item from the per-axis
 screen-scale trace: `origin_x`/`origin_y` (screen center, added after the `focal_px·x'/z'` perspective divide) were
 found as `render_block[+0x2a or +0x2c] + screen_width_or_height/2`, live-confirmed exact for Y but off by a
 constant ~50px for X "for a reason not yet found." Fully resolved this session, **entirely by static tracing**
@@ -1042,7 +1042,7 @@ constant ~50px for X "for a reason not yet found." Fully resolved this session, 
 mismeasurement or a mislabeled axis.
 
 **The exact formula**, read straight out of `coord_pnts_global_convert`/`0x46DE00` (Ghidra's own name,
-`backup.xml`'s `SYMBOL` entry - confirms the identity `pop3-rev-analysis.md`/`TODO.md` already used for this
+`backup.xml`'s `SYMBOL` entry - confirms the identity `rev/README.md`/`TODO.md` already used for this
 address; `functions.tsv`'s own row for it had the formula but not the name, now fixed) and its near-duplicate
 `0x46DC40`:
 

@@ -2,7 +2,7 @@
 
 This session (and any other pop3-rev session without that repo attached) has no access to
 `open-populous`, so none of its findings can be written directly into
-`open-populous/docs/specs/pop3-rev-analysis.md` or `open-populous/TODO.md` the way AGENTS.md's
+`open-populous/docs/specs/rev/README.md` or `open-populous/TODO.md` the way AGENTS.md's
 normal pipeline expects. This file is the holding area instead: a future session that DOES have
 `open-populous` attached should read it, decide what's actually spec-ready, port it over (spec
 write-ups via the `original-game-spec` skill, implementation gaps as `open-populous/TODO.md`
@@ -30,7 +30,7 @@ first. Once a bullet below is ported, delete it (and, if its source section furt
 fully absorbed, trim that too, per this file's own stated purpose above).
 
 **Known starting condition, confirm before trusting anything else in this checklist**: as of
-2026-11-04, `open-populous3`'s own `docs/specs/pop3-rev-analysis.md` "Angel of Death mechanics"
+2026-11-04, `open-populous3`'s own `docs/specs/rev/angel-of-death.md` "Angel of Death mechanics"
 section and `TODO.md` Angel-of-Death line(s) are STALE - an earlier session's edits there were
 left uncommitted (per `open-populous3`'s own `AGENTS.md`, this repo never commits to that one) and
 were lost when that container reset. This is exactly the failure mode this file exists to prevent,
@@ -39,7 +39,7 @@ if an earlier log entry here says it was "written directly" into that repo.
 
 - **§17 (2026-11-06, new) "screen-origin X/Y asymmetry resolved" -> `open-populous3`'s `TODO.md` "Landscape
   projection"/`zoom_to_pitch` note (the one flagging `origin_x`'s unexplained ~50px offset vs `origin_y`) +
-  possibly `docs/specs/pop3-rev-analysis.md` "Landscape projection".** Resolves backlog task #14 entirely
+  possibly `docs/specs/rev/camera.md` "Landscape projection".** Resolves backlog task #14 entirely
   statically, no live capture needed. The asymmetry is REAL and INTENTIONAL, not a bug or a bad live measurement:
   `origin_x`'s own half-screen-width term has the UI side panel's live pixel width subtracted before halving;
   `origin_y`'s half-screen-height term does not, because the panel only occupies horizontal screen space. Also
@@ -50,7 +50,7 @@ if an earlier log entry here says it was "written directly" into that repo.
   mechanism and exact addresses.
 - **§16 (2026-11-06, new) "camera zoom-preset index advancement resolved" -> `open-populous3`'s `TODO.md`
   `zoom_to_pitch`/`flyby.rs` note (the one citing `pop3-rev docs/camera.md` item 11/"VCONFIG0.DAT") + possibly
-  `docs/specs/pop3-rev-analysis.md` "Camera flyby state (tribe_struct)".** Resolves backlog task #13 entirely
+  `docs/specs/rev/camera.md` "Camera flyby state (tribe_struct)".** Resolves backlog task #13 entirely
   statically, no live capture (matching that TODO.md note's own stated expectation). Two globals previously
   conflated as one ("the current preset index") are actually independent: the RESOLUTION-ROW index is reset every
   frame from the live window size (not player/zoom-driven at all); the real player-facing zoom-preset control is a
@@ -155,7 +155,7 @@ if an earlier log entry here says it was "written directly" into that repo.
   data model is currently person-only by construction, treat that as a (possibly deliberate) simplification
   rather than a confirmed divergence - only the engine-capability half of this is settled. See §11 below for
   the full re-derivation and exact addresses.
-- **§7 "Angel of Death mechanics" -> `open-populous3`'s `docs/specs/pop3-rev-analysis.md` +
+- **§7 "Angel of Death mechanics" -> `open-populous3`'s `docs/specs/rev/README.md` +
   `TODO.md`.** §7 below is a full, corrected rewrite (42 particles not 36, the literal
   `AOD_KILL_COUNT`/`AOD_DURATION` expiry mechanism with its two death types, the real 3D dive-to-grab,
   tower-standoff behaviour, the "angel can't touch buildings/vehicles directly but eviction-on-death
@@ -294,7 +294,7 @@ flag's real-world effect confirmed before it's spec-ready.
 ## 2. Notification "clear/dismiss all" (ui_cmd 0xb7 / 0xb8)
 
 `ui_cmd 0xb7` sets 6 bytes at `0x89d168-0x89d16d` to 0xff; `ui_cmd 0xb8` zeroes them. This is the
-same table functions.tsv's `0x40bd20` row (watchtower rally) ties to pop3-rev-analysis.md's
+same table functions.tsv's `0x40bd20` row (watchtower rally) ties to rev/README.md's
 existing "Notifications" feature. If confirmed as a real player action, this reads like
 "dismiss all notifications" / "clear all notifications" - worth checking whether
 `open-populous`'s notification system already exposes an equivalent action, and adding a
@@ -331,7 +331,7 @@ real feature, see section 1.
 
 **Status (2026-10-30, later session): ported into `open-populous`, not yet trimmed here.** `open-populous` was
 attached in that later session, so this whole section (6 through 6h) was written up as plain-prose findings
-directly into `open-populous/docs/specs/pop3-rev-analysis.md` (new section "Native AI: how a computer-controlled
+directly into `open-populous/docs/specs/rev/README.md` (new section "Native AI: how a computer-controlled
 tribe actually decides what to do") and `open-populous/TODO.md`, and two concrete errors in
 `open-populous/docs/specs/ai-scripts.md` were corrected there (the `EVERY n m` timing formula was missing the
 confirmed per-tribe phase; `GIVE_UP_AND_SULK` was mischaracterised as "everyone guards the shaman" when the exe
@@ -544,7 +544,7 @@ all still only "named," not traced) if the same depth is wanted for train/defend
 
 ## 7. Angel of Death spell - full cast-to-expiry behaviour (2026-10-30, substantially rewritten 2026-11-04)
 
-This section WAS also written directly into `open-populous/docs/specs/pop3-rev-analysis.md` (the "Angel of Death
+This section WAS also written directly into `open-populous/docs/specs/rev/README.md` (the "Angel of Death
 mechanics" section) and `open-populous/TODO.md` in the session that first wrote it, since that repo happened to be
 attached then - but those edits are sitting uncommitted in that repo's own working tree (AGENTS.md: no commits in
 `open-populous`), so nothing durable exists there yet if that container is ever reset before a human commits them
@@ -1531,7 +1531,7 @@ Full exe detail and the raw per-type table read: `pop3-rev/docs/functions.tsv` r
 
 ## 13. Vehicle hut wood-delivery RATE: resolved, there is no per-turn flat increment - it's crew round trips (2026-11-06)
 
-Resolves the open question `open-populous3`'s own `docs/specs/pop3-rev-analysis.md` "Vehicle huts: how the hut
+Resolves the open question `open-populous3`'s own `docs/specs/rev/vehicles.md` "Vehicle huts: how the hut
 itself produces a vehicle" section flagged and left explicitly unanswered: "what actually increments `+0xA4` per
 turn was not located this session." Picked up as `pop3-rev` task backlog item #10 (a sibling session's task #9
 had just settled the related `+0x86` crew-array question). The per-vehicle wood COST (600 for either boat-hut
@@ -1701,7 +1701,7 @@ stepper. See `pop3-rev`'s `docs/camera.md` "Camera zoom presets resolved" for ev
 
 ## 17. Screen-origin `origin_x`/`origin_y` asymmetry resolved: a real, deliberate UI-panel inset (2026-11-06)
 
-`open-populous3`'s own `TODO.md`/`pop3-rev-analysis.md` "Landscape projection" flags an open item left over from
+`open-populous3`'s own `TODO.md`/`rev/camera.md` "Landscape projection" flags an open item left over from
 the per-axis screen-scale trace: `origin_x`/`origin_y` (the screen-center terms added after the perspective
 divide) were found as `render_block[+0x2a or +0x2c] + screen_width_or_height/2`, live-confirmed exact for Y but
 off by a constant ~50px for X, "for a reason not yet found." Resolved this session, entirely by static disassembly
@@ -1709,7 +1709,7 @@ tracing (no live memory needed) - **the cause is a genuine, intentional design d
 axis label, and not a stale/imprecise live measurement.**
 
 **The formula itself has no asymmetry** - traced to `coord_pnts_global_convert`/`0x46DE00` (Ghidra's own name,
-confirming the identity `pop3-rev-analysis.md` already uses for this address):
+confirming the identity `rev/README.md` already uses for this address):
 `origin_x = render_block[+0x2a] + render_block[+0x26]/2`, `origin_y = render_block[+0x2c] + render_block[+0x28]/2`
 - structurally identical for both axes, exactly matching the shape the TODO.md note already guessed.
 

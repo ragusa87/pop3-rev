@@ -28,7 +28,7 @@ open(p, "wb").write(b)
 
 - This mask is level-global, not per-tribe: the AI opponent(s) get every spell too.
 - Bits 18 (armageddon), 20 (bloodlust), 21 (teleport) are the exe's "hidden" spells, normally never
-  offered (pop3-rev-analysis.md "Charges and mana"); forcing them on did **not** cause the one crash
+  offered (rev/spells.md "Charges and mana"); forcing them on did **not** cause the one crash
   seen this session (that turned out to be an unrelated `ddraw` DLL override, see below) but keep it
   in mind if something misbehaves specifically with one of those three.
 - "Known" still needs mana to actually charge a spell; this alone doesn't grant instant charges
@@ -122,7 +122,7 @@ default:
 `i` (= campaign level i+1) has a flags word at file offset `0x60 + i*0xA4`: `0x1` won, `0x4` reached (shown on
 the star map's level strip), `0x2` saved during it. Byte 5014 = current level slot. Loading any save copies its
 header over `SAVGAM00.HDR` at once, so the campaign progress becomes the save's. Full layout and rules:
-open-populous pop3-rev-analysis.md "Campaign progress and the settings file". Unlock up to level N (from the
+open-populous rev/levels.md "Campaign progress and the settings file". Unlock up to level N (from the
 code, **not tried live**; back up `SAVE/` first):
 
 ```python
@@ -304,7 +304,7 @@ unused.
 
 ## Live memory: measuring a Blast (read-only)
 
-Goal: check pop3-rev-analysis.md's "Blast push and flight" hand estimates ("not measured") against
+Goal: check rev/README.md's "Blast push and flight" hand estimates ("not measured") against
 the real game, by watching a pushed person's position/velocity/life turn by turn - same
 `find_game()`/`/proc/pid/mem` approach as above, but read-only (no `sudo` write needed, though
 `ptrace` read still needs it in practice) and synced to the turn counter (`0x89D188`) rather than
@@ -340,7 +340,7 @@ Session 2026-10-21 (4 trials, 7 pushed persons, ~100 logged turns): the same two
 -2) hold with **zero exceptions** across every trial while airborne, and are independently
 confirmed from the EXE on disk - no running game needed - by reading the movement-profile table
 (`0x5A7B90`, 26 bytes/row, "Walking speed"/"Unit record"): row 2 (brave, per
-pop3-rev-analysis.md's own "profile 2" note) is `(256, 170, 64, 110, 192, 512, 192, 512, 384, 32,
+rev/README.md's own "profile 2" note) is `(256, 170, 64, 110, 192, 512, 192, 512, 384, 32,
 28, 72, 1)` - word 9 (+0x12) = **32** (gravity), word 10 (+0x14) = **28** (ground friction), words
 4/6 (+0x8/+0xC) = **192** (horizontal velocity cap, both axes) - all matching "Person physics"
 exactly (`scripts/measure_blast.py`'s own docstring has the one-liner to reproduce this read).
@@ -1121,7 +1121,7 @@ of the building record, and every new class-5/7/8 object within 3000 units.
   the moment the fight began) and died.
 
 **Results** (all now in `functions.tsv` `0x439d30`/`0x408ab0`/`0x498140`/`0x40a6b0`, `effect_states.csv`
-29, `sound.tsv` 0x36/0x53, and pop3-rev-analysis.md "Spy disguise and infiltration"/"Burning building"):
+29, `sound.tsv` 0x36/0x53, and rev/orders.md "Spy disguise and infiltration"/"Burning building"):
 spy stands on a flagged wall cell of the footprint (~830 units from the hut's center), aims 10 turns,
 winds up 24 turns holding the firebrand prop, throws (sound 0x36, a cosmetic ember with a 64-turn life),
 8 turns later the order ignites the hut (attacker = the spy's REAL tribe), 24-turn withdrawal. The hut:
@@ -1182,7 +1182,7 @@ requires the exe to be mapped in the process; live-checked (drifted cursor snapp
 
 ## Whirlwind, live (2026-11-18)
 
-**Question**: check the static Whirlwind trace (open-populous pop3-rev-analysis.md "Whirlwind mechanics"), especially
+**Question**: check the static Whirlwind trace (open-populous rev/spell-effects.md "Whirlwind mechanics"), especially
 what it looks like: the funnel segments' height scale `+0x6A` (no writer found statically) and the colour classes.
 
 **Rig**: Docker rig, `launch_game.sh`, save "25bis". Menu by keys: focus starts wherever it was left (QUITTER this
@@ -1344,7 +1344,7 @@ Return; `scripts/watch_discovery.py` (read only) logs every discovery 6/2, glow 
 ## Level 1 AI training, live (2026-11-27)
 Question (open-populous TODO "trace the computer tribes on levels 1 and 2"): when and how many units red trains
 on level 1, and whether bridging to red's island triggers its attack. Results:
-open-populous pop3-rev-analysis.md "Level 1, live: when red trains, and what the bridge really triggers".
+open-populous rev/ai.md "Level 1, live: when red trains, and what the bridge really triggers".
 
 **Rig**: `launch_game.sh`, New Game by mouse, Escape, Return (star map opens on level 1).
 `scripts/watch_ai_training.py` (read only) logs every person born/removed/retyped, red's person-state changes, a
@@ -1577,7 +1577,7 @@ south). Preacher selected by click, then a click on a warrior.
 `PREACHEE_CONV_FREQ 200`, `PREACHEE_CONV_CHANCE 3` (the exe's built-in 500 / 5 never apply). And `0x89C668` = 0x4
 (tutorial flag): the first timer is not halved (200 ± 12 instead of 100 ± 6) but the roll always succeeds
 (`0x4D84F0`). Normal play: about 3 rolls, ~500 turns (42 s) per conversion. open-populous `sermon.rs` uses 500 / 250 /
-5 (~2 250 turns). Written up in open-populous pop3-rev-analysis.md "Preacher conversion", combat.md, TODO.md.
+5 (~2 250 turns). Written up in open-populous rev/preach.md "Preacher conversion", combat.md, TODO.md.
 
 ### How this was traced (method, reusable)
 
@@ -1765,7 +1765,7 @@ launch 164, vel 132 next turn (units 1827, 1831, both exactly on the blast centr
 1829); d 512 -> 168/84/52. Sideways: the old walking velocity (e.g. -54,-54) plus the push, capped 192 per axis
 (-52,-190 after drag). Flight on the centre: about 40 degrees, peak 536 above ground at turn 5, down after about 11
 turns, about 2200 units away. Tutorial brave (vert_k 30): rose 56 = 2 * 28 on its commit turn, a 3-turn hop.
-Written up in pop3-rev-analysis.md "Blast push and flight", "Measured flight".
+Written up in rev/spells.md "Blast push and flight", "Measured flight".
 
 ## Blast at several offsets, live (level 16, 2026-12-08)
 Asked to blast around a unit at a few distances. Level 16 via `set_star_map_level.py 16`, Blast charges poked
@@ -1782,7 +1782,7 @@ vert 98 every time:
 Corrects the "2 * 98 * f - 32" fit in "Blast flight shape" above: it is n * 98 * f - 64 after the launch turn, n = 2
 within about a cell (d 0, 151, 512), 1 beyond; the launch turn runs two physics steps (rise 196 + 132 = 328 at d 0).
 What decides n is not traced. The blast centre is the clicked point (one cast landed at (9958,5032), not a cell
-centre). Written up in pop3-rev-analysis.md "Blast push and flight", "Measured flight".
+centre). Written up in rev/spells.md "Blast push and flight", "Measured flight".
 
 ## Blast push rule, traced with a patched logging stub (2026-12-08)
 Asked by the open-populous session: what makes one push vs two. gdb breakpoints crash on resume in this rig, so
@@ -1796,7 +1796,7 @@ the ring iterator 0x49A3F0 (mode 2) re-emits each ring's first cell when it move
 (0,2)... are processed twice; friendly people (own, allied, wildmen) are pushed only on the last tick and only for
 the first 5 friendly pushes (BLAST_FRIEND_AFFECT, duplicates counted) - which also explains the October units at
 1024/1145 that were never pushed. 5 ms sampling (`mesurements/blast_push_hf.log`): the push turn moves the person
-twice (no intermediate state), later turns once. Spec: pop3-rev-analysis.md "Blast push and flight", "Who is
+twice (no intermediate state), later turns once. Spec: rev/spells.md "Blast push and flight", "Who is
 pushed, how often, and the launch".
 
 ## Blast: which turns move a pushed person twice, live (2026-12-08)
@@ -1805,7 +1805,7 @@ Asked after the open-populous tutorial rerun. Level 16, Blast on brave 1770, lif
 although dead, so death does not double. With the patched-run push records (enemy 1060 pushed on all three ticks, at
 0, 382, 764 from the centre) and the tutorial brave (an enemy, -382 z on each of 3 turns): a person moves two steps
 on every turn it is pushed, one otherwise. The ring iterator's repeat happens only when it moves to the next ring:
-the last ring of a tick is not walked twice. Spec: pop3-rev-analysis.md "Who is pushed, how often, and the launch".
+the last ring of a tick is not walked twice. Spec: rev/reference.md "Who is pushed, how often, and the launch".
 
 ## MWSEARCH.DAT format, checked (2026-12-08)
 32 header records (u16 byte offset from byte 128, u16 count), then signed byte pairs (dx, dz); 3205 cells. Verified
@@ -1828,7 +1828,7 @@ bit 0x1. The 174 flag-0x4 cells are exactly the non-zero bytes of `levl2079.dat`
 `NoAccessSquares` section of these older-layout files; load_level2 ORs 0x4 into every cell whose byte is non-zero,
 the level clear removes it). Flag 0x80000 is the per-cell blocking-object flag (scenery types with flag +0x16 bit
 0x10: prayer head 9 and an active portal 14). The diagonal bit matched, on every cell, "the corner farthest from the
-4-corner average is (x,z) or (x+1,z+1)"; the opposite-pair hypothesis matched only 14009. Spec: pop3-rev-analysis.md
+4-corner average is (x,z) or (x+1,z+1)"; the opposite-pair hypothesis matched only 14009. Spec: rev/people.md
 "Walkable slope".
 Same check on levels 2, 9 and 18 (`set_star_map_level.py`, cell table read at start): diagonal rule 16384/16384 on
 each; flag 0x4 = the file's NoAccessSquares on each (level 2: 40 cells, 9 and 18: none); flag 0x80000 cells = the

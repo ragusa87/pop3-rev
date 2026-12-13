@@ -1,7 +1,7 @@
 """Live, read-only poll of the camera's position/zoom/rotation and the render-block
 distance/bend/shift fields, to compare level 1's opening flyby (open-populous
 docs/specs/ai-scripts.md "Worked example: level 1's opening flyby") against
-pop3-rev-analysis.md's "Landscape projection" and game-client/src/flyby.rs's zoom<->distance
+rev/README.md's "Landscape projection" and game-client/src/flyby.rs's zoom<->distance
 guess.
 
 Waits for either D3DPOPTB.EXE or POPTB.EXE to appear (no root needed for that part), then polls
@@ -10,7 +10,7 @@ timestamp and the turn counter (12/s). Run this before or after launching the ga
 either way - then play into level 1 and let the opening flyby fire on its own (script-gated on
 game turn > 70, ~6s after you get control); Ctrl+C once it's done.
 
-Field layout (docs/cheat.md "Camera" / open-populous pop3-rev-analysis.md "Landscape
+Field layout (docs/cheat.md "Camera" / open-populous rev/camera.md "Landscape
 projection"):
 - cam_x/cam_z: 0x89ce49/0x89ce45 (dword, world units - same scale as unit positions). Confirmed
   this session via process_cmd's arrow-key pan handlers (switchD_004aabca caseD_3a/36: +-200 per
@@ -19,7 +19,7 @@ projection"):
   (caseD_32-35; current chases target by <=3/tick, a smoothing pair, not itself the render
   distance).
 - K/D/S: 0x87ca5c/0x87ca64/0x87ca68 (dword) - bend/distance/perspective-shift, already measured
-  live in pop3-rev-analysis.md "Landscape projection" (D in render units, /256 = cells, default
+  live in rev/camera.md "Landscape projection" (D in render units, /256 = cells, default
   6500 = 25.4 cells behind the focus).
 - m0-m8: 0x74a354..0x74a374 (9x dword, 14-bit fixed point) - the camera rotation matrix, copied
   fresh into the draw state every frame from a live pointer at 0x74a350 (clear_land_draw_state,

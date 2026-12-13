@@ -7,7 +7,7 @@ flame visual scale"), where a static trace of `0x4A66C0`'s own per-type dispatch
 Cast Lightning or Firestorm at bare ground (no building/tree) while this is running - every NEW
 class-5/type-0xA object that appears gets its own fields printed once, then re-printed any turn one
 of the watched fields changes (so you can see +0x68/+0x82's own intensity ramp live too, per
-pop3-rev-analysis.md "Ground fire, ignited trees...").
+rev/fire.md "Ground fire, ignited trees...").
 
 sudo python3 scan_ground_fire.py   (or scripts/docker/capture.sh scripts/scan_ground_fire.py in the
 Docker rig - see docs/cheat.md "Docker headless rig")

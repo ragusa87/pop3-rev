@@ -42,7 +42,7 @@ both happen before the turn ends, so the first sample we can ever read back is a
 192 - 2 = 190 - the pipeline just never exposes the untouched, uncapped value.
 
 Based on docs/cheat.md's find_game() + the "Unit record" field offsets in
-pop3-rev-analysis.md ("Person statuses" / "Movement"). `pos` layout (x: i16 low word of the
+rev/reference.md ("Person statuses" / "Movement"). `pos` layout (x: i16 low word of the
 dword at +0x3D, z: i16 high word at +0x3F, height: i16 at +0x41) confirmed from the
 disassembly of the person physics step at 0x4e6d1d/0x4e6d6d (person physics, "blown" push
 application).
@@ -69,7 +69,7 @@ OFF_VEL_Z = 0x4D      # i16
 OFF_MAX_LIFE = 0x6C   # u16
 OFF_LIFE = 0x6E       # u16
 
-OFF_STATE = 0x2C      # u8; for class 7 (effect), state 1 = simple blast (pop3-rev-analysis.md "Effect state")
+OFF_STATE = 0x2C      # u8; for class 7 (effect), state 1 = simple blast (rev/reference.md "Effect state")
 OFF_RADIUS = 0x6C     # i32, R in "Blast push and flight" - read live each turn, not a fixed 1280
 OFF_PUSH_K = 0x74     # i16, horizontal push constant ("140"), per-instance, set at init
 OFF_VERT_K = 0x78     # i16, vertical push constant ("98"), per-instance, set at init

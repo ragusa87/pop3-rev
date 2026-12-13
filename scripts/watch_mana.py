@@ -9,7 +9,7 @@ watch the bar while doing things known to matter: sit idle with nothing learned,
 a spell, let it fill, let it idle again. Compare the printed bank/incoming/needed/reservoir
 values (and each learned spell's charge/max) against what the bar visibly does at that moment.
 
-Field layout from docs/cheat.md ("Relevant addresses") / pop3-rev-analysis.md ("Mana rules"):
+Field layout from docs/cheat.md ("Relevant addresses") / rev/economy.md ("Mana rules"):
 tribe base = 0x89D1C8 + tribe_index*0xC65; bank +0x94D (u32, clamped 0..MAX_MANA); reservoir
 +0x951; incoming +0x955 (not yet distributed); needed +0x959 (sum of charge[spell] over
 available spells); charge[spell] +0x969+4*spell (spells 1-21, mana still needed for next

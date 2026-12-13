@@ -5,7 +5,7 @@ panel (the "i" icon bottom-left of the 3D view in a screenshot with the panel hi
 a modal dialog: a framed text box near the top of the view with one to three buttons ("OK" in the screenshot).
 Part 1 is the logic, part 2 the original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), checked
 against one French screenshot (text 611, level 1). Prior partial notes: `open-populous`
-`pop3-rev-analysis.md` "Notifications" (the advisor messages `0x499D90`, the alert record `0x44D7F0`). Function
+`rev/ui.md` "Notifications" (the advisor messages `0x499D90`, the alert record `0x44D7F0`). Function
 rows: `functions.tsv`, feature_area `frontend`.
 
 The dialog **does** render like the Encyclopaedia: same info-window frame (hfx 1450-1462, tiled, see-through),

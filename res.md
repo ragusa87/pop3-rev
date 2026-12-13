@@ -1,7 +1,7 @@
 # Screen resolution handling in D3DPOPTB.EXE
 
 Scratch research note, **not** part of the normal pop3-rev documentation pipeline
-(functions.tsv / pop3-rev-analysis.md). Answers: how does the game build its list of
+(functions.tsv / rev/README.md). Answers: how does the game build its list of
 supported resolutions, and how does `SAVE/CONFIG00.DAT` byte 0 map to an actual
 width/height? Goal: know enough to patch `CONFIG00.DAT` (or write a launcher/DLL) to force
 a resolution reliably.
