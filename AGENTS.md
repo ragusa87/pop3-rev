@@ -26,7 +26,7 @@ listed here needs its own spot-check before being trusted the same way:
   **a different build from the one above** (user-confirmed: "the Ghidra analysis is not my version", probably
   v1.03; a GOG release is a third variant the user may upload later, not yet seen in this repo). Spot-checked by
   rebuilding `dis.txt` from it and re-reading 5 addresses already written up from the OTHER build
-  (`0x40BD20`/`0x408ED0`/`0x51A2A0`/`0x40BAE0`/`0x407810`, see pop3-rev-analysis.md "Watchtower sentry scan and
+  (`0x40BD20`/`0x408ED0`/`0x51A2A0`/`0x40BAE0`/`0x407810`, see rev/ui.md "Watchtower sentry scan and
   alarm") - every one disassembled to the exact instruction sequence the existing analysis already describes, so
   this build is at least code-identical in the regions traced so far even though its own hash differs. Don't
   assume that extends to the WHOLE exe (e.g. a patched intro/copy-protection stub) without a landmark check in
@@ -35,8 +35,12 @@ listed here needs its own spot-check before being trusted the same way:
 ## Role: document only
 Agents working from this repo analyse the original game and document it. They never implement anything:
 - No code changes in `open-populous` (`crates/`, tests, tools): no fixes, even when asked to "fix" a difference.
-- Write the findings to `open-populous/docs/specs/pop3-rev-analysis.md`, the matching spec, and `TODO.md`
-  (the items describing what our code should change). The implementation is done in a separate session.
+- Start from the open questions: `just spec-queue` in `open-populous` prints every `[spec]` backlog item in full
+  (`open-populous/docs/specs/rev/open-questions.md` holds what the analysis itself left open).
+- Write the findings to the analysis, `open-populous/docs/specs/rev/<topic>.md` (`README.md` there lists each
+  file's sections; cite them as `rev/<file>.md "Section"`), the matching spec, and the matching
+  `open-populous/docs/todo/<slug>.md` (the items describing what our code should change; an answered `[spec]` item
+  is removed). The implementation is done in a separate session.
 - No commits in `open-populous`: report what changed in each file.
 
 ## Docs in this repo
@@ -49,7 +53,7 @@ Agents working from this repo analyse the original game and document it. They ne
   is Whirlwind's own lift state, effect state 24 is erosion, controller states only go up to 18, scenery state 5
   is a tree/plant that has just caught fire while person state 5 is an unrelated "idle near a reference unit")
   - always say which class/file a bare "state N" comes from. Update the matching file whenever a state's handler
-  or role is traced or corrected, the same way `functions.tsv` rows are kept current; `pop3-rev-analysis.md`'s own
+  or role is traced or corrected, the same way `functions.tsv` rows are kept current; `rev/README.md`'s own
   state write-ups should point at these files rather than re-listing every state inline.
 - `docs/unit_types`: per-class unit/person/building/etc. type ids and names (a different axis from the state
   catalogs above - `+0x2B` type vs. `+0x2C` state).
@@ -106,7 +110,7 @@ Agents working from this repo analyse the original game and document it. They ne
   rather than how the UI looks, especially in an environment without Wine/a display for a live check.
 - `docs/camera.md`: working log for the camera/flyby investigation (raw addresses, candidate tribe_struct
   fields, confidence levels, dead ends, tools) - the fuller record behind what's written into `open-populous`
-  `docs/specs/pop3-rev-analysis.md` "Camera flyby state (tribe_struct)".
+  `docs/specs/rev/camera.md` "Camera flyby state (tribe_struct)".
 - `docs/trace-backlog.md`: queued tracing targets for a future session, one topic at a time (currently Angel of
   Death and native-AI/AI-scripting follow-ups) - each item names the concrete exe lead to chase, found by reading
   what `open-populous`'s own TODO.md/specs left open after building on a prior session's findings here. Check
@@ -148,4 +152,4 @@ formulas/constants, data layouts, named functions and their one-line role. This 
 function catalog (`pop3-rev/docs/functions.tsv`), the state catalogs
 (`person_states.tsv`/`effect_states.csv`/`controller_states.csv`), the sound catalog
 (`sound.tsv`), the command catalog (`commands.tsv`, all via the `exe-function-map` skill) and the implementable spec
-(`pop3-rev-analysis.md`, via the `original-game-spec` skill) alike.
+(`rev/README.md`, via the `original-game-spec` skill) alike.

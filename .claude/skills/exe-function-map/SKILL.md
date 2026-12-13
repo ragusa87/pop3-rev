@@ -124,4 +124,4 @@ A short, direct answer to the question first (the address, the name, what it doe
 rows were added/updated in `docs/functions.tsv` (and `sound.tsv`/the state catalogs, if touched),
 and what's still unverified. If the finding
 should also become part of the reimplementation spec, say so and suggest running
-`original-game-spec` next — don't write into `pop3-rev-analysis.md` yourself from this skill.
+`original-game-spec` next — don't write into open-populous's `docs/specs/rev/` yourself from this skill.

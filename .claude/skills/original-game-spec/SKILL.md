@@ -1,13 +1,15 @@
 ---
 name: original-game-spec
-description: Turn an understanding of the original Populous The Beginning (from D3DPOPTB.EXE disassembly, the Ghidra export, constant tables, live memory) into an implementable spec in open-populous docs/specs/pop3-rev-analysis.md, and update open-populous TODO.md (and the affected spec) where our implementation differs. Use when the user wants the reimplementation's behaviour documented — e.g. "document, for the reimplementation, how X works", "write the spec for X", "what should our implementation do for X" — not a purely exploratory answer (for that, use exe-function-map instead).
+description: Turn an understanding of the original Populous The Beginning (from D3DPOPTB.EXE disassembly, the Ghidra export, constant tables, live memory) into an implementable spec in open-populous docs/specs/rev/ (one file per topic, README.md the index), and update the matching open-populous docs/todo/<slug>.md backlog (and the affected spec) where our implementation differs. Use when the user wants the reimplementation's behaviour documented — e.g. "document, for the reimplementation, how X works", "write the spec for X", "what should our implementation do for X" — not a purely exploratory answer (for that, use exe-function-map instead).
 ---
 
 # Original game spec from the exe
 
 Goal: answer "how does the original do X" from the executable, record it as an implementable spec in
-`/home/laurent/compile/open-populous/docs/specs/pop3-rev-analysis.md`, and turn every difference with our
-implementation into a `TODO.md` item.
+`/home/laurent/compile/open-populous/docs/specs/rev/` (one file per topic, `README.md` the index), and turn every
+difference with our implementation into an item of the matching `docs/todo/<slug>.md`.
+With no question given, start from the open ones: `just spec-queue` in open-populous prints every `[spec]` item
+of its backlog in full; `docs/specs/rev/open-questions.md` lists what the analysis itself left open.
 
 ## Paths
 - Exe (Direct3D build, the only one the addresses fit): `~/.wine/drive_c/Program Files (x86)/Bullfrog/Populous - A l'aube de la création/D3DPOPTB.EXE`.
@@ -19,8 +21,9 @@ implementation into a `TODO.md` item.
   0x87CBD0..0x98489C −0x17A68 (turn, tribes, unit pool and pointers, rng); per-type tables −0x7220; sin/cos
   −0x31748; code has no single shift (look the function up).
 - Ghidra export (names are a previous analyst's guesses, often wrong or shifted): `pop3-rev/backup/backup.xml`.
-- Spec to write: `open-populous/docs/specs/pop3-rev-analysis.md`. Our specs: `open-populous/docs/specs/*.md`.
-  Our backlog: `open-populous/TODO.md`.
+- Spec to write: `open-populous/docs/specs/rev/<topic>.md` (`README.md` lists the files and their sections).
+  Our specs: `open-populous/docs/specs/*.md`. Our backlog: `open-populous/docs/todo/<slug>.md` (`TODO.md` is its
+  index); the spec questions waiting for a session: `just spec-queue` there.
 
 ## Setup (once per session)
 `bash .claude/skills/original-game-spec/scripts/setup.sh` builds in `$WORK` (default `/tmp/pop3-spec`, or the
@@ -73,19 +76,26 @@ Tools:
   scenery 0x5A79B0/0x18, spells 0x5A80D0/0x3E, movement profiles 0x5A7B90/0x1A, vehicles 0x5A7938/0x17.
 - Pseudo-random 0x89D178: `x = ror(x * 0x9E3D + 0x24DF, 13)`. Sin/cos tables 0x5DDDE8 / 0x5DE5E8 (16.16).
 - Effects (class 7): init table 0x50A59C by type, per-turn table 0x50AFD4 by state; `0x401B10(unit, state)`.
-- Everything else already found is in pop3-rev-analysis.md "Reference": read it before searching.
+- Everything else already found is in `rev/reference.md`: read it before searching.
 
-## Writing the spec (pop3-rev-analysis.md)
-Re-read the file first (the user edits it), and fit into its structure:
-- **Takeaways**: one bold line per major finding, with a pointer to its section.
-- **A rules section** (`## Topic [exe]`, `[exe, measured]` when confirmed live): pseudocode in a `text` block,
-  tables of values (exe default and file value), times in turns and seconds, worked examples marked as estimates
-  when not measured.
-- **Impact on our specs**: one bullet per difference, naming our spec/code (`units.md`, `game_core::...`) and
-  the original's value next to ours, with the conversion to our ticks when relevant.
-- **Open questions**: what was not traced; remove the ones now answered.
-- **Reference**: functions (address, name or proposed "rename", one-line role), unit/tribe fields, table fields.
-Style: the file's own (lines ≤ 115 characters except table rows, no Markdown bold inside tables except where the
+## Writing the spec (docs/specs/rev/)
+The analysis is one file per topic; `rev/README.md` lists each file with its sections. Re-read the files you
+touch first (the user and parallel sessions edit them), and fit into their structure:
+- **A rules section** (`## Topic [exe]`, `[exe, measured]` when confirmed live) in the topic file it belongs to:
+  pseudocode in a `text` block, tables of values (exe default and file value), times in turns and seconds, worked
+  examples marked as estimates when not measured. A topic no file covers gets a new `rev/<topic>.md` (a `# Title`,
+  the "Part of the original engine analysis" line, its sections) and a line in `rev/README.md`'s file list; add a
+  new section's name to its file's line there too. Keep a file under about 100 KB: past that, move whole sections
+  to a new file, headings unchanged.
+- **Takeaways** (`rev/takeaways.md`): one bold line per major finding, with a pointer to its section.
+- **Impact on our specs** (`rev/impact.md`): one bullet per difference, naming our spec/code (`units.md`,
+  `game_core::...`) and the original's value next to ours, with the conversion to our ticks when relevant.
+- **Open questions** (`rev/open-questions.md`): what was not traced; remove the ones now answered.
+- **Reference** (`rev/reference.md`): functions (address, name or proposed "rename", one-line role), unit/tribe
+  fields, table fields.
+- Cite a section as `rev/<file>.md "Section name"` (its heading without the `[exe]` tags), from any file,
+  including another rev file; never rename a heading others cite (`grep -rn '"Old name"'` both repos first).
+Style: the files' own (lines ≤ 115 characters except table rows, no Markdown bold inside tables except where the
 file already does, `code` for names and fields).
 
 ## Writing back to pop3-rev/docs/functions.tsv
@@ -100,19 +110,22 @@ session. Sort by address when done (`sort -t$'\t' -k1,1`).
 Likewise, for every class-1/7/10 per-turn STATE (`+0x2C`) you document or correct this session, also
 append/update the matching row in `pop3-rev/docs/person_states.tsv` (class 1), `effect_states.csv` (class 7) or
 `controller_states.csv` (class 10) — see `exe-function-map/SKILL.md`'s "Writing the state catalogs" for the exact
-columns/conventions. `pop3-rev-analysis.md`'s own prose should point at these files for the full state-by-state
+columns/conventions. The analysis's own prose should point at these files for the full state-by-state
 list rather than re-deriving or re-listing it inline; these are three separate numbering spaces, so always say
 which class a bare "state N" belongs to.
 
-## Updating TODO.md and our specs
+## Updating the backlog and our specs
 - Compare with our implementation (read the spec and, when needed, the code in `open-populous/crates`).
-- Rewrite the matching `- [ ] ...` item with the original's concrete rule and a pointer to the analysis
-  section, or add one in the right section; do not tick or delete items.
+- The backlog is `open-populous/docs/todo/<slug>.md`, one file per topic (`TODO.md` only indexes them). Rewrite
+  the matching `- [ ] ...` item with the original's concrete rule and a pointer to the analysis section, or add one
+  to the right file; do not tick or delete code items.
+- A `- [ ] [spec] ...` item this session answered: remove it once its facts are in the analysis; when our code must
+  change, replace it with a plain `- [ ]` code item saying what to change and citing the section.
 - Fix statements in our specs that the analysis proves wrong (e.g. "unknown" values now known), keeping the spec's
   description of our own behaviour.
-- No memory addresses outside pop3-rev-analysis.md: `TODO.md` and the other `docs/specs/*.md` files point to a
-  section name (`pop3-rev-analysis.md "Preacher conversion"`), never a raw address or offset; those live only in
-  the analysis file, which is the addressable reference.
+- No memory addresses outside `docs/specs/rev/`: `docs/todo/*.md` and the other `docs/specs/*.md` files point to
+  a section name (`rev/preach.md "Preacher conversion"`), never a raw address or offset; those live only in the
+  analysis files, which are the addressable reference.
 - Do not touch code, do not commit: report what changed in each file.
 
 ## Report to the user
