@@ -152,6 +152,9 @@ unit picks to 24 cells around the camera (`0x4518C0`, medium confidence).
   - shade = max(0.4L, −0.2) + max(2(|n|² − 0.9), 0) + 0.2·L⁴ + 0.4, times 64 (corrected 2026-12-08: the
     multiplier is 64, not 16), clamped to 20..63 (32 = neutral); vertex grey = min(8 * shade, 255), plus a specular
     (8 * shade - 352)^2 / 200 above shade 44 when the device allows; during a morph shade += (32 - shade) * t / 256.
+  - Specular detail (`0x42E6C0`, 2026-12-13): g = 8·shade; specular is neutral grey (R = G = B), computed only when
+    g > 255, non-zero above g = 352, integer `(g − 352)² / 200` capped 255: 18 at shade 50, 41 at 52, 115 at 63.
+    Written only when the device-caps flag (`0xAFC2F4`+0x6DC) is set. Diffuse is opaque grey min(g, 255).
   - So the light comes from the upper right, the rim brightens like an atmosphere, and there is a small highlight.
 - **Stars** (`0x42EDB0`): 1000 points from a fixed seed (123456789), so the same sky every time.
   - Positions are kept out of the central square and spread radially (`0x42DBF0`).
@@ -316,5 +319,16 @@ Camera yaw was set by `scripts/cam_yaw.py`; things were edited with `scripts/pok
 - Likely a Wine/D3D texel-centre difference, not in the original on Windows. Our reimplementation should not draw it.
   Medium-high confidence (geometry and colours match; the atlas layout was not read).
 
+## Resolved 2026-12-13
+- **Hut residents and the tower disc:** `0x40B450` reads the building's occupant list `+0x86`, which a hut's
+  residents and a tower's garrison share; the poked hut's brave gave 4 cells plus the height bonus (measured 4.8).
+  Nothing hut-specific.
+- **Minimap dot offset:** the base image (`0x4206E0`) samples z = row·256/h with no offset, and the wrap copy
+  (`0x420100`) has none either, so the dots' `+6` really puts them 3 cells toward +z of their cell (static).
+- **Globe arrow keys' fast modifier:** Shift (`0x4AE200` tests LShift/RShift in `0x984591[k]`), ×4.
+- **Effects on the globe:** type 2 "sprite circles" is a ring sprite shrinking 16 → 2 by 2 a turn, gone after 8
+  turns, in the UI text colour `0x89C6F4` (`0x509C41`/`0x50BC90`/`0x50BC10`). No code allocates it by literal type;
+  only data-driven allocators can (level things, the `0x96A730` template table, clone).
+
 ## Open
-- Whether a hut's residents really count as tower occupants for the disc radius (seen only with a poked hut).
+- Which levels actually contain an effect of type 2 (scan the level files' things for class 7 type 2).
