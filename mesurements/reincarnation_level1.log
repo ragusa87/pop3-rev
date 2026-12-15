@@ -1,0 +1,205 @@
+t16654 tribe 0 shaman_ptr 0x92f93d persons 20 +94D 0 +959 0
+t16654 shaman #1815 type 7 st 19/8 life 1517 fC 0x20080 cell 9.9,122.7 h 175
+t16679 shaman #1815 type 7 st 3/0 life 0 fC 0x40130080 cell 9.9,122.7 h 175
+t16680 tribe 0 shaman_ptr 0x0 persons 19 +94D 0 +959 0
+t16680 spirit #1532 st 12/0 h 175
+t16680 S gone
+t16683 spirit #1532 st 12/1 h 175
+t16811 spirit #1532 st 12/2 h 175
+t16814 spirit #1532 st 12/3 h 175
+t16815 spirit #1532 st 12/3 h 215
+t16816 spirit #1532 st 12/3 h 255
+t16817 spirit #1532 st 12/3 h 295
+t16818 spirit #1532 st 12/3 h 335
+t16819 spirit #1532 st 12/3 h 375
+t16820 spirit #1532 st 12/3 h 415
+t16821 spirit #1532 st 12/3 h 455
+t16822 spirit #1532 st 12/3 h 495
+t16823 spirit #1532 st 12/3 h 535
+t16824 spirit #1532 st 12/3 h 575
+t16825 spirit #1532 st 12/3 h 615
+t16826 spirit #1532 st 12/3 h 655
+t16827 spirit #1532 st 12/3 h 695
+t16828 spirit #1532 st 12/3 h 735
+t16829 spirit #1532 st 12/3 h 775
+t16830 spirit #1532 st 12/3 h 815
+t16831 spirit #1532 st 12/3 h 855
+t16832 spirit #1532 st 12/3 h 895
+t16833 spirit #1532 st 12/3 h 935
+t16834 spirit #1532 st 12/3 h 975
+t16835 spirit #1532 st 12/3 h 1015
+t16836 spirit #1532 st 12/3 h 1055
+t16837 spirit #1532 st 12/3 h 1095
+t16838 spirit #1532 st 12/3 h 1135
+t16839 spirit #1532 st 12/3 h 1175
+t16840 spirit #1532 st 12/3 h 1215
+t16841 spirit #1532 st 12/3 h 1255
+t16842 spirit #1532 st 12/3 h 1295
+t16843 spirit #1532 st 12/3 h 1335
+t16844 spirit #1532 st 12/3 h 1375
+t16845 spirit #1532 st 12/3 h 1415
+t16846 spirit #1532 st 12/4 h 1455
+t17146 spirit #1532 st 12/5 h 1455
+t17147 tribe 0 shaman_ptr 0x9265b4 persons 20 +94D 0 +959 0
+t17147 shaman #1604 type 7 st 10/0 life 1862 fC 0x40021080 cell 8.5,107.5 h 128
+t17147 P1532 gone
+t17148 shaman #1604 type 7 st 19/8 life 1862 fC 0x40020080 cell 8.5,107.5 h 128
+t17149 shaman #1604 type 7 st 19/8 life 1862 fC 0x20080 cell 8.5,107.5 h 128
+t17509 tribe 0 shaman_ptr 0x9265b4 persons 20 +94D 0 +959 400000
+t17512 tribe 0 shaman_ptr 0x9265b4 persons 20 +94D 0 +959 0
+t17522 shaman #1604 type 7 st 3/0 life 0 fC 0x40130080 cell 8.5,107.5 h 128
+t17523 tribe 0 shaman_ptr 0x0 persons 19 +94D 0 +959 0
+t17523 spirit #1569 st 12/0 h 128
+t17523 S gone
+t17526 spirit #1569 st 12/1 h 128
+t17654 spirit #1569 st 12/2 h 128
+t17657 spirit #1569 st 12/3 h 128
+t17658 spirit #1569 st 12/3 h 168
+t17659 spirit #1569 st 12/3 h 208
+t17660 spirit #1569 st 12/3 h 248
+t17661 spirit #1569 st 12/3 h 288
+t17662 spirit #1569 st 12/3 h 328
+t17663 spirit #1569 st 12/3 h 368
+t17664 spirit #1569 st 12/3 h 408
+t17665 spirit #1569 st 12/3 h 448
+t17666 spirit #1569 st 12/3 h 488
+t17667 spirit #1569 st 12/3 h 528
+t17668 spirit #1569 st 12/3 h 568
+t17669 spirit #1569 st 12/3 h 608
+t17670 spirit #1569 st 12/3 h 648
+t17671 spirit #1569 st 12/3 h 688
+t17672 spirit #1569 st 12/3 h 728
+t17673 spirit #1569 st 12/3 h 768
+t17674 spirit #1569 st 12/3 h 808
+t17675 spirit #1569 st 12/3 h 848
+t17676 spirit #1569 st 12/3 h 888
+t17677 spirit #1569 st 12/3 h 928
+t17678 spirit #1569 st 12/3 h 968
+t17679 spirit #1569 st 12/3 h 1008
+t17680 spirit #1569 st 12/3 h 1048
+t17681 spirit #1569 st 12/3 h 1088
+t17682 spirit #1569 st 12/3 h 1128
+t17683 spirit #1569 st 12/3 h 1168
+t17684 spirit #1569 st 12/3 h 1208
+t17685 spirit #1569 st 12/3 h 1248
+t17686 spirit #1569 st 12/3 h 1288
+t17687 spirit #1569 st 12/3 h 1328
+t17688 spirit #1569 st 12/3 h 1368
+t17689 spirit #1569 st 12/4 h 1408
+t17989 spirit #1569 st 12/5 h 1408
+t17990 tribe 0 shaman_ptr 0x924bd5 persons 20 +94D 0 +959 0
+t17990 shaman #1567 type 7 st 10/0 life 1675 fC 0x40021080 cell 8.5,107.5 h 128
+t17990 P1569 gone
+t17991 shaman #1567 type 7 st 19/8 life 1675 fC 0x40021080 cell 8.5,107.5 h 128
+t17992 shaman #1567 type 7 st 19/8 life 1675 fC 0x21080 cell 8.5,107.5 h 128
+t17994 shaman #1567 type 7 st 19/8 life 1675 fC 0x20080 cell 8.5,107.5 h 128
+t18142 tribe 0 shaman_ptr 0x924bd5 persons 12 +94D 0 +959 0
+t18225 tribe 0 shaman_ptr 0x924bd5 persons 2 +94D 0 +959 0
+t18364 shaman #1567 type 7 st 3/0 life 0 fC 0x40130080 cell 8.5,107.5 h 128
+t18365 tribe 0 shaman_ptr 0x0 persons 1 +94D 0 +959 0
+t18365 spirit #1830 st 12/0 h 128
+t18365 S gone
+t18368 spirit #1830 st 12/1 h 128
+t18496 spirit #1830 st 12/2 h 128
+t18499 spirit #1830 st 12/3 h 128
+t18500 spirit #1830 st 12/3 h 168
+t18501 spirit #1830 st 12/3 h 208
+t18502 spirit #1830 st 12/3 h 248
+t18503 spirit #1830 st 12/3 h 288
+t18504 spirit #1830 st 12/3 h 328
+t18505 spirit #1830 st 12/3 h 368
+t18506 spirit #1830 st 12/3 h 408
+t18507 spirit #1830 st 12/3 h 448
+t18508 spirit #1830 st 12/3 h 488
+t18509 spirit #1830 st 12/3 h 528
+t18510 spirit #1830 st 12/3 h 568
+t18511 spirit #1830 st 12/3 h 608
+t18512 spirit #1830 st 12/3 h 648
+t18513 spirit #1830 st 12/3 h 688
+t18514 spirit #1830 st 12/3 h 728
+t18515 spirit #1830 st 12/3 h 768
+t18516 spirit #1830 st 12/3 h 808
+t18517 spirit #1830 st 12/3 h 848
+t18518 spirit #1830 st 12/3 h 888
+t18519 spirit #1830 st 12/3 h 928
+t18520 spirit #1830 st 12/3 h 968
+t18521 spirit #1830 st 12/3 h 1008
+t18522 spirit #1830 st 12/3 h 1048
+t18523 spirit #1830 st 12/3 h 1088
+t18524 spirit #1830 st 12/3 h 1128
+t18525 spirit #1830 st 12/3 h 1168
+t18526 spirit #1830 st 12/3 h 1208
+t18527 spirit #1830 st 12/3 h 1248
+t18528 spirit #1830 st 12/3 h 1288
+t18529 spirit #1830 st 12/3 h 1328
+t18530 spirit #1830 st 12/3 h 1368
+t18531 spirit #1830 st 12/4 h 1408
+t18831 spirit #1830 st 12/5 h 1408
+t18832 tribe 0 shaman_ptr 0x92724a persons 2 +94D 0 +959 0
+t18832 shaman #1622 type 7 st 10/0 life 1619 fC 0x40021080 cell 8.5,107.5 h 128
+t18832 P1830 gone
+t18833 shaman #1622 type 7 st 19/8 life 1619 fC 0x40021080 cell 8.5,107.5 h 128
+t18834 shaman #1622 type 7 st 19/8 life 1619 fC 0x21080 cell 8.5,107.5 h 128
+t18835 shaman #1622 type 7 st 19/8 life 1619 fC 0x20080 cell 8.5,107.5 h 128
+t18907 tribe 0 shaman_ptr 0x92724a persons 3 +94D 0 +959 0
+t18999 shaman #1622 type 7 st 19/8 life 1619 fC 0xa1080 cell 9.2,107.5 h 264
+t19014 shaman #1622 type 7 st 17/0 life 1619 fC 0x40021000 cell 13.1,107.5 h 0
+t19017 shaman #1622 type 7 st 17/0 life 1619 fC 0x40020000 cell 13.1,107.1 h 0
+t19019 shaman #1622 type 7 st 19/8 life 1619 fC 0x40020000 cell 12.9,106.9 h 1
+t19020 shaman #1622 type 7 st 19/8 life 1619 fC 0x20000 cell 12.9,106.9 h 1
+t19244 tribe 0 shaman_ptr 0x92724a persons 4 +94D 0 +959 0
+t19531 tribe 0 shaman_ptr 0x92724a persons 5 +94D 0 +959 0
+t19540 shaman #1622 type 7 st 17/0 life 1619 fC 0x400a1000 cell 13.7,106.7 h 177
+t19547 shaman #1622 type 7 st 2/0 life 1619 fC 0x40131002 cell 15.7,106.3 h 0
+t19548 shaman #1622 type 7 st 2/0 life 1619 fC 0x40131082 cell 15.6,106.2 h -16
+t19563 shaman #1622 type 7 st 3/0 life 0 fC 0x40131080 cell 14.5,105.8 h -256
+t19564 tribe 0 shaman_ptr 0x0 persons 4 +94D 0 +959 0
+t19564 spirit #1804 st 12/3 h 40
+t19564 S gone
+t19565 spirit #1804 st 12/3 h 80
+t19566 spirit #1804 st 12/3 h 120
+t19567 spirit #1804 st 12/3 h 160
+t19568 spirit #1804 st 12/3 h 200
+t19569 spirit #1804 st 12/3 h 240
+t19570 spirit #1804 st 12/3 h 280
+t19571 spirit #1804 st 12/3 h 320
+t19572 spirit #1804 st 12/3 h 360
+t19573 spirit #1804 st 12/3 h 400
+t19574 spirit #1804 st 12/3 h 440
+t19575 spirit #1804 st 12/3 h 480
+t19576 spirit #1804 st 12/3 h 520
+t19577 spirit #1804 st 12/3 h 560
+t19578 spirit #1804 st 12/3 h 600
+t19579 spirit #1804 st 12/3 h 640
+t19580 spirit #1804 st 12/3 h 680
+t19581 spirit #1804 st 12/3 h 720
+t19582 spirit #1804 st 12/3 h 760
+t19583 spirit #1804 st 12/3 h 800
+t19584 spirit #1804 st 12/3 h 840
+t19585 spirit #1804 st 12/3 h 880
+t19586 spirit #1804 st 12/3 h 920
+t19587 spirit #1804 st 12/3 h 960
+t19588 spirit #1804 st 12/3 h 1000
+t19589 spirit #1804 st 12/3 h 1040
+t19590 spirit #1804 st 12/3 h 1080
+t19591 spirit #1804 st 12/3 h 1120
+t19592 spirit #1804 st 12/3 h 1160
+t19593 spirit #1804 st 12/3 h 1200
+t19594 spirit #1804 st 12/3 h 1240
+t19595 spirit #1804 st 12/4 h 1280
+t19872 tribe 0 shaman_ptr 0x0 persons 5 +94D 0 +959 0
+t19895 spirit #1804 st 12/5 h 1280
+t19896 tribe 0 shaman_ptr 0x92e65c persons 6 +94D 0 +959 0
+t19896 shaman #1788 type 7 st 10/0 life 1927 fC 0x40021080 cell 8.5,107.5 h 128
+t19896 P1804 gone
+t19897 shaman #1788 type 7 st 19/8 life 1927 fC 0x40021080 cell 8.5,107.5 h 128
+t19898 shaman #1788 type 7 st 19/8 life 1927 fC 0x21080 cell 8.5,107.5 h 128
+t19899 shaman #1788 type 7 st 19/8 life 1927 fC 0x20080 cell 8.5,107.5 h 128
+t19947 tribe 0 shaman_ptr 0x92e65c persons 7 +94D 0 +959 0
+t20121 tribe 0 shaman_ptr 0x92e65c persons 1 +94D 0 +959 0
+t20248 shaman #1788 type 7 st 3/0 life 0 fC 0x40130080 cell 8.5,107.5 h 128
+t20249 tribe 0 shaman_ptr 0x0 persons 0 +94D 0 +959 0
+t20249 spirit #1536 st 12/0 h 128
+t20249 S gone
+t20252 spirit #1536 st 12/1 h 128
+t20256 P1536 gone
