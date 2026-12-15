@@ -40,8 +40,13 @@ Always pass **`-allres -framerateMouse`** (`wine D3DPOPTB.EXE -allres -framerate
 Without `-framerateMouse` the retail exe redraws its cursor from a timer straight onto the screen, outside the
 frame: cursor trails and flicker under d7vk, and a cursor that is not part of the rendered frame. With it the
 cursor is drawn once per frame, which is what the GOG build does by default. `-allres` unlocks the resolutions
-above 640x480 (the in-game list stops at 1600 wide). Details and the renderer setup: `docs/cheat.md`
-"d7vk under Wine, live".
+above 640x480 (the in-game list stops at 1600 wide).
+
+**Renderer**: best is GOG's DXWrapper (`ddraw.dll` + `dxcfg.ini` from the GOG install, placed beside the retail
+exe, `WINEDLLOVERRIDES="ddraw=n,b"`): correct cursor, scaling with borders, and the far terrain drawn. Under d7vk
+AND Wine's built-in d3d7 (the Docker rig) the terrain is cut at a flat horizon while objects beyond it still draw
+- a renderer bug, not the original's look: never take that horizon from a rig screenshot as behaviour. Details:
+`docs/cheat.md` "d7vk under Wine, live".
 
 ## Role: document only
 Agents working from this repo analyse the original game and document it. They never implement anything:

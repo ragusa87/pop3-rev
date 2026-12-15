@@ -1919,3 +1919,11 @@ Full trial in `docs/pending/d7vk-trial.md`.
   In a level: clean cursor, true fullscreen (black side borders), any in-game resolution scaled to the screen
   (e.g. 1024x576 on 1920x1080). Left over: in the 640x480 menus the cursor is drawn off its real position
   (outside the scaled game frame), so menus are easiest with the keyboard.
+- **Far terrain: a renderer bug, and the best renderer (host, 2026-12-15).** The flat-horizon cut (terrain stops,
+  objects beyond float in the sky) happens with BOTH exes (retail and GOG, which are code-identical) and BOTH
+  d7vk and Wine's built-in d3d7, whatever the settings (`CONFIG00.DAT` detail bytes, GOG's `alpha.dat`, GOG's data
+  folder, the CSEG executable flag: all tried, no change). GOG's own wrapper (DXWrapper, its `ddraw.dll` +
+  `dxcfg.ini`, which converts to D3D9 itself) draws the far terrain on either exe: the cut is in how d7vk/wined3d
+  handle something the game asks for (fog suspected, unverified). **Best setup: retail exe + GOG's `ddraw.dll` and
+  `dxcfg.ini` beside it + `-allres -framerateMouse`** - cursor clean in menus and levels, scaled with borders, far
+  terrain drawn. Retail folder now has d7vk kept as `ddraw.dll.d7vk`.
