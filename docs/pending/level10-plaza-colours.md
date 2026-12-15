@@ -2,7 +2,9 @@
 Source: open-populous docs/todo/terrain.md:23 ("`levl2010.dat` (theme 25): the flat plaza round the reincarnation
 site at cell (18,126), raw height 88, blend 0, reads patches of sea colours ... Confirm the original shows the same
 there before changing anything")
-Status: answered (live, D3D build, Docker/Wine rig)
+Status: NOT portable - screenshot-derived. Rejected by the open-populous clean-room review (2026-12-15): a spec
+must not rest on the original's rendered picture. The open-populous [spec] item was restated as a static trace (or a
+live read of the `bigfade` row the land branch picks); answer it that way, not from this note.
 
 ## Answer
 The original draws the plaza as **plain land**: pale cream/sand with light grey mottling, no sea-coloured blotches.
