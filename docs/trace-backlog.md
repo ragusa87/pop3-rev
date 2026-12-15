@@ -280,7 +280,7 @@ what's already known from level 1 and reusable as a starting point - `scripts/wa
 
 ## Angel of Death
 
-- **"Statue to AoD" effect, follow-up session.** A `0x479890`-spawned Angel-of-Death-typed object (class-1/type-8,
+- **"Statue to AoD" effect, follow-up session.** **CORRECTED 2026-12-15 (docs/pending/effect91-angel-statue.md): the statue angel gets its 2500 duration (alloc_unit's per-class init), climbs out, launches a 5-angel squadron and hunts; the "never functional" reading below is wrong.** A `0x479890`-spawned Angel-of-Death-typed object (class-1/type-8,
   bypassing `create_aod`, driven to outer raw +0x2D=0xA) - **RESOLVED: caseD_A ("climb-out") fully traced,
   `person_states.tsv` row 28.** It is NEVER a functional hostile hunter: because the statue effect never runs
   `init_unit_class_1`'s type-8 init, the spawned angel's own `AOD_DURATION` (`+0x97`) stays at 0, which the shared

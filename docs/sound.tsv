@@ -177,7 +177,7 @@ sound_id	name	priority	volume	sync_frame	feature_area	status	trigger	role
 0xAF	volstart [14]	0xB4	127	-	spells	traced	0x50E0F7, 0x47728E, 0x478F69	Deep rumble ('volstart', flags 2, restarted when it ends): the volcano for its whole 160-tick life, Armageddon at init, and the terraforming class-7 effect on list 0x890360 (likely the Armageddon arena shaper). | 2026-12-08: level 10 moving island (atlantis invoke 0x478EE0) plays it when the rise starts.
 0xB0	volrise [13]	0xE6	127	-	spells	traced	0x50E15F, 0x477D82, 0x4796F3	'volrise'. Volcano cone starts rising (tick 80 of 160). Armageddon arena phase starts. The terraforming effect first moves terrain. | 2026-12-08: atlantis invoke plays it once when the island first breaks the surface.
 0xB1	fire [2]	0xB4	127	-	spells	orphan	-	ORPHAN: 'fire', no call site.
-0xB2	blastexp..blastexp4 [106-109]	0xB4	127	-	spells	traced	0x509F3F, 0x509F95, 0x50A25E, 0x50A2B4, 0x4BC4B4, 0x4BC4D1, 0x479C53, 0x4DBC19, 0x4DC8C1	Explosion ('blastexp'). Explosion bursts 1/2/3 and the rock explosion at creation (Blast's visual, volcano rocks). Firewarrior fire-bolt impact. Angel of Death appears (sub-state 1). Angel removed (sub-state 8, 2D, heard map-wide). Statue-to-AoD apparition dismissed (0x479890). 2026-12-08: Also: explosion 2 init (0x509F59, level 21 gift), statue-to-AoD stage 3, the cast angel appearing (0x4DBC19).
+0xB2	blastexp..blastexp4 [106-109]	0xB4	127	-	spells	traced	0x509F3F, 0x509F95, 0x50A25E, 0x50A2B4, 0x4BC4B4, 0x4BC4D1, 0x479C53, 0x4DBC19, 0x4DC8C1	Explosion ('blastexp'). Explosion bursts 1/2/3 and the rock explosion at creation (Blast's visual, volcano rocks). Firewarrior fire-bolt impact. Angel of Death appears (sub-state 1). Angel removed (sub-state 8, 2D, heard map-wide). Statue-to-AoD sub 3 entry (0x479C53): start of the angel's rise. 2026-12-08: Also: explosion 2 init (0x509F59, level 21 gift), statue-to-AoD stage 3, the cast angel appearing (0x4DBC19).
 0xB3	skyfire [8]	0xB4	127	-	spells	traced	0x5117D6	Firestorm: 'skyfire' on each falling fireball, one spawned every 4th tick.
 0xB4	Conv_bg [78]	0x80	70	-	spells	traced	0x512331	Convert cast, once on effect init ('Conv_bg').
 0xB5	Volcfire [86]	0xB4	127	-	spells	traced	0x512A87 (stop 0x512AC0)	Lava flow ('Volcfire', flags 2), restarted through the growing phase; stopped in sub-state 1.
@@ -196,7 +196,7 @@ sound_id	name	priority	volume	sync_frame	feature_area	status	trigger	role
 0xC2	amb4020..amb4001 [372-391]	0x40	32	-	objects	traced	0x489963	Ambient wildlife one-shot ('amb40xx'), theme 22, 1/128 per frame while trees are in view.
 0xC3	Shield [392]	0xB4	127	-	spells	traced	0x48998B	Magical Shield hum ('Shield', looping sample, 2D): while any shielded unit (+0x15 bit 0x80) is drawn near the camera; stopped when none is.
 0xC4	v_intoair01..v_intoair02 [393-394]	0x80	100	-	units	traced	0x4E6D00 (0x4E760D)	'Into the air' scream: the first tick a non-shaman person is blown, only if vel.y > 90.
-0xC5	roksink..roksink3 [395-397]	0xB4	96	-	buildings	traced	0x4A7FFC, 0x479A45	Rock sink ('roksink'): the Reincarnation Centre pillar sinking; the statue-to-AoD sequence claiming its statue (0x479890). 2026-12-08: Also: statue-to-AoD stage 1 plays it every 4 turns while the totem shatters (0x479890).
+0xC5	roksink..roksink3 [395-397]	0xB4	96	-	buildings	traced	0x4A7FFC, 0x479A45	Rock sink ('roksink'): the Reincarnation Centre pillar sinking; the statue-to-AoD sequence claiming its statue (0x479890). 2026-12-15: statue-to-AoD plays it every 4 turns for the effect's whole life (0x479A45), not only while the totem shatters.
 0xC6	amb5001..amb5010 [403-412]	0x40	32	-	objects	traced	0x489963	Ambient one-shot ('amb50xx'), theme 30 (hell), 1/128 per frame while trees are in view.
 0xC7	amb_hellm1001..amb_hellm1005 [430-434]	0x40	32	-	objects	traced	0x489865 (bed slot 0)	Ambience bed, hell theme 30: low land ('amb_hellm1').
 0xC8	ambhell2001..ambhell2006 [418-423]	0x40	32	-	objects	traced	0x489865 (bed slot 1)	Ambience bed, hell theme: shoreline ('ambhell2').
@@ -215,7 +215,7 @@ sound_id	name	priority	volume	sync_frame	feature_area	status	trigger	role
 0xD5	amb_w2001..amb_w2006 [460-465]	0x40	32	-	objects	traced	0x489865 (bed slot 4)	Ambience bed, theme 16: replaces the sea slot ('amb_w2').
 0xD6	(no sample)	0x80	96	-	other	orphan	-	SILENT placeholder: no sample, no call site.
 0xD7	bell1..bell3 [475-476]	0x80	96	-	buildings	traced	0x404BD2	Construction finished: the completion bell when a building enters state 2 (0x4049D0).
-0xD8	AngelD1..AngelD2 [470-471]	0x80	70	-	spells	traced	0x4D260D	Angel of Death person created (spawn voice 'AngelD').
+0xD8	AngelD1..AngelD2 [470-471]	0x80	70	-	spells	traced	0x4D260D	Angel of Death person created (spawn voice 'AngelD'). Also each statue angel and each squadron wingman (alloc_unit -> type-8 init), 2026-12-15.
 0xD9	Angelfall [472]	0x80	127	-	spells	traced	0x512278	Angel of Death meteor launched ('Angelfall'), tick 0 of the AoD controller.
 0xDA	Angelland [473]	0x80	127	-	spells	traced	0x514980	Angel of Death meteor impact ('Angelland'): shockwave init.
 0xDB	AngelWing2 [474]	0x80	96	-	spells	traced	0x4DBA41	Angel of Death wing flap ('AngelWing2'): every tick the angel's frame timer +0x37 is 0, i.e. once per animation loop. Not a one-shot at shadow allocation.
