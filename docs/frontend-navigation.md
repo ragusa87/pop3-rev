@@ -49,7 +49,8 @@ At front-end init (`0x459F40`) every page gets `+10` = its first focusable widge
 | `+00` | flags. Bits 0+1 (value 3) = hidden: not drawn, not clickable, skipped by focus. Bit 0x10: per type (slider: being dragged; cycle/toggle: disabled; text box: digits only) |
 | `+04..+0F` | runtime: screen rect `x0,x1,y0,y1` (i16) and a `hovered` flag, written each frame by the draw pass |
 | `+10` / `+14` | x / y as 16.16 fractions of the screen (x added to the anchor, y from the top; 0x10000 = 480 px for y) |
-| `+18` / `+1C` | x / y anchor: 0 left/top, 1 centre, 2 right/bottom (i16 pairs, `0x45B788`) |
+| `+18` / `+1A` | anchor x / y: 0 left/top, 1 centre, 2 right/bottom (adds 0, W/2 or W-1 to the fraction; `0x45B788`) |
+| `+1C` / `+1E` | justify x / y: 0 left/top, 1 centre, 2 right/bottom (the item's box is placed on that point) |
 | `+20` | font size: 1 small, 2 large (see rendering doc) |
 | `+24` | text number |
 | `+28...` | type-specific, below |
@@ -61,7 +62,7 @@ At front-end init (`0x459F40`) every page gets `+10` = its first focusable widge
 | 3 | `0x5D7960` (32 B) | 7 | computed text | `+04/+08` x/y, `+14` font, `+1C` callback that formats the string |
 | 4 | `0x5D7A60` (44 B) | 11 | go-to-page button | `+28` target page |
 | 5 | `0x5D7C70` (44 B) | 39 | action button | `+28` callback |
-| 6 | `0x5D8350` (92 B) | 7 | list box | `+28` fill callback, `+2C` select callback `(list, double_click)`, `+30` row height (30 or 20 px), `+34` visible rows, `+38` visible rows used for scrolling; runtime `+1C` row count, `+24` selected row, `+3C` first shown row; flag 0x80 = has scroll arrows |
+| 6 | `0x5D8350` (92 B) | 7 | list box | `+28` fill callback, `+2C` select callback `(list, double_click)`, `+30`/`+34` box size in 16x16 `feboxes` tiles (across / down), `+38` visible rows; runtime `+1C` row count, `+24` selected row, `+3C` first shown row; flag 0x80 = has scroll arrows |
 | 7 | `0x5D88B0` (92 B) | 4 | multi-column table (multiplayer) | `+28` column list (40-byte columns), `+34..` callbacks |
 | 8 | `0x5D8A80` (56 B) | 3 | value selector | `+2C` value-text callback, `+30` step callback (reads the direction) |
 | 9 | `0x5D8B60` (68 B) | 6 | text box | `+28` default text, `+2C` buffer, `+30` max length, `+34` optional custom handler |

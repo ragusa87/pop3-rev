@@ -106,7 +106,7 @@ sprite behind items and no pulse in the front end.
 - **Cycle and toggle**: one text, `"<Label> : <Value>"`. Toggle values by record `+2C`: 1 Yes/No (texts 0xEB/0xEC),
   2 On/Off (0xE9/0xEA), 3 High/Low (0x109/0x10A).
 - **Text box caret**: `_` after the text, blinking every 250 ms.
-- **Options tabs**: the active tab is a title-style label instead of a button (`frontend-navigation.md`).
+- **Options tabs**: the active tab is a label drawn in the label (lo) font, not the title font, instead of a button (`frontend-navigation.md`).
 - Leftover files never referenced by the exe: `Feglowsp.spr`, `Feboxsp.spr`, `Felgsp1.spr`, `Felgsd1.spr`.
 
 ## Logo
