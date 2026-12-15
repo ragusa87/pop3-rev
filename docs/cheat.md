@@ -1914,3 +1914,8 @@ Full trial in `docs/pending/d7vk-trial.md`.
   passes no arguments. Always launch with `-allres -framerateMouse` (AGENTS.md "Launching the game"); the
   three `dxvk.conf` workarounds above are then expected to be unneeded (saved as `dxvk.conf.working-3opts` in the
   game folder in case).
+- **Best playable setup (host, 2026-12-15):** d7vk 2.5 `ddraw.dll` beside the exe, `dxvk.conf` with only
+  `ddraw.backBufferResize = True`, no Wine virtual desktop (fullscreen), launched `-allres -framerateMouse`.
+  In a level: clean cursor, true fullscreen (black side borders), any in-game resolution scaled to the screen
+  (e.g. 1024x576 on 1920x1080). Left over: in the 640x480 menus the cursor is drawn off its real position
+  (outside the scaled game frame), so menus are easiest with the keyboard.
