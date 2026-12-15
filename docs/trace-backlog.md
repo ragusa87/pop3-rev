@@ -2039,3 +2039,11 @@ section is still open. Original to-do:
     place to check for the watchtower ring.
   - open-populous rev/README.md (around "minimap / globe") already notes that unexplored cells are drawn in a
     flat dark colour with no unit dots (`0x4207B2`, `0x41D8BA`, `0x4203D3`), so some fog handling does exist.
+
+## Retail vs GOG exe: far terrain cut at the horizon (2026-12-15)
+Live, on the host: the retail `D3DPOPTB.EXE` (sha256 3a5065c7…) draws the terrain only up to a flat horizon line while
+objects beyond it still draw, floating in the sky; seen under both d7vk and wined3d, at 640x480 and 1600x900. The GOG
+`D3DPopTB.exe` (sha256 815ba8a5…) draws the far land. Lead: diff the two exes' terrain draw-distance / horizon
+culling (terrain view radius, curvature constants) - find the GOG build's matching functions via the same
+`poptb_map.py` matching method, then compare constants. Decide which one is the original's intended look before
+the open-populous spec relies on it.

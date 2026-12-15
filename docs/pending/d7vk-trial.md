@@ -59,3 +59,8 @@ config option makes it crash)
 
 ## Catalog rows (coordinator merges)
 None. Suggested cheat.md section "d7vk under Wine, live (2026-12-15)" with the four bullets of the Answer.
+
+## Host follow-up (2026-12-15, real GPU, ported)
+See `docs/cheat.md` "d7vk under Wine, live": retail exe needs emulateFrontBuffer + forceLegacyPresent +
+forceMultiThreaded; GOG exe clean with no config. Ported to open-populous rev/README.md "Sources"; todo/tooling.md
+item closed.

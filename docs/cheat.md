@@ -1892,3 +1892,17 @@ Full trial in `docs/pending/d7vk-trial.md`.
 - Same speed and look as Wine's wined3d in the container (17.6 vs 17.5 fps, both software-rendered); a real GPU is untested.
 - Crashes in d7vk's ddraw.dll (offset 0xB1C64) only with the game folder's `dxvk.conf` `ddraw.forceLegacyPresent = True`.
 - Install: d7vk's `ddraw.dll` beside the exe with `WINEDLLOVERRIDES="ddraw=n,b"`; never over `syswow64/ddraw.dll` (it then loads itself and hangs).
+- Host, real GPU (2026-12-15, COSMIC/Wayland via XWayland, Wine 11.23, d7vk 2.4 and 2.5), retail `D3DPOPTB.EXE`:
+  no config = cursor trails (the game restores the pixels under its cursor from the front buffer, which d7vk
+  discards). Working `dxvk.conf`: `ddraw.emulateFrontBuffer = True` (fixes the trails), `ddraw.forceLegacyPresent
+  = True` (fewer white flashes, some flicker left), `ddraw.forceMultiThreaded = True` (without it
+  forceLegacyPresent crashes at the level's first frame, same null read in both versions). GOG `D3DPopTB.exe`
+  (GOG's own `ddraw.dll` wrapper swapped for d7vk) runs clean with no config.
+- Resolution: the level resolution is a saved INDEX into the renderer's mode list (`SAVE/CONFIG00.DAT`, Options >
+  Affichage), not `res.ini`; the list differs between d7vk and wined3d, so switching renderer changes the
+  resolution. The in-game list stops at 1600 wide (1600x900 with d7vk on a 1920x1080 screen). Menu clicks miss in
+  a stretched Wine desktop window; fullscreen without the Wine virtual desktop (registry `Explorer\Desktop` value
+  removed) fills the screen at 1600x900.
+- Retail vs GOG exe: under BOTH renderers the retail exe cuts the terrain at a flat horizon while objects past it
+  (huts, trees, people, stone heads) float in the sky; the GOG exe draws the far land. An exe-variant difference,
+  untraced (`docs/trace-backlog.md`).
