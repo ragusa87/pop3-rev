@@ -31,6 +31,17 @@ listed here needs its own spot-check before being trusted the same way:
   this build is at least code-identical in the regions traced so far even though its own hash differs. Don't
   assume that extends to the WHOLE exe (e.g. a patched intro/copy-protection stub) without a landmark check in
   whatever region a future session newly touches.
+- GOG's `D3DPopTB.exe` (`815ba8a5…`) differs from `3a5065c7…` by exactly 2 bytes: the `FRAMERATEMOUSE` flag
+  (`0x5D54D8`) defaults to 1, and the second `CSEG` section is marked executable (a DEP fix). Same code otherwise,
+  so every address here holds for it.
+
+## Launching the game
+Always pass **`-allres -framerateMouse`** (`wine D3DPOPTB.EXE -allres -framerateMouse`; the repo's launch scripts do).
+Without `-framerateMouse` the retail exe redraws its cursor from a timer straight onto the screen, outside the
+frame: cursor trails and flicker under d7vk, and a cursor that is not part of the rendered frame. With it the
+cursor is drawn once per frame, which is what the GOG build does by default. `-allres` unlocks the resolutions
+above 640x480 (the in-game list stops at 1600 wide). Details and the renderer setup: `docs/cheat.md`
+"d7vk under Wine, live".
 
 ## Role: document only
 Agents working from this repo analyse the original game and document it. They never implement anything:

@@ -1906,3 +1906,11 @@ Full trial in `docs/pending/d7vk-trial.md`.
 - Retail vs GOG exe: under BOTH renderers the retail exe cuts the terrain at a flat horizon while objects past it
   (huts, trees, people, stone heads) float in the sky; the GOG exe draws the far land. An exe-variant difference,
   untraced (`docs/trace-backlog.md`).
+- **Cause of the cursor trails, and the real fix: launch with `-framerateMouse`.** The GOG exe differs from the
+  retail one by 2 bytes only: `FRAMERATEMOUSE` (global `0x5D54D8`, set to 1 by the `-framerateMouse` switch in
+  `read_reg_video` `0x4A5310`) defaults to 1, plus an executable flag on the second `CSEG` section. With the flag 0,
+  `0x4FC9A0` installs a timer callback (`0x4FD590`) that redraws the cursor straight onto the screen between
+  frames - the front-buffer blits d7vk cannot follow. With it 1 the cursor is drawn per frame. GOG's launcher
+  passes no arguments. Always launch with `-allres -framerateMouse` (AGENTS.md "Launching the game"); the
+  three `dxvk.conf` workarounds above are then expected to be unneeded (saved as `dxvk.conf.working-3opts` in the
+  game folder in case).

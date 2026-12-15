@@ -4,7 +4,7 @@ for dir in \
     ~/.wine/drive_c/"GOG Games"/"Populous 3"
 do
     if [ -f "${dir}/${POP_BIN}" ]; then
-        wine "${dir}/${POP_BIN}"
+        wine "${dir}/${POP_BIN}" -allres -framerateMouse
         exit $?
     fi
 done

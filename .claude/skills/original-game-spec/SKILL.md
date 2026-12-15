@@ -42,7 +42,7 @@ Tools:
   translated through `scripts/addrmap.py` (exact match, else the shift of the closest mapped global below, which
   covers struct fields); pointers read from memory are live addresses and need no translation. The user must run
   it with sudo (`ptrace_scope` 1 and Wine re-parents the game): give them the exact `! sudo python3 ...` command,
-  with the game started as `wine D3DPOPTB.EXE` (or `wine POPTB.EXE`) in a level. Write a dedicated watcher
+  with the game started as `wine D3DPOPTB.EXE -allres -framerateMouse` (or `wine POPTB.EXE ...`, same switches) in a level. Write a dedicated watcher
   script in the scratchpad when a value must be
   followed per turn (poll the turn counter, snapshot on change).
 

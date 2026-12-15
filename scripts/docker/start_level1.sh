@@ -39,7 +39,7 @@ docker compose exec pop3 wine reg add "HKCU\Software\Wine\Drivers" /v Audio /t R
 docker compose exec pop3 wine reg add "HKCU\Software\Wine\Explorer" /v Desktop /d Default /f >/dev/null
 docker compose exec pop3 wine reg add "HKCU\Software\Wine\Explorer\Desktops" /v Default /d "${DESKTOP:-800x600}" /f >/dev/null
 
-docker compose exec -d pop3 bash -c 'wine "C:\\Program Files (x86)\\Bullfrog\\Populous - A l'"'"'aube de la création\\D3DPOPTB.EXE" -allres'
+docker compose exec -d pop3 bash -c 'wine "C:\\Program Files (x86)\\Bullfrog\\Populous - A l'"'"'aube de la création\\D3DPOPTB.EXE" -allres -framerateMouse'
 
 sleep 10
 docker compose exec pop3 xdotool key Return   # main menu -> "Nouvelle partie"

@@ -17,4 +17,6 @@ docker compose exec pop3 wine reg add "HKCU\Software\Wine\Explorer\Desktops" /v 
 # -allres: real equivalent of what ddraw__.dll patches into the binary at
 # runtime (confirmed via `strings`: D3DPOPTB.EXE also takes NOGAMMA,
 # FRAMERATEMOUSE, SCREENRES, LEVEL, NOCONFIG, NAME, HARDDRIVE, D3D_DEBUG).
-exec docker compose exec -d pop3 wine "${POP_EXE}" -allres
+# -framerateMouse: cursor drawn once per frame instead of by a timer straight onto
+# the screen (the GOG exe has it on by default; see docs/cheat.md).
+exec docker compose exec -d pop3 wine "${POP_EXE}" -allres -framerateMouse
