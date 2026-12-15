@@ -1885,3 +1885,10 @@ huts only. Same session as the section above, level 1 about 10 000 turns in, 160
   z 97 to 126, about 0.05 cells per pixel = 25 / R).
 - `cursor_resync.py` used to reject points outside 640 x 480; it now checks the window's real size, so
   `click.sh` works at 1600 x 1200 too.
+
+## d7vk under Wine, live (2026-12-15)
+Full trial in `docs/pending/d7vk-trial.md`.
+- d7vk v2.5 (`x32/ddraw.dll`) runs `D3DPOPTB.EXE` (menus, intro, star map, a level); it reports the game as D3D5.
+- Same speed and look as Wine's wined3d in the container (17.6 vs 17.5 fps, both software-rendered); a real GPU is untested.
+- Crashes in d7vk's ddraw.dll (offset 0xB1C64) only with the game folder's `dxvk.conf` `ddraw.forceLegacyPresent = True`.
+- Install: d7vk's `ddraw.dll` beside the exe with `WINEDLLOVERRIDES="ddraw=n,b"`; never over `syswow64/ddraw.dll` (it then loads itself and hangs).
