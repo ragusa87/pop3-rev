@@ -2043,5 +2043,6 @@ section is still open. Original to-do:
 ## Far terrain cut at the horizon under d7vk/wined3d (2026-12-15)
 Not an exe difference (retail and GOG exes are code-identical, both show it): d7vk and Wine's built-in d3d7 cut the
 terrain at a flat horizon while objects beyond still draw; GOG's DXWrapper draws it (docs/cheat.md). Lead: find which
-render state the terrain path sets that the sprite path does not (fog mode/start/end, or W-buffer/depth range) by
-reading the D3D state calls around the terrain draw, so the d7vk report can name it.
+D3D5 state or vertex detail the terrain path uses that the sprite path does not (render states, TL-vertex z/rhw
+range, depth/W-buffer) by reading the D3D calls around the terrain draw, so the d7vk report can name it. GOG's
+wrapper reimplements D3D1-7 on its own D3D9 shaders and gets it right (docs/cheat.md).

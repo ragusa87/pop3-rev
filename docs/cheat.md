@@ -1924,6 +1924,9 @@ Full trial in `docs/pending/d7vk-trial.md`.
   d7vk and Wine's built-in d3d7, whatever the settings (`CONFIG00.DAT` detail bytes, GOG's `alpha.dat`, GOG's data
   folder, the CSEG executable flag: all tried, no change). GOG's own wrapper (DXWrapper, its `ddraw.dll` +
   `dxcfg.ini`, which converts to D3D9 itself) draws the far terrain on either exe: the cut is in how d7vk/wined3d
-  handle something the game asks for (fog suspected, unverified). **Best setup: retail exe + GOG's `ddraw.dll` and
+  handle something the game asks for. GOG's dll ("GOG.com DirectX 1-7 wrapper" 1.1.0.4861) is a full DirectDraw/D3D1-7
+  implementation: it exports the DirectDraw entry points, imports no ddraw.dll, only d3d9.dll (Direct3DCreate9), and
+  embeds a D3DX shader assembler, so it emulates the D3D5 fixed-function pipeline with its own D3D9 shaders; its D3D9
+  output then runs fine on Wine's d3d9. Which D3D5 state/vertex detail the terrain needs is untraced. **Best setup: retail exe + GOG's `ddraw.dll` and
   `dxcfg.ini` beside it + `-allres -framerateMouse`** - cursor clean in menus and levels, scaled with borders, far
   terrain drawn. Retail folder now has d7vk kept as `ddraw.dll.d7vk`.
