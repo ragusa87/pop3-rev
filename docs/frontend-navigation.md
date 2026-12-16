@@ -154,8 +154,25 @@ star map, else page 0". Page 0: `0x4C3730`. Page 16: `0x458710` (= Continue). 5,
 
 ## New Game, Tutorial, demo
 - **New Game** (`0x4C3520`): `0x895DAA` bit 0x40 is the "tutorial already offered" flag. Clear -> page 2. Set ->
-  `start_campaign` (`0x4C3340`): plays the intro movie for the language `0x89BC6A` (p3intro1/2/3, `p3introj`,
-  `p3introc`; 11 cases), resets the campaign save header (`0x426B60(0)`), then switches to mode 10 (star map).
+  `start_campaign` (`0x4C3340`): plays the intro movie for the language `0x89BC6A` (switch over 1..11, jump table
+  `0x4C34EC`; 0, 10 and anything else take the default), resets the campaign save header (`0x426B60(0)`), then
+  switches to mode 10 (star map). Each case calls `play_fmv(path, 1, 0, track, music volume 0x895DB5)`; a non-zero
+  `track` sets player flag 0x4000 and is stored at `0x98D3CC` (an audio-track pick inside the movie, not checked
+  against the files):
+
+  | language (`0x89BC6A`) | movie | track |
+  |---|---|---|
+  | 0 English, 10 (`ch` logo), default | `FMV\p3intro1.tgq` | 0 |
+  | 1 French | `p3intro1` | 3 |
+  | 2 German | `p3intro1` | 2 |
+  | 3 (lang03 is a placeholder) | `p3intro3` | 0 |
+  | 4 Spanish | `p3intro2` | 4 |
+  | 5 Swedish | `p3intro2` | 3 |
+  | 6 Dutch | `p3intro1` | 4 |
+  | 7 Polish | `p3intro2` | 2 |
+  | 8 (RU code page) | `p3intro2` | 0 |
+  | 9 (`tc` logo) | `p3introc` | 0 |
+  | 11 Japanese | `p3introj` | 0 |
 - **Tutorial** (`0x4C5A40`): sets the tutorial level up (`0x4B1E10`: level 79 = `levels/levl2079`, the only
   tutorial; sets the "tutorial offered" bit `0x895DAA` 0x40 and the tutorial flag `0x89C665` 0x4000000), mode 2.
 - **Rolling Demo** (`0x4C5A80`): mode 2 with the replay flag (`0x89C665` |= 0x80000) and starts playback
