@@ -157,8 +157,10 @@ star map, else page 0". Page 0: `0x4C3730`. Page 16: `0x458710` (= Continue). 5,
   `start_campaign` (`0x4C3340`): plays the intro movie for the language `0x89BC6A` (switch over 1..11, jump table
   `0x4C34EC`; 0, 10 and anything else take the default), resets the campaign save header (`0x426B60(0)`), then
   switches to mode 10 (star map). Each case calls `play_fmv(path, 1, 0, track, music volume 0x895DB5)`; a non-zero
-  `track` sets player flag 0x4000 and is stored at `0x98D3CC` (an audio-track pick inside the movie, not checked
-  against the files):
+  `track` sets player flag 0x4000 and is stored at `0x98D3CC`; the player (`0x579A40`) plays soundtrack `track`
+  (1-based) only when the flag is set and 1 <= track <= the file's soundtrack count, else soundtrack 1, so the raw
+  0 below is the first soundtrack. The three intro files share one picture; only the sound differs. The volume
+  argument is never read; the gamma setting `0x89D16F` goes in as `gamma * 100 / 256` (`0x98D3C8`). Raw values:
 
   | language (`0x89BC6A`) | movie | track |
   |---|---|---|
