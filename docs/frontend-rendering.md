@@ -47,14 +47,21 @@ and capped at 512 (a quarter turn, 0.512 s). Per font index: 1/6 x 2/3, 4/9 x 1/
 
 | Index | File | Role |
 |---|---|---|
-| 0 | `feft15` | small font, a one-colour mask recoloured per text |
+| 0 | `feft15` | small font, a one-colour mask recoloured per text (see below) |
 | 1 / 6 | `feft20` / `feft33` | **idle** text |
 | 2 / 7 | `fehi20` / `fehi33` | **highlighted** text |
 | 3 / 8 | `felo20` / `felo33` | **plain label** (not "disabled") |
 | 4 / 9 | `feti20` / `feti33` | **titles** |
 
 Every colour is the sprite's own palette indices through `fepalN.dat`; the exe tints none of them (the colour words
-seen on screen are in "Live checks" below).
+seen on screen are in "Live checks" below). Except `feft15`: a queued text record is `{x u16, y u16, font u8,
+colour u8, shadow u8, string}`; in the front end (`0x4FDE14`) font 0 with colour != 0xFF is drawn by the coloured
+glyph driver `0x591698` (`0x52C300` -> renderer +0x3C) in palette index `colour`, else by the plain one `0x591688`.
+`0x4FE4B0` (widget texts) always queues 0xFF (0x89C6F4 instead on the system-font path with flag 0x20).
+`0x4FE350` (list box rows, from `0x45B6E0`: rows of 0x214 bytes, string at +0, colour byte +0x20C, one byte per
+wrapped line) queues the row's byte. The save list fill (`0x4C4040`) stores the slot number 0-9 as a dword at
++0x20C, i.e. `fepal0` entries 0-9 (black to dark blue): not readable, so either another writer or the renderer's
++0x3C ignores it - open, a live read of a save row's +0x20C and a screenshot would settle it.
 | 5 / 10 | `fesd20` / `fesd33` | shadow maps (blurred darkening levels 0-31) |
 | 11 | `fett` | small 9-12 px font, not used by menu widgets |
 

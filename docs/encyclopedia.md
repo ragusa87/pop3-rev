@@ -97,15 +97,23 @@ original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), check
   segment keeps its own font index, set by the parser's tag switch (`0x425400`, tags from `0x425D60`):
   - title `<t>`: byte `0x8928D9`, set by `set_font_sprite_sizes` (`0x42BDE0`) to **f00t3** at 640x480 or more,
     else f00t4 (f00t3 'A' is 10x19, about twice the body's 6x10);
-  - body, `</t>`, `<b>`, `</b>`: **f00t4** (`0x59BE14`), so bold changes only the colour, not the font;
+  - body, `</t>`, `<b>`, `</b>`: **f00t4** (`0x59BE14`; tag cases 2, 6, 7 of `switchD_004255b6`), and the colour
+    does not change either, so bold looks exactly like body text;
   - links (`ency_draw_text` `0x426340`): unlocked f00t10, hovered f00t11 (both f00t4-sized), locked keeps the
     segment's font.
-- Colours are UI palette entries: body `0x89C6F4`, link `0x89C6F7`, hovered link `0x89C6F6`, locked link
-  `0x89C6F5`. `reset_palette` (`0x42ADC0`, on every palette set) fills the table `0x89C6F4..0x89C701` with the
+- Sprite-font text shows the font sprites' own palette indices: `ency_draw_text` draws through the plain glyph
+  driver `0x591688` (draw `0x527A00` -> renderer +0x38, no colour; the coloured driver `0x591698` -> `0x52C300` ->
+  renderer +0x3C is not used here). f00t3/4/10/11 are multi-colour palette sprites (f00t0 and f00t2 are one-value
+  masks). So the title is f00t3's colours, body and `<b>` f00t4's, links f00t10/11's, a locked link f00t4's.
+- The segment colour (`0x98489C` -> `0x415F70` RGBA from the palette) is still set: body `0x89C6F4`, link
+  `0x89C6F7`, hovered link `0x89C6F6`, locked link `0x89C6F5`. It shows only on the system-font path (`0x493210`
+  true: `0x451BA0` draws in it) and as the 1 px outline round a linked inline picture (`0x516860` with `0x5DA074`
+  flag 0x4 -> `0x5168E0`, four 1 px fills; F6 while the mouse is inside, else F7, or F5 when locked).
+  `reset_palette` (`0x42ADC0`, on every palette set) fills the table `0x89C6F4..0x89C701` with the
   entry of the current palette nearest (`0x526660`, squared RGB distance, palette bytes R,G,B) to: F4 (255,255,255),
   F5 (12,12,12), F6 (255,0,0), F7 (0,255,0), F8 (0,0,255), F9 (255,255,0), FA (255,0,255), FB (0,255,255),
-  FC (0,0,194), FD (170,170,170), FE (117,117,117), FF (85,40,72), 0x89C700/701 (125,4,4). Title and `<b>` colours
-  not traced (bold is not one of these four reads).
+  FC (0,0,194), FD (170,170,170), FE (117,117,117), FF (85,40,72), 0x89C700/701 (125,4,4). The title and `<b>` use
+  no entry: their colours are the fonts'.
 - Inline pictures `<i N>` are placed in the text flow.
 
 ### Picture box (`0x45DDF0`, table at `0x59A195 + 13 x text number`: kind byte + 3 parameters)
