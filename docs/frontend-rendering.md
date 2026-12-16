@@ -19,8 +19,12 @@ Back to front:
    right after it.
 
 The pause and star-map menus (pages 16/21) are drawn by the same code over the running 3D view instead of the
-background, with two differences: sliders use `igmslidr.spr` drawn opaque, and text brightness pulses from a sine
-table (`0x5DDDE8`, phase `0x5D5DD8` advanced by 1000/fps).
+background, with two differences: sliders use `igmslidr.spr` drawn opaque, and the text, drawn from the game's own
+sprite banks, fades in once instead of pulsing: phase `0x5D5DD8` reset to 0 when the pause menu opens (`0x4FDBB0`,
+from `open_pause_menu`), alpha `0x5D570C` = sin(phase) * 255 >> 16 (table `0x5DDDE8`), phase += 1000/fps per frame
+and capped at 512 (a quarter turn, 0.512 s). Per font index: 1/6 x 2/3, 4/9 x 1/3, others x 1 (jump tables
+`0x4FE02C`/`0x4FE040`). Drawn with flag 0x8 in `0x5DA074`, which `0x4F9612` turns into vertex colour
+`alpha << 24 | 0xFFFFFF` when the bank is `0x974560` (else draw flag 0x12). Alpha left at 0x55 after the pass.
 
 ## Background and palette tables
 - Table `0x5D71F0`: 12 slots of 16 bytes `{febackgN, fepalN, fefadeN, feghostN}`; only sets 0 and 1 ship.
@@ -44,10 +48,13 @@ table (`0x5DDDE8`, phase `0x5D5DD8` advanced by 1000/fps).
 | Index | File | Role |
 |---|---|---|
 | 0 | `feft15` | small font, a one-colour mask recoloured per text |
-| 1 / 6 | `feft20` / `feft33` | **idle** text: dark olive |
-| 2 / 7 | `fehi20` / `fehi33` | **highlighted** text: near white / pale yellow |
-| 3 / 8 | `felo20` / `felo33` | **plain label** colour: orange-gold (not "disabled") |
-| 4 / 9 | `feti20` / `feti33` | **titles**: flat gold |
+| 1 / 6 | `feft20` / `feft33` | **idle** text |
+| 2 / 7 | `fehi20` / `fehi33` | **highlighted** text |
+| 3 / 8 | `felo20` / `felo33` | **plain label** (not "disabled") |
+| 4 / 9 | `feti20` / `feti33` | **titles** |
+
+Every colour is the sprite's own palette indices through `fepalN.dat`; the exe tints none of them (the colour words
+seen on screen are in "Live checks" below).
 | 5 / 10 | `fesd20` / `fesd33` | shadow maps (blurred darkening levels 0-31) |
 | 11 | `fett` | small 9-12 px font, not used by menu widgets |
 
@@ -75,8 +82,8 @@ What widgets pass:
 - Labels: shadow + label colour; record `+18`: 1 highlighted, 2 label, 3 title.
 - Text box: always highlighted while being edited.
 
-So: **idle items are dark olive, the hovered (mouse) or focused (keyboard) item turns near-white**. There is no glow
-sprite behind items and no pulse in the front end.
+So the hovered (mouse) or focused (keyboard) item only switches to the highlighted font. There is no glow sprite
+behind items and no fade in the front end (the alpha path is the in-game branch only).
 
 ## The shadow and the light
 - Every shadowed glyph has a matching shadow glyph (`sd` font) drawn **through the fade table** (it darkens what is
