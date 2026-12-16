@@ -53,15 +53,15 @@ three looks, they are listed as normal / hover or pressed / selected.
 |---|---|---|---|
 | Minimap globe | `0x49D070`, globe render `0x523560` | 9-slice 690-697; corners 86-89 when the screen is 512 px wide or less | 0,0 100x96 |
 | Strip behind the tabs | `0x4A1C60` | 700, tiled | 0,90 100x32 |
-| Tabs: Build / Spells / Followers | `0x4A18C0` | body 9-slices 740 / 749 / 758; icons 676 / 678 / 680, +1 when hovered | x 0/32/64, y 86, 34x27 |
+| Tabs: Build / Spells / Followers | `0x4A18C0`, frame pick `0x4A1E90` | body 9-slices, shared by all three: 740 closed (`0x5CAB60`), 758 open (`0x5CAB78`, live `+0x2A`), 749 hovered or held (`0x5CAB90`); icons 676 / 678 / 680, +1 only while a mouse button is held (`+0x18`/`+0x1C`), never for the open tab | x 0/32/64, y 86, 34x27 |
 | Info and followers backing | `0x4A1BE0` | 9-slice 701-705, fill 706, bottom edge 559/562/560 | y 110 and 149, 100x64 |
-| Commandee toggle, globe icon (tribe `+0x93D` bit 0x80, tribe_cmd 0x5F) | `0x4A1A30`, click `0x4A1680` | frames 767 / 776 / 785; icon 875 off / 877 on, +1 pressed (2026-12-08) | 6,122 24x18 |
-| Shaman box | `0x49FE70` | frames 713 / 722; live figure via `0x450E60` | 33,114 30x35 |
+| Commandee toggle, globe icon (tribe `+0x93D` bit 0x80, tribe_cmd 0x5F) | `0x4A1A30`, click `0x4A1680`, update `0x4A16F0` (live `+0x2A` = the flag) | frames 767 off / 785 on / 776 hovered or held; icon 875 off (large square) / 877 on (small square), +1 held | 6,122 24x18 |
+| Shaman box | `0x49FE70` | frames 713, 722 hovered; inside (inset 2 / 3) fill `0x89C6F5` (black), `0x89C6F4` (white) while held, `0x89C700` while the shaman is in person state 25/29 and `0x897981` bit 4; then the live figure via `0x450E60` | 33,114 30x35 |
 | "?" query button | `0x49D1D0`, click `0x49D150` | frames 1005 / 1014 / 996; glyph 105, or 106 when the screen is wider than 800 px | 64,114 13x12 |
-| Shaman life bar (vertical) | `0x4A0050` | thin frame 1014-1021, palette fill | 64,126 10x22 |
+| Shaman life bar (vertical) | `0x4A0050` | thin frame 1014-1021 (`0x5CA9E0`); inset 2: `0x89C6F5` (black), then `0x89C6F4` (white) from the bottom, height x life `+0x6E` / max `+0x6C` | 64,126 10x22 |
 | Tribe colour buttons | `0x49D2A0` (single-player), `0x49D3E0` (multiplayer) | 9-slices: blue 879, red 906, yellow 933, green 960 (each +9 hover, +18 selected); pointer table `0x5CD270` | 78, y 114/126/138, 20x11 |
 | Followers row: all, brave, warrior, firewarrior, preacher, spy | `0x4A0800` / `0x4A0510`, update `0x4A1170` | frames 1005 / 1014 / 996; figures 666 / 668 / 670 / 672 / 674 (+1 while pressed); counts as font text, see "Followers row"; the "all" cell holds a housing bar instead of a figure | y 153, x step 16, 15x36 |
-| Mana bar | `0x49E8B0` | frame 1014-1021; 1 px stripes every 2 px, palette 0x82 / 0xE7 (table `0x5CD2A8`) | 4,190 92x13 |
+| Mana bar | `0x49E8B0` | frame 1014-1021; inset 2 `0x89C6F5` (black), then 1 px lines every 2 px (`0x516810`); table `0x5CD2A8`, 6-byte records {cached x, x fraction /256, empty, filled}: {200, 0xAF, 0x82}, {256, 0xE1, 0xE7}, raw level-palette indices; flash (`0x89C66D` bit 1, blink `0x89798B` = 0) all lines `0x89C6F6`; none under `0x89D17C` bit 0x20 | 4,190 92x13 |
 | Page parchment | `0x4A1720` | 712, tiled; frame 707-711 plus 559/562/560 | 0,204 100x277 |
 | Spell tiles | `0x49DAF0`, frame pick `0x4A1DD0` | gold 9-slices: normal 821, pressed 839, hovered 830; grey set (normal 510, pressed 528, hovered 519) when the spell is held only through gifted charges, see "Spell tile states" | 31x43, x 2/34/66, rows step 44; single-player top row has 2 tiles at x 18/50 |
 | Spell glyphs | `0x49DAF0`, via spell table `0x5A80E0` (stride 0x3E) | 354-371 dark (castable), 372-389 faded (no charge, or tile disabled), 390-407 bright (mouse button held on the tile); Shield 408-410, Bloodlust 411-413 | 28x25 |
@@ -87,7 +87,7 @@ answer goes in widget `+0x5A`:
 | 0 | not learned, no charge | empty slot, unless the spell is discoverable (`0x4C31E0`, mask `0x96AA82`): then state 4 |
 | 1 | learned, no charge | gold tile, faded glyph (372+) |
 | 3 | at least one charge, learned or not | tile with dark glyph (354+) |
-| 4 | discoverable | the "?" |
+| 4 | discoverable | the "?" 1056 over a gold frame, both translucent: the update callback leaves the widget disabled (`+0x8` = 0) and `0x49E505` sets blend flag 8 for the glyph too |
 
 - **Learned** means the spell's bit is set in the per-player learned mask `0x96070A` (stride 0x38). That is the
   permanent knowledge.
