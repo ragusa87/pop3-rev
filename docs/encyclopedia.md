@@ -101,7 +101,11 @@ original's look. Static analysis of `D3DPOPTB.EXE` (sha256 `3a5065c7…`), check
   - links (`ency_draw_text` `0x426340`): unlocked f00t10, hovered f00t11 (both f00t4-sized), locked keeps the
     segment's font.
 - Colours are UI palette entries: body `0x89C6F4`, link `0x89C6F7`, hovered link `0x89C6F6`, locked link
-  `0x89C6F5`. Screenshot: body pale yellow, links green, emphasis yellow.
+  `0x89C6F5`. `reset_palette` (`0x42ADC0`, on every palette set) fills the table `0x89C6F4..0x89C701` with the
+  entry of the current palette nearest (`0x526660`, squared RGB distance, palette bytes R,G,B) to: F4 (255,255,255),
+  F5 (12,12,12), F6 (255,0,0), F7 (0,255,0), F8 (0,0,255), F9 (255,255,0), FA (255,0,255), FB (0,255,255),
+  FC (0,0,194), FD (170,170,170), FE (117,117,117), FF (85,40,72), 0x89C700/701 (125,4,4). Title and `<b>` colours
+  not traced (bold is not one of these four reads).
 - Inline pictures `<i N>` are placed in the text flow.
 
 ### Picture box (`0x45DDF0`, table at `0x59A195 + 13 x text number`: kind byte + 3 parameters)
