@@ -59,6 +59,15 @@ Agents working from this repo analyse the original game and document it. They ne
   is removed). The implementation is done in a separate session.
 - No commits in `open-populous`: report what changed in each file.
 
+## Commits in this repo
+- Commit and push `pop3-rev` work as you go, one commit per logical step (catalog rows, a doc section, a script),
+  in the style of the existing history (a short subject line, no body, no co-author line). This overrides the
+  global "avoid pushing" rule for this repo only.
+- Don't interrupt the work to ask for routine confirmations: keep tracing, documenting, committing and pushing.
+- The exception is an unverified guess (an inferred role, a field name, a behaviour never confirmed by the
+  disassembly or live memory): commit it locally marked as a guess, and ask the user to validate it before pushing.
+  Keep working on other things while waiting for the answer.
+
 ## Docs in this repo
 - `docs/functions.tsv`: standalone catalog of exe addresses (one row per function: address, name, feature_area,
   status, role), built incrementally by the `exe-function-map` skill. Never points into `open-populous`.
