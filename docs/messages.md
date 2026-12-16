@@ -141,10 +141,12 @@ icon slot (0xFF = none), `+6` animation flag, `+7` animation step, `+8` text num
   (`0x5D5708 == 0x974560`, set by `0x516270`) gives blend mode 0x51 and vertex colour `0x5D570C << 24 | 0xFFFFFF`;
   `0x5D570C` is 0x55 by default (exe data) and after every pause-menu text pass. `set_renderer_state` `0x47D6F0`:
   SRCBLEND 5 SRCALPHA, DESTBLEND 6 INVSRCALPHA (2 ONE with mode bit 0x200), mode bit 0x40 -> TEXTUREMAPBLEND 4
-  MODULATEALPHA if `0xAFC2F4`+0xD08, else 2. 1450-1462 are alpha sprites (1090-1499): every pixel tint 9
-  (darkening, black in `al0-X`: background x (1 - s/15), measured on theme 0), fill 1462 strengths 7-9 with no
-  transparent pixel, rim 7-12. So the box darkens the scene to about half (texture alpha), or about 18 % if the
-  85/255 vertex alpha also applies (MODULATEALPHA): which one is open, a screenshot settles it.
+  MODULATEALPHA if `0xAFC2F4`+0xD08, else 2. The pieces' bytes (151-156) are read as palette colours here
+  (not through the alpha table although 1450-1462 lie in the alpha id range): frame = 1/3 sprite colour + 2/3
+  scene. The 8-bit path does the same through `ghost0-X.dat` (`ghost[sprite*256 + bg]`, fitted 0.34 / 0.66 on
+  themes 0 and c). Checked on a user screenshot (theme c, below 640x480, 27 colours): the box colours
+  (203,185,172) and (168,176,186) are exactly `ghost0-c[151..156*256 + sky]`; its glyphs are f00t4's
+  (`0x42BDE0`: f00t3 only when w*h >= 307200).
 - Text and labels: font `0x87CBD0[0x8928DE]` through the plain glyph driver `0x591688` (`0x516D30`), so the
   glyphs' own palette indices (f00t3: 197/159/157, edges 236-238; f00t4: 152/150/130) in the level palette.
   `0x98489C = 0x89C6F4` is set but only the system-font path (`0x493210` -> `0x451BA0`) uses it.
