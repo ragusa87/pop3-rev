@@ -133,9 +133,17 @@ icon slot (0xFF = none), `+6` animation flag, `+7` animation step, `+8` text num
   1455/1457, even i 1454/1456); left/right edges do not alternate (1459/1461 when cols is even or <= 2, else
   1458/1460). Font: 0x8928DE = 3 (f00t3, "A" 10x19) at 640x480 or more, else 4 (f00t4, 6x10). Button labels 227 OK,
   278 Save, 279 Exit, 323 Delete. OK/Delete shrink back to the icon only when the dialog grew from one; Exit does not.
-- Open: the info-window frame (`0x523D40`, hfx 1450-1461, see-through over the 3D view), then the text in the
-  body colour `0x89C6F4` (pale yellow in the screenshot), then the buttons (`0x4A2560`: gold plate, hover and
+- Open: the info-window frame (`0x523D40`), then the text, then the buttons (`0x4A2560`, opaque, hover and
   pressed states) with their labels centred.
+- Frame `0x523D40`: sets `0x5DA074` bit 0x8 for every piece. Corners and edges via `0x5162E0` (native size), then
+  the fill: one quad of hfx 1462 (`0x47DFD0`, bank `0x9910E8`) over the inner `(cols-2)*tw x (rows-2)*th`, quad
+  flags |= 0xC (repeat or stretch not read). In `0x4F95A0`, flag 0x8 with the default colour table
+  (`0x5D5708 == 0x974560`, set by `0x516270`) gives blend mode 0x51 and vertex colour `0x5D570C << 24 | 0xFFFFFF`;
+  `0x5D570C` is 0x55 by default (exe data) and after every pause-menu text pass, so the whole frame, fill
+  included, is 33 % opaque over the scene.
+- Text and labels: font `0x87CBD0[0x8928DE]` through the plain glyph driver `0x591688` (`0x516D30`), so the
+  glyphs' own palette indices (f00t3: 197/159/157, edges 236-238; f00t4: 152/150/130) in the level palette.
+  `0x98489C = 0x89C6F4` is set but only the system-font path (`0x493210` -> `0x451BA0`) uses it.
 
 ### Icons: column, falling and stacking (`0x431C40` physics, `0x431A80` order, both per frame)
 - Column at x = 0.156 x screen width (right after the 100 px panel at 640), icons 0.05 W wide (32 px) and
