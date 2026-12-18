@@ -1949,4 +1949,12 @@ list `+0x86`); logs `mesurements/level1_housing.log` (stops at the first one) an
   16-turn scan. The idle helper `0x4D9BD0` searches for a house only when the tribe's controller byte
   (`0x89DDE7` + 3173 x tribe) is 1; read live: tribe 0 = 2 (human), tribe 1 = 1 (computer), 2 and 3 = 0. So the six
   at the reincarnation site, 5 to 7 cells from the huts, are never housed on their own.
-- Not traced: what releases the six at turn 3074 (level 1 is red's scripted tutorial).
+- Rerun with the idle counter `+0x87` and plans logged (`mesurements/level1_housing_join.log`, same turns as the
+  first run: deterministic). The six knelt to the shaman all along (state 19 sub 9), the counter still running: it hit
+  256 at turn 259, no plan in reach, reset to 128, so a check every 128 turns. The first small hut grew at turn 3053
+  (growth plan #618, its 2 occupants as workers, medium hut #619 under construction); at the next check, turn 3073,
+  all six joined it (workers 8). Hut #619 complete at 3138; its builders stood idle by the door and the door pull took
+  them in one per scan (4 inside by 3309). Same story for the second hut (plan at 3404, complete 3506).
+- `0x89D17C` bits are script switches (interpreter case table, see functions.tsv `0x48cc60`): `SET_AUTO_BUILD OFF`
+  = bit 0x4 (no plan join, any tribe), `SET_AUTO_HOUSE OFF` = bit 0x8 (no door pull, any hut), `TURN_PUSH OFF` = bit
+  0x40. Level 1 read 0x40.

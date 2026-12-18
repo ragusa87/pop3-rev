@@ -1,5 +1,7 @@
 """Live, read-only: per-turn log of one tribe's braves until one enters a building (shows up in a building's
-occupant word-list +0x86), or a wall-clock timeout; --all keeps logging past the first one. Logs each brave's state/sub-state/flags change with the turn.
+occupant word-list +0x86), or a wall-clock timeout; --all keeps logging past the first one. Also logs the
+tribe's buildings and plans (class 9: workers +0x9A) whenever their type, state or head count changes, and each
+brave's idle counter +0x87 on its lines. Logs each brave's state/sub-state/flags change with the turn.
 Usage (inside the docker rig):
   scripts/docker/capture.sh scripts/watch_housing.py [--tribe 0] [--timeout 120] [--all] [--out mesurements/foo.log]
 """
@@ -60,14 +62,25 @@ def main():
                         if w:
                             housed[w] = i
             for i, b in things.items():
+                if b[0x2A] in (2, 9) and b[0x2F] == tribe:
+                    x, z = struct.unpack_from("<HH", b, 0x3D)
+                    bkey = (b[0x2A], b[0x2B], b[0x2C], b[0x9A] if b[0x2A] == 9 else b[0xA6])
+                    if prev.get(("b", i)) != bkey:
+                        what = "plan" if b[0x2A] == 9 else "building"
+                        extra = f"workers {b[0x9A]}" if b[0x2A] == 9 else f"occupants {b[0xA6]}"
+                        print(f"turn {turn} (+{turn - first_turn}) t={t:6.1f}s {what} #{i} type {b[0x2B]} "
+                              f"state {b[0x2C]} {extra} cell {x / 512:.1f},{z / 512:.1f}", file=out)
+                        prev[("b", i)] = bkey
+            for i, b in things.items():
                 if b[0x2A] != 1 or b[0x2B] != BRAVE or b[0x2F] != tribe:
                     continue
                 flags = struct.unpack_from("<I", b, 0xC)[0]
                 x, z = struct.unpack_from("<HH", b, 0x3D)
                 key = (b[0x2C], b[0x2D], flags, housed.get(i))
+                idle = struct.unpack_from("<H", b, 0x87)[0]
                 if prev.get(i) != key:
                     print(f"turn {turn} (+{turn - first_turn}) t={t:6.1f}s brave #{i} state {b[0x2C]} sub {b[0x2D]} "
-                          f"flags {flags:#x} cell {x / 512:.1f},{z / 512:.1f} in_building {housed.get(i)}", file=out)
+                          f"flags {flags:#x} idle {idle} cell {x / 512:.1f},{z / 512:.1f} in_building {housed.get(i)}", file=out)
                     prev[i] = key
                 if i in housed and not keep_going:
                     bb = things[housed[i]]
