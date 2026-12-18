@@ -7,7 +7,12 @@ services:
         GID: "1000"
         USERNAME: laurent
     volumes:
-      - ~/.wine:/home/laurent/.wine
+      # The container's own Wine prefix: the host's Wine (another version) and this one must not update the same
+      # prefix, or every switch re-runs wineboot (the rundll32 "could not be started" dialog). Created once as a copy
+      # of ~/.wine without the game folder (scripts/docker/init_prefix.sh).
+      - ${POP3_WINEPREFIX:-~/.wine-pop3}:/home/laurent/.wine
+      # The game itself (files and SAVE/) stays the host's, shared with the host install.
+      - "~/.wine/drive_c/Program Files (x86)/Bullfrog:/home/laurent/.wine/drive_c/Program Files (x86)/Bullfrog"
       - .:/work
     ports:
       - "5900:5900"

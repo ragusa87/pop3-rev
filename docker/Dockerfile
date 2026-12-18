@@ -1,7 +1,7 @@
 FROM archlinux:base
 
 RUN pacman -Syu --noconfirm --needed \
-        wine xorg-server-xvfb x11vnc xdotool python imagemagick gdb openbox \
+        wine wine-mono wine-gecko xorg-server-xvfb x11vnc xdotool python imagemagick gdb openbox \
     && pacman -Scc --noconfirm
 
 ARG UID=1000
