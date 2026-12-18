@@ -1966,3 +1966,9 @@ charge), then filled by income only: the fourth charge at turn 428. Nothing tops
 `watch_mana.py` read the learned mask as bit (spell - 1) and so labelled Blast "spell3" with the wrong charge byte;
 fixed to bit spell (the mask read 0xffc00004 on tribe 0, Blast learned).
 
+## Level 1 breeding (2026-12-18, from `mesurements/level1_housing_join.log`)
+Both small huts start empty. New braves appear at the doors at turns 105 (first hut) and 108 (second): exactly 27
+empty breeding steps of 2 from `target - 54`, the just-completed start, so a level's starting huts are not cold.
+Each newborn stands idle by the door and is pulled in (occupied at turns 160 and 178). Next births: first hut 1321,
+2273, 3208 (grown to medium at 3138), 3924; second hut 1532, 3614.
+
