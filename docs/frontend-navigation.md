@@ -127,6 +127,8 @@ page 5  sessions table | Player Name box | Refresh | Join Game | Create New Game
 page 6  Address Book table | Back(->5)
 page 7  IP + Port boxes | OK | Back
 page 8  lobby: player table, level list, Restrictions, Fog of War / Force 640x480 / Forge World toggles,
+        (options byte 0x89BC61 bits 0x1 / 0x40 / 0x80; Forge World = the 30 s landscape-shaping start phase,
+        functions.tsv 0x41c140)
         Guest Spells / Shaman / Start Mana cycles, Reset, Start, Back (leaves the session)
 page 9  modem: Player Name, Modem selector, Join / Create | page 10 Phone Number + Dial and Connect
 page 11 serial: Settings ->12, Join / Create | page 12 serial settings: Com Port, Baud Rate, Parity, Flow
