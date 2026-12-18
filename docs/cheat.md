@@ -1944,5 +1944,9 @@ list `+0x86`); logs `mesurements/level1_housing.log` (stops at the first one) an
   stands up (state 19 sub 0-5), takes an order at turn 142 and is inside at turn 160 (state 21, flags `0x40805000`).
   A second new brave (#1663, turn 108) does the same with hut #625.
 - Housed braves come back out and go in again (#1603: out at turn 2686, in at 2806, out at 2813).
-- Not traced: what releases the six at turn 3074 (level 1 is red's scripted tutorial) or what orders the new braves
-  into the huts.
+- The new braves' way in is the hut's door pull (`0x4055F0`, re-read the same day): #1603 stood idle by the door
+  from turn 124 and got the enter order on its 17th idle turn (turn 142); #1663 waited 33 idle turns, the next
+  16-turn scan. The idle helper `0x4D9BD0` searches for a house only when the tribe's controller byte
+  (`0x89DDE7` + 3173 x tribe) is 1; read live: tribe 0 = 2 (human), tribe 1 = 1 (computer), 2 and 3 = 0. So the six
+  at the reincarnation site, 5 to 7 cells from the huts, are never housed on their own.
+- Not traced: what releases the six at turn 3074 (level 1 is red's scripted tutorial).
