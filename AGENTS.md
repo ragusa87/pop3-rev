@@ -127,6 +127,9 @@ Agents working from this repo analyse the original game and document it. They ne
   flags) and the modal message dialog (types OK / OK+Delete / OK+Save+Exit, pause, layout, grow animation).
 - `docs/minimap.md`: panel minimap (flat rotating map texture, dots, view marker, clicks) and the full-screen planet view (icons, fight marker, watchtower discs, visibility rules).
 - `docs/cheat.md`: narrative log of live-memory sessions (blast pushes, damage constants, etc.), not a catalog.
+- `docs/network.md`: the game's own multiplayer protocol on top of `weanetr.dll`: receive callback, the 27 game
+  message ids and their payloads, host-relayed lockstep (15-byte command per player per turn, 3-turn redundant
+  bundles, resend, state snapshot), and how the Matchmaker plugs in (lobby launch, `SendMSResults`, `Matchmaker URL`).
 - `docs/weanetr-dll.md`: import catalog for `weanetr.dll`, the exe's external multiplayer-networking library
   (`MLDPlay` class, DirectPlay-flavoured) - all 21 imports with demangled C++ signatures and IAT addresses, found
   via `strings`/`objdump -x`/`pefile`/`llvm-undname` on the exe alone (no live memory, no Wine) when a UI question
