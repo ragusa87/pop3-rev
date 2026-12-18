@@ -115,7 +115,8 @@ icon slot (0xFF = none), `+6` animation flag, `+7` animation step, `+8` text num
 
 ### Layout (`0x4AFB00`, all sizes from the dialog font's letter "A": `aw` width, `ah` height)
 - Font: the in-game `f00t` font picked by resolution (`0x8928DE`).
-- Text: wrapped (`0x45EC10`, 512-char lines) into a block `tw` x `th`; lines left-aligned, one `ah` apart.
+- Text: wrapped (`0x45EC10`, 512-char lines) at width `W - 12W/32` (W = 3D view width `0x88F02A`, `0x4AFEF1`)
+  into a block `tw` x `th`; lines left-aligned, one `ah` apart.
 - Button height `bh = ah * 22/16`; button width = label width + 2 `bh`; gap between buttons `3 aw`; padding
   `pad = 1.5 aw`.
 - Box width = `max(tw, buttons)` + 4 `pad` (corrected 2026-12-08, was "+ 2"), rounded **up to whole frame tiles** (tile = hfx 1462); box height =
@@ -137,7 +138,8 @@ icon slot (0xFF = none), `+6` animation flag, `+7` animation step, `+8` text num
   pressed states) with their labels centred.
 - Frame `0x523D40`: sets `0x5DA074` bit 0x8 for every piece. Corners and edges via `0x5162E0` (native size), then
   the fill: one quad of hfx 1462 (`0x47DFD0`, bank `0x9910E8`) over the inner `(cols-2)*tw x (rows-2)*th`, quad
-  flags |= 0xC (repeat or stretch not read). In `0x4F95A0`, flag 0x8 with the default colour table
+  flags |= 0xC: repeat (0x4F995C: with bit 0x4 / 0x8 the quad keeps the caller's u / v extent, the inner size
+  in pixels, instead of the sprite's own width / height). In `0x4F95A0`, flag 0x8 with the default colour table
   (`0x5D5708 == 0x974560`, set by `0x516270`) gives blend mode 0x51 and vertex colour `0x5D570C << 24 | 0xFFFFFF`;
   `0x5D570C` is 0x55 by default (exe data) and after every pause-menu text pass. `set_renderer_state` `0x47D6F0`:
   SRCBLEND 5 SRCALPHA, DESTBLEND 6 INVSRCALPHA (2 ONE with mode bit 0x200), mode bit 0x40 -> TEXTUREMAPBLEND 4
