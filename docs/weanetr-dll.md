@@ -94,6 +94,9 @@ in-game chat's recipient-selection icons (confirmed from the exe alone, no live 
 
 ## Open leads for a future session
 
+- **2026-12-18**: the game side of the protocol (receive callback, message ids, lockstep, lobby launch,
+  `SendMSResults`) is now in `docs/network/` (`udp-game-messages.md`, `udp-transport.md`, `tcp-matchmaker.md`, `cmdline.md`); the session/lobby imports are mapped to their callers there.
+
 - The other 20 entries are each a single demangled signature and nothing more - any of them
   (`GetPlayerInfo`, `EnumerateSessions`/`EnumerateServices`/`EnumerateNetworkMediums`,
   `CreateSession`/`JoinSession`/`DestroySession`, `SendData`) would be a reasonable next target if
