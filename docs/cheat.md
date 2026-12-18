@@ -1958,3 +1958,11 @@ list `+0x86`); logs `mesurements/level1_housing.log` (stops at the first one) an
 - `0x89D17C` bits are script switches (interpreter case table, see functions.tsv `0x48cc60`): `SET_AUTO_BUILD OFF`
   = bit 0x4 (no plan join, any tribe), `SET_AUTO_HOUSE OFF` = bit 0x8 (no door pull, any hut), `TURN_PUSH OFF` = bit
   0x40. Level 1 read 0x40.
+
+## Level 1 starting charges (2026-12-18)
+Fresh level 1, `scripts/watch_mana.py` attached before the level loaded (`mesurements/level1_start_charges.log`).
+Blast (spell 2): 0 charges at turn 0 with 30 000 incoming, 3 charges at turn 1 (the start mana poured at 10 000 a
+charge), then filled by income only: the fourth charge at turn 428. Nothing tops it up to 4 at the start.
+`watch_mana.py` read the learned mask as bit (spell - 1) and so labelled Blast "spell3" with the wrong charge byte;
+fixed to bit spell (the mask read 0xffc00004 on tribe 0, Blast learned).
+

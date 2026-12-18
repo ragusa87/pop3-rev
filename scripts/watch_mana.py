@@ -37,7 +37,7 @@ OFF_CHARGE = 0x969     # u32, +4*spell
 
 STRUCT_56B_BASE = 0x96070A
 STRUCT_56B_STRIDE = 0x38
-OFF_LEARNED_MASK = 0x00  # u32 bitmask, bit (spell-1)
+OFF_LEARNED_MASK = 0x00  # u32 bitmask, bit spell (Blast = spell 2 = bit 2, checked live 2026-12-18)
 OFF_BLOCKED_MASK = 0x10  # u32 bitmask, bit (spell-1)
 OFF_CHARGE_BYTE = 0x14   # +spell: low nibble = charge count (0-15), high nibble = gifted
 
@@ -93,11 +93,11 @@ def main():
             blocked = read_u32(s56b + OFF_BLOCKED_MASK)
             charges = []
             for spell in range(1, NUM_SPELLS + 1):
-                if not (learned & (1 << (spell - 1))):
+                if not (learned & (1 << spell)):
                     continue
                 byte = read(s56b + OFF_CHARGE_BYTE + spell, 1)[0]
                 count, gifted = byte & 0xF, byte >> 4
-                paused = bool(blocked & (1 << (spell - 1)))
+                paused = bool(blocked & (1 << spell))
                 need = read_u32(base + OFF_CHARGE + spell * 4)
                 charges.append((spell, count, gifted, paused, need))
 
@@ -109,8 +109,9 @@ def main():
                     f"spell{sp}{'(paused)' if p else ''}: charges={c} gifted={g} need={n}"
                     for sp, c, g, p, n in charges
                 )
+                turn = read_u32(0x89D188)
                 print(
-                    f"tribe={tribe} bank={bank} ({frac:.4f} of MAX_MANA) reservoir={reservoir} "
+                    f"turn={turn} tribe={tribe} bank={bank} ({frac:.4f} of MAX_MANA) reservoir={reservoir} "
                     f"incoming={incoming} needed={needed} | {parts}"
                 )
                 sys.stdout.flush()
