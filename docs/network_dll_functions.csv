@@ -1,0 +1,65 @@
+dll,address,name,kind,area,status,role
+WEANETR.DLL,0x10001000,NetworkServiceProvider,code,transport,named,"Start of the code shared by all providers (0x10001000-0x10007FFF): player table, guaranteed-delivery queue, system messages, send/deliver thread."
+WEANETR.DLL,0x10001020,debug_log,code,debug,traced,"The DLL's debug log function: a bare ret in this build, so every ""log"" call (errors, refusals, 'CLIENT HAS NOT RESPONDED') does nothing."
+WEANETR.DLL,0x10001910,build_add_player,code,session,traced,"Builds packet type 1 (add player, 0x9C bytes: system sequence, max/players, app and session GUID, the new player record), host to the other clients on the system channel."
+WEANETR.DLL,0x10001AF7,build_destroy_player,code,session,traced,"Builds packet type 9 (destroy player, 0x61 bytes: player GUID +0x4D, id +0x5D), host to clients on the system channel; raises event 2."
+WEANETR.DLL,0x10001B77,build_new_host,code,host_migration,traced,"Builds packet type 14 (new host, 0xB4 bytes: old host id, counts, GUIDs, the new host's record, id counter), broadcast by the new host."
+WEANETR.DLL,0x10002A82,build_system_ack,code,session,traced,"Builds packet type 12 (system ack, 0xD9 bytes: acker id, 50 sequence slots of which only the first is filled)."
+WEANETR.DLL,0x10002BD0,build_player_table,code,join,traced,"Builds packet type 11 (player table, 0x1BC bytes, up to 5 player records of 0x4F bytes), host to a new joiner on the system channel."
+WEANETR.DLL,0x10002DD8,on_add_player,code,session,traced,"Handles packet type 1: adds the player record to the 32-slot table, raises event 1."
+WEANETR.DLL,0x1000305D,on_player_table,code,join,traced,Handles packet type 11: fills the joiner's player table from the records.
+WEANETR.DLL,0x10003101,on_new_host,code,host_migration,traced,Handles packet type 14: records the new host.
+WEANETR.DLL,0x10003240,on_system_ack,code,session,traced,"Handles packet type 12: clears the acked system-channel message (resent every 1000 ms until acked, abandoned after 60000 ms)."
+WEANETR.DLL,0x100034F0,SendDataDatagram,code,transport,traced,"Builds packet type 3 (game data: 13-byte 0xBF header with sender/dest slot and body length, then the game's payload); unreliable; every game message goes this way."
+WEANETR.DLL,0x10003740,SendChat,code,transport,traced,Builds packet type 4 (chat: UTF-16 text with its NUL); raises event 6 at the receiver.
+WEANETR.DLL,0x10003D9F,build_guaranteed_fragment,code,guaranteed,traced,"Builds packet type 13 (guaranteed data fragment, up to 0x1F1 bytes: ids, message id, sequence, lengths, 8-fragment window, up to 420 data bytes); only for SendData flag 0x2, which the game never sets."
+WEANETR.DLL,0x10004360,on_guaranteed_fragment,code,guaranteed,traced,"Handles packet type 13: reassembles, acks with type 16, raises event 5."
+WEANETR.DLL,0x10004737,build_guaranteed_ack,code,guaranteed,traced,"Builds packet type 16 (guaranteed ack, 0x2D bytes: acker, sender, message id, sequence, window, 8 flags)."
+WEANETR.DLL,0x10004900,on_guaranteed_ack,code,guaranteed,traced,Handles packet type 16: marks fragments delivered (unacked ones resent every 500 ms for 60 s).
+WEANETR.DLL,0x1000B05D,debug_server_listen,code,debug,traced,"Opens a TCP listen socket for a debug log server (""DEBUG SERVER ...""); not game traffic."
+WEANETR.DLL,0x1000C230,bfnet_are_we_lobbied,code,lobby_launch,traced,"BullfrogNET lobby check (vtable slot 4): parses the command line for /h tcp, /j tcp <addr>, /n /g /l /d /externip /boundip; hosts (returns 0x1000) or joins, else 0x20. docs/network/cmdline.md."
+WEANETR.DLL,0x1000C5C1,patch_jmp_cmdline,patch,lobby_launch,traced,"Original code overwritten by a jmp (nops left behind) into the added code at 0x1001D724: the /boundip and /externip handling. Later binary patch, not Bullfrog's build."
+WEANETR.DLL,0x1000CFEC,build_join_request,code,join,traced,"Builds packet type 7 (join request, 0xA1 bytes: app, session and client GUIDs, name 16 UTF-16, password 64 bytes); repeated every 500 ms for 15 s until type 8 arrives."
+WEANETR.DLL,0x1000D52C,build_you_are_host,code,host_migration,traced,"Builds packet type 15 (you are host, 0xB4 bytes), from a leaving host to the first other player when migration is allowed; repeated every 500 ms for 4 s."
+WEANETR.DLL,0x1000D757,build_leave_request,code,session,traced,"Builds packet type 10 (leave request, 0x61 bytes), client to host, every 1 s up to 4 s until its type 9 comes back."
+WEANETR.DLL,0x1000DE90,build_session_query,code,join,traced,"Builds packet type 5 (session query, 0x1D bytes: app GUID), broadcast to 255.255.255.255 or unicast to a given host:7575, every 250 ms while enumerating (10 s broadcast / 20 s unicast)."
+WEANETR.DLL,0x1000E190,relay_or_deliver,code,transport,traced,"Host-side routing of a received packet: delivers to itself for everyone/host/its own slot, re-sends to every peer for everyone, else forwards to the destination slot (star topology)."
+WEANETR.DLL,0x1000E5A5,receive_check_header,site,transport,traced,"Receive loop: drops packets shorter than 13 bytes or whose first byte is not 0xBF, then dispatches by packet type."
+WEANETR.DLL,0x1000E609,on_session_query,code,join,traced,Host handles packet type 5: answers with type 6 only for the same application GUID and an open session (flag 0x10 = closed hides it).
+WEANETR.DLL,0x1000E663,build_session_reply,code,join,traced,"Builds packet type 6 (session reply, 0xB1 bytes: the 0xA4-byte session descriptor: GUIDs, max/players, flags 0x10 closed / 0x200 password / 0x4 migration, host address +0x50, name). The password stays on the host."
+WEANETR.DLL,0x1000E7B7,on_you_are_host,code,host_migration,traced,"Handles packet type 15: this machine becomes host, raises event 2 for the old host and event 10, broadcasts type 14."
+WEANETR.DLL,0x1000ED00,on_join_request,code,join,traced,"Host handles packet type 7: refuses silently when closed, password wrong (0x10015830) or full; else takes the first free slot, new id (slot<<16 | counter), stores the joiner's address from the received packet's source, sends type 8, type 1 to the others, type 11, raises event 1."
+WEANETR.DLL,0x1000EF8F,build_join_accept,code,join,traced,"Builds packet type 8 (join accept, 0x61 bytes: GUIDs echoed, new player id +0x41, host id +0x45, max +0x49, players +0x4D)."
+WEANETR.DLL,0x1000F0A0,on_leave_request,code,session,traced,"Host handles packet type 10: removes the player, sends type 9."
+WEANETR.DLL,0x1000F2B0,bfnet_send_ms_results,code,results,traced,"BullfrogNET SendMSResults: when provider +0x1C2 bit 0x400 and a /d address: LoadLibrary msapi.dll, connectMS(/d), initializeMS(..., 60), sendMSresults(0, <login id><game text>\r\n), closeMS. Failures are only ""logged"" (no-op)."
+WEANETR.DLL,0x1000F807,on_join_accept,code,join,traced,"Joiner handles packet type 8: takes its player id and the host's, stops repeating type 7."
+WEANETR.DLL,0x1000FC05,on_session_reply,code,join,traced,Handles packet type 6: adds or refreshes the session in the enumerated list (dropped when not heard for 8 s).
+WEANETR.DLL,0x10010850,-,code,transport,named,Called by the join handler after the reply packets are built; calls 0x100104F0. Not read.
+WEANETR.DLL,0x100108B0,receive_from,code,transport,traced,Receive wrapper used by the receive loop: reads one datagram (up to 0x1000 bytes) and fills the sender address structure at provider +0x470.
+WEANETR.DLL,0x10010D60,AreWeLobbied,export,lobby_launch,traced,"MLDPlay::AreWeLobbied: tries the DirectPlay lobby provider (0x10012040), then the BullfrogNET command line (0x1000C230); returns 0x20 not lobbied, 0x1000 host."
+WEANETR.DLL,0x100113E0,SendMSResults,export,results,traced,MLDPlay::SendMSResults: forwards to the provider; only BullfrogNET implements it (0x1000F2B0).
+WEANETR.DLL,0x10012040,dplay_are_we_lobbied,code,lobby_launch,named,DirectPlay provider lobby check (vtable slot 4): reads the DirectPlay lobby connection settings (DPLAYX ordinal 4). Not read in detail.
+WEANETR.DLL,0x10014F20,wstrcpy,code,other,traced,Copies a NUL-terminated UTF-16 string (used for player names).
+WEANETR.DLL,0x10015830,wstrcmp,code,other,traced,"Compares two UTF-16 strings, 0 when equal (the join password check)."
+WEANETR.DLL,0x1001D698,import_thunks,data,other,traced,Start of the import jump thunks (jmp through the IAT at 0x10030xxx); the patch code follows them.
+WEANETR.DLL,0x1001D724,patch_nat_code,patch,lobby_launch,traced,Added code in former padding (to 0x1001D7C0): parses /boundip and puts the /externip address into the session descriptor and join packets. Later binary patch.
+WEANETR.DLL,0x1001D79A,patch_entry_2,patch,lobby_launch,traced,Entry into the added NAT code from a patched jmp in the original code.
+WEANETR.DLL,0x1001D7AB,patch_entry_3,patch,lobby_launch,traced,Entry into the added NAT code from another patched jmp.
+WEANETR.DLL,0x1001E060,BullfrogNET_vtable,data,transport,traced,"BullfrogNET provider vtable (object 0x5CA bytes): WinSock UDP, default port 7575 (0x1D97), ""TCP / IP"" in the game's UI."
+WEANETR.DLL,0x1001E120,DPlay_vtable,data,transport,traced,"DirectPlay provider vtable (object 0x4C4 bytes), used for DirectPlay lobby launches."
+WEANETR.DLL,0x10029F80,exported_guids,data,transport,traced,"The 6 exported GUIDs (BFAID_INet, BFAID_IPX, BFAID_MODEM, BFSPGUID_IPX, BFSPGUID_MODEM, BFSPGUID_TCPIP), to 0x10029FD0."
+MSAPI.DLL,0x10001118,send_q,code,matchmaker,named,"Sends command q, outside the exports; likely the background thread's keep-alive. Not read."
+MSAPI.DLL,0x100011E0,connectMS,export,matchmaker,traced,"connectMS(addr): addr is host:port, or IP = read Server IP / Server Port from the Matchmaker profile section (registry); opens a TCP socket."
+MSAPI.DLL,0x10001680,initializeMS,export,matchmaker,traced,"Sends a hello block, then u (update) and i (identity: system drive volume serial as %08X); starts a background thread. Fields not read."
+MSAPI.DLL,0x10001D30,loginMShost,export,matchmaker,traced,Sends command h (log in as host). Fields not read.
+MSAPI.DLL,0x10001D90,loginMSPlayer,export,matchmaker,traced,Sends command p (log in as player). Fields not read.
+MSAPI.DLL,0x10001DF0,requestMSgame,export,matchmaker,traced,Sends command r (request a game). Fields not read.
+MSAPI.DLL,0x10002040,selectMSgame,export,matchmaker,traced,Sends command s (select a game). Fields not read.
+MSAPI.DLL,0x100020D0,deselectMSgame,export,matchmaker,traced,Sends command d (deselect a game). Fields not read.
+MSAPI.DLL,0x10002130,resetMSfilter,export,matchmaker,traced,Sends command t (reset the game filter). Fields not read.
+MSAPI.DLL,0x10002180,updateMSgame,export,matchmaker,traced,Sends command u (update a game). Fields not read.
+MSAPI.DLL,0x100021E0,fetchMSgame,export,matchmaker,traced,Sends command f (fetch a game). Fields not read.
+MSAPI.DLL,0x10002290,sendMSresults,export,results,traced,"sendMSresults(_, data, len): sends v, the length as a big-endian u32, the text; success when the one-byte reply is O. The only MSAPI call the game path makes besides connect/initialize/close."
+MSAPI.DLL,0x10002340,getMSdatafilesize,export,matchmaker,traced,Sends command z (data file size). Fields not read.
+MSAPI.DLL,0x10002450,getMSdatafile,export,matchmaker,traced,"Sends command x, then O per chunk received (data file download)."
+MSAPI.DLL,0x10002580,closeMS,export,matchmaker,traced,Sends command l (logout) and closes the socket.

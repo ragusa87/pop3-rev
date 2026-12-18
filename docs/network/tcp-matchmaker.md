@@ -38,7 +38,7 @@ Only on the BullfrogNET provider, when a session flag is set (provider `+0x1C2` 
    (`"<game type>\t<number>"`, "The game's side" above), then `"\r\n"`.
 5. `closeMS()`. The `msapi.dll` handle is freed.
 
-Any failure only logs to the debug output; the game is not told.
+Any failure goes to the DLL's debug log, which is an empty function in this build (0x10001020): it is silent, and the game is not told.
 
 ## `MSAPI.DLL`: Matchmaker Service client
 

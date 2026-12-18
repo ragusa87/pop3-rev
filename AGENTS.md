@@ -133,6 +133,8 @@ Agents working from this repo analyse the original game and document it. They ne
   Matchmaker Service client, result reporting, the exe's matchmaker hooks). `cmdline.md` (lobby launch switches
   `/h`, `/j`, `/n`, `/d`, `/externip`...), `lobby.md` (the in-game lobby page 8), `matchmaker-irc.md` (the external
   IRC matchmaker, reported behaviour vs what the game requires).
+- `docs/network_dll_functions.csv`: address catalog of `WEANETR.DLL` and `MSAPI.DLL` (both based at 0x10000000;
+  the `dll` column says which), same `status` vocabulary as `functions.tsv`; never mix these addresses into it.
 - `docs/weanetr-dll.md`: import catalog for `weanetr.dll`, the exe's external multiplayer-networking library
   (`MLDPlay` class, DirectPlay-flavoured) - all 21 imports with demangled C++ signatures and IAT addresses, found
   via `strings`/`objdump -x`/`pefile`/`llvm-undname` on the exe alone (no live memory, no Wine) when a UI question

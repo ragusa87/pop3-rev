@@ -47,7 +47,8 @@ Started without a lobby, the same session is made by hand on the Multiplayer pag
   and what the game requires of it (host election, port 7575, NAT).
 
 Addresses: plain ones are in `D3DPOPTB.EXE` (catalogued in `docs/functions.tsv`); DLL addresses say which DLL (both
-based at 0x10000000). The DLLs live in the gitignored `game/` beside the exe:
+based at 0x10000000) and are catalogued in `docs/network_dll_functions.csv` (columns `dll`, `address`, `name`,
+`kind` code/export/site/patch/data, `area`, `status` named/traced/verified, `role`). The DLLs live in the gitignored `game/` beside the exe:
 
 | file | sha256 | role |
 |---|---|---|
