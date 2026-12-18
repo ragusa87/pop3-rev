@@ -1930,3 +1930,19 @@ Full trial in `docs/pending/d7vk-trial.md, in git history`.
   output then runs fine on Wine's d3d9. Which D3D5 state/vertex detail the terrain needs is untraced. **Best setup: retail exe + GOG's `ddraw.dll` and
   `dxcfg.ini` beside it + `-allres -framerateMouse`** - cursor clean in menus and levels, scaled with borders, far
   terrain drawn. Retail folder now has d7vk kept as `ddraw.dll.d7vk`.
+
+## Level 1 hands-off: when braves go into huts (2026-12-18)
+
+Fresh level 1, no player action except OK on the scripted help dialogs (the first one stops the turn counter at
+turn 77). Logger `scripts/watch_housing.py` (a brave counts as housed when its id is in a building's occupant
+list `+0x86`); logs `mesurements/level1_housing.log` (stops at the first one) and `level1_housing_all.log`
+(turns 1773-3218, everything). Turns, not seconds: the headless rig ran about 12 turns a second.
+- The six starting braves stand at the reincarnation site in person state 19 sub-state 9 from turn 2 to turn 3074,
+  then all six switch to state 10 on the same turn and walk off. None of them was housed by turn 3218; at turn 3526
+  two of them (#1827, #1830) were in the medium hut that replaced the first small hut (#619, same cell).
+- The first brave housed is a NEW brave (#1603): it appears at turn 105 next to small hut #626 (state 10, then 17),
+  stands up (state 19 sub 0-5), takes an order at turn 142 and is inside at turn 160 (state 21, flags `0x40805000`).
+  A second new brave (#1663, turn 108) does the same with hut #625.
+- Housed braves come back out and go in again (#1603: out at turn 2686, in at 2806, out at 2813).
+- Not traced: what releases the six at turn 3074 (level 1 is red's scripted tutorial) or what orders the new braves
+  into the huts.
