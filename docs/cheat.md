@@ -2016,3 +2016,25 @@ for that tribe's input); braves teleported 2-3 cells from the hut's south side w
   from turn 7443.
 So against occupants who can fight, the door's 16-turn shake and the one-per-32-turns pull-out never happen: the
 people inside come out on their own first. The pull-out is for occupants who do not see the attacker (not tried).
+
+### Follow-up: the open questions, by cheating (same day)
+New in `cheat_hut3.py`: `scans off|on` (the cheat "Auto Guarding Off", `level_flags_2` bit 0x2000000: nobody's
+auto-attack look runs; explicit orders still do; not kept in a save) and a richer `watch` (the hut's `+0x9C`,
+wear `+0x9E`, class counter; each person's attack step `+0xA8` and fight/pre-fight controller).
+`attack_hut3.sh` takes `SCANS=off` and `WEAK=N` (the 3 occupants' life set to N so the attackers win).
+- **Blind occupants** (`SCANS=off`, `hut3_attack_noscan.log`, `hut3_attack_noscan_win.log` with `WEAK=60`): the
+  traced pull-out, exactly. Attackers reach the walk-in point (2.1, 13.5) and shake (step 37) with wear staying 0;
+  first pull 17 turns after the first arrival (both runs), second 10 turns later by another attacker (the hut's
+  eviction bit back on its 32-turn tick), third 32 turns after that; the empty hut then hacked at spots ~0.5 cell
+  round the walk-in point. The pulled occupant goes straight out along the door line at a steady ~130 units a turn
+  for 17-19 turns, to (2.1, 8.9): ~4.7 cells, not the traced 100 decaying in 6 turns. A winning attacker is back on
+  step 30 (to the door) 1-2 turns after its duel; a winning pulled occupant stays outside idle (state 19).
+- **Lightning on a hovered hut** (shaman teleported to (3, 7), spells tab, the zigzag icon at panel (48, 362), the
+  hut clicked): the cursor shows the spell badge on the hut; cast pose at turn 7780, the hut burning (state 4) at
+  7788, its people out at 7795, the hut down to a plan (state 1) at 7914.
+- **Guards** (shaman teleported to (4, 7), Ctrl + click the brave icon, `g`, then the shaman walked to (2.3, 10.5);
+  `hut3_guards.log`, `hut3_guards_win.log` with the occupants at life 60): `g` took at the first press (5 braves on
+  kind 30). Near the hut every guard gave itself an attack (kind 21) on it or on the occupants, and went back to
+  kind 30 2 turns after its target was gone or its fight won. With full-strength occupants every guard and the
+  shaman died (a "the shaman was killed" dialog then pauses the turn counter: OK at (232, 180)); the occupants that
+  won took kind 8 and walked back into their hut.

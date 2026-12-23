@@ -15,6 +15,9 @@
       the cheat menu's "Computer Player Off" (level_flags_2 0x895DA4 bit 0x100000, read by process_tribe_1): every
       computer tribe's AI stops; people keep their own per-turn behaviour. (Do not set a tribe's controller byte
       +0xC1F to 2 instead: the turn then waits for that "human" tribe's input forever.)
+  cheat_hut3.py scans off|on
+      the cheat menu's "Auto Guarding Off" (level_flags_2 bit 0x2000000, tested by the auto-attack check 0x4D4690):
+      nobody looks for enemies on its own; explicit orders still run. Not kept in a save either.
   cheat_hut3.py watch HUT SECONDS [X Z]
       one line per turn on change: the hut's occupants, and every person within 6 cells of cell (X, Z)
       (default: the hut) with state/sub-state, order kind (+0xA7), life
@@ -30,7 +33,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from livemem import find_game  # noqa: E402
 
 TURN = 0x89D188
-LEVEL_FLAGS_2, AI_OFF = 0x895DA4, 0x100000
+LEVEL_FLAGS_2, AI_OFF, SCANS_OFF = 0x895DA4, 0x100000, 0x2000000
 THINGS = 0x890390
 CELLS = 0x8A03E4
 POOL, POOL_END = 0x8E0428, 0x8E0428 + 2000 * 0xB3
@@ -165,10 +168,10 @@ def cmd_teleport(g, tribe, count, cx, cz, typ):
         print(f"moved #{i} type {b[0x2B]} from {where(b)} to ({x / 512:.2f},{z / 512:.2f}) h {h}")
 
 
-def cmd_ai(g, off):
+def cmd_ai(g, off, bit=AI_OFF):
     a = g.t(LEVEL_FLAGS_2)
     old = struct.unpack("<I", g.read(a, 4))[0]
-    new = old | AI_OFF if off else old & ~AI_OFF
+    new = old | bit if off else old & ~bit
     g.write(a, struct.pack("<I", new))
     print(f"level_flags_2 {old:#x} -> {new:#x}")
 
@@ -184,7 +187,9 @@ def cmd_watch(g, hut, seconds, cx, cz):
         last_turn = t
         _, b = g.unit(hut)
         parts = [f"hut {b[0xA6] if b else 'gone'} in"
-                 + (" " + ",".join(f"#{w}" for w, _ in occupants(g, b)) if b else "")]
+                 + (" " + ",".join(f"#{w}" for w, _ in occupants(g, b)) if b else "")
+                 + (f" 9C={b[0x9C]:#x} wear={struct.unpack_from('<H', b, 0x9E)[0]} cc={b[0x2E]} "
+                    f"wood={struct.unpack_from('<H', b, 0x74)[0]}" if b else "")]
         if b and cx is None:
             cx, cz = struct.unpack_from("<HH", b, 0x3D)
             cx, cz = cx // 512, cz // 512
@@ -192,7 +197,13 @@ def cmd_watch(g, hut, seconds, cx, cz):
             x, z = struct.unpack_from("<HH", o, 0x3D)
             dx, dz = (x // 512 - cx + 64) % 128 - 64, (z // 512 - cz + 64) % 128 - 64
             if abs(dx) <= 6 and abs(dz) <= 6 and o[0x2C] != 21:
-                parts.append(f"#{i} t{o[0x2B]} r{o[0x2F]} {o[0x2C]}/{o[0x2D]} k{o[0xA7]} "
+                ctl = ""
+                if o[0x2C] in (25, 29):
+                    cid = struct.unpack_from("<H", o, 0x9D)[0]
+                    _, c = g.unit(cid) if cid else (None, None)
+                    if c:
+                        ctl = f" c{cid}:{c[0x2B]}/{c[0x2C]}/{c[0x2D]} m{c[0x26]}"
+                parts.append(f"#{i} t{o[0x2B]} r{o[0x2F]} {o[0x2C]}/{o[0x2D]} k{o[0xA7]} a{o[0xA8]}{ctl} "
                              f"L{struct.unpack_from('<H', o, 0x6E)[0]} ({x / 512:.1f},{z / 512:.1f})")
         line = " | ".join(parts)
         if line != last:
@@ -211,6 +222,8 @@ def main():
         cmd_teleport(g, int(a[1]), int(a[2]), int(a[3]), int(a[4]), int(a[5]) if len(a) > 5 else 0)
     elif a[0] == "ai":
         cmd_ai(g, a[1] == "off")
+    elif a[0] == "scans":
+        cmd_ai(g, a[1] == "off", SCANS_OFF)
     elif a[0] == "watch":
         cmd_watch(g, int(a[1]), float(a[2]), int(a[3]) if len(a) > 4 else None, int(a[4]) if len(a) > 4 else None)
     else:
