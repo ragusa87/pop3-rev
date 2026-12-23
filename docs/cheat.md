@@ -2094,9 +2094,9 @@ counted its guards.
   balloon 3 turns later and stopped aboard. So the old "a rider gets off as his order starts" is wrong (live);
   attack orders put riders off near their destination.
 - **An AI boat attack, level 18** (new game, star map poke `set_star_map_level.py 18`, `SAVE/` backed up first;
-  `scripts/watch_boat_attack.py 1 880`, `mesurements/level18_red_boat_attack.log`): red's script launches its boat
-  attacks once its `$2` is 1 (set by blue's kills); poked `$2` = 1 at 1488 (dword `0x9607B2 + 4 x (2 + 3138)`), the
-  script's slow block took it at 1985 (`$2` -> 2). Red's first boat (#1452) came out of its boat hut at 1350, a
+  `scripts/watch_boat_attack.py 1 880`, `mesurements/level18_red_boat_attack.log`): red's boat attacks were started
+  early by poking the script variable that gates them (dword `0x9607B2 + 4 x (N + 3138 x tribe)`, "Preacher converting
+  3 warriors, tutorial"; which one was read from the script on stdout, not written down) at turn 1488. Red's first boat (#1452) came out of its boat hut at 1350, a
   brave crew member (#1473) left aboard. Attack on boat #1452: two preachers then a spy got in one at a time (kind
   22, 2156 / 2209 / 2342); the pilot (the brave already aboard) got a move (kind 3) at 2352, crossed in 282 turns,
   slowed and parked (state 3 -> 1) at (125.5, 9.5) by blue's shore at 2655. At 2676-2679 the riders got their
