@@ -2056,3 +2056,31 @@ wear `+0x9E`, class counter; each person's attack step `+0xA8` and fight/pre-fig
   count (type `+0x20`, 0x5A745C for the warriors' hut) is 1 for types 5-8 (the exe file says 5). Poked warriors
   came out as type 1 (an artefact of the poke, not the original's output). Turning into braves also loses their
   flags: use real braves when the output type matters.
+
+### Orders by command injection, guard post ring and give-way, live (2026-12-23)
+Two new helpers stage a player command in the tribe's staging record (`0x897997` + 15 x tribe: args at +4/+8, opcode
+at +0xC, picked up the next turn by `process_tribe_cmd`) after selecting exactly the wanted people (`+0x7A` bit 0x80):
+`scripts/guard_ring.py --post X Z SECONDS ID...` (tribe_cmd 0x62, guard post at cell (X, Z), then a per-turn log of
+the ring controller and the guards) and `scripts/order_selected.py KIND TARGET ID...` (tribe_cmd 0x57, the pointer
+action: arg1 = kind | target << 16, arg2 = the target's position). Both worked first time. Writing an order group
+straight into a person (`give_order.py`, `guard_ring.py` without `--post`, the `inject_order.py` way) does not: a
+kind-8 group was dropped at once (`+0x9B` back to 0), and a raw kind-11 group made a ring controller that never
+counted its guards.
+- **Guard post ring** (save "cheating", AI and auto-guarding off, post at cell (6, 9);
+  `mesurements/guard_post_3_braves.log`, `guard_post_6_braves.log`): the controller (class 10 type 0xA) appears on
+  the next turn at the post's cell centre, radius `+0x74` 608, and counts the guards at once (they were 3-4 cells
+  away). Points = centre + 608 x (sin, cos) of angle `+0x26` + i x 2048 / n: 3 guards 120° apart. Hold 6 turns
+  (timer `+0x79` 5..0), turn 6 turns at +45 a turn, every cycle (3 guards: nothing else in 960 turns). 6 guards,
+  1 736 turns: shrink 9 times (608 -> 152 by 57 a turn in 8 turns, still +45 a turn), grow right after (8 turns
+  back to 608), dance 8 times (15 turns: the slot index `+0x79` 0..6 every 2 turns, `+0x7A` 2/1, angle frozen);
+  each followed by a 6-turn turn. About 6 % each per roll, as the 2-in-32 reading says. Points move only while the
+  ring turns (once a turn). The guards do not keep up: their distance from the post ran 40-960 (mostly 500-700),
+  more than 100 from their own point 86 % of the time, cutting across the ring when the point got far round. The
+  guard's `+0x2D` stayed 0 all along (the dance pose is not in that byte).
+- **A specialist gives way in an idle training hut** (save "25bis", row 7, blue warriors' hut #556;
+  `mesurements/training_hut_give_way.log`): warrior #1314 sent in (`order_selected.py 8 556 1314`), inside at
+  22838 with no training (`+0x9C` 0xC). Brave #931 (housed elsewhere) sent at 22950: in the queue at 22966; the
+  warrior put out at 22974 (8 turns later, within the 16-turn check; gate 12). He kept his go-in order and queued
+  behind the brave (sub 3, rank 1, 22979). Gate 0 at 22986, brave admitted 22987, a head swap and a failed walk-in
+  of the warrior (sub 8 at 23005: someone entering), brave inside 23009, trained 68 turns, out 23077 as a warrior;
+  the first warrior admitted 23090, back inside 23116. So: put out within 16 turns, then back in after the training.
