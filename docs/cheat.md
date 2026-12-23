@@ -1354,8 +1354,8 @@ banks every 64 turns. Raw logs: `mesurements/ai_level1.log` (run 1, played, ends
 turns 145 and 2485). Decoded script: own scratch printer over open-populous `pop3-ai-script` (not committed).
 
 **Addresses used** (D3D build):
-- Script variables: `0x95F7B2 + slot*12552 + 0x1000`, one i32 per `$N` (red's `$13` = 1 at turn 1, `$57` = 1 at
-  turn 72, as `cpscr010` says). Slot 0 holds something else (non-script values).
+- Script variables: `0x95F7B2 + slot*12552 + 0x1000`, one i32 per `$N` (matched against the values red's script
+  sets early on). Slot 0 holds something else (non-script values).
 - Red's `INT_ATTR_*` values: one byte per attribute at `0x96081A` (index = attribute - 1000), found by pattern
   search on the values the script sets. All `PREF_*_PEOPLE` and `PREF_*_TRAINS` 0.
 - Cursor pick: `0x87CABE` u16 = cell under the cursor (low byte = 2·x, high byte = 2·z, so a half-cell grid), and
@@ -1558,13 +1558,13 @@ Question: how long does the tutorial's preacher take to convert its 3 warriors, 
 (open-populous felt too slow).
 
 **Rig**: Docker, `game/D3DPOPTB.EXE` (sha256 `3a5065c7...`). Main menu "Didacticiel" (mouse click, 320,183). To skip
-straight to the preacher step, poked red's script variable `$1` = 5 (PopScript `$N` of tribe `t` lives at
-`0x9607B2 + 4*(N + 3138*t)`, confirmed by red's init values, e.g. `$29` = 4). That runs the step's own code
-(`$1` 5 -> 6, message 49 = text 564 "This is a Preacher..."), but its `TRIGGER_THING` did not wake the step's units:
-the preacher and warriors stay dormant (state 0, height 0) as targets of trigger 6/6 `#1836` (cell 13.5,32.5).
+straight to the preacher step, poked the red script variable that steps the tutorial (PopScript `$N` of tribe `t` lives at
+`0x9607B2 + 4*(N + 3138*t)`, confirmed by red's initial values; which variable and value were read from the script
+on stdout, not written down). That runs the step's own code (its information message), but its `TRIGGER_THING` did
+not wake the step's units: the preacher and warriors stay dormant (state 0, height 0) as targets of trigger 6/6
+`#1836`.
 `TRIGGER_THING` only ORs bit 0x2 into the trigger's `+0x6D` (`0x4FBF40`), so I did the same on `#1836` by hand: the
-live preacher `#1524` and warriors `#1801/#1829/#1837` appeared at once (preacher cell 16.5,37.5, warriors 5 cells
-south). Preacher selected by click, then a click on a warrior.
+live preacher `#1524` and warriors `#1801/#1829/#1837` appeared at once (the warriors a few cells from the preacher). Preacher selected by click, then a click on a warrior.
 
 **Log** (`mesurements/preach_tutorial.log`, per turn: every class-1 thing's type/tribe/state.sub/+0x70/+0x89/speed):
 - t1863 the preacher stops next to them; t1864 all three enter state 23 with +0x89 = the preacher, timers
@@ -1581,17 +1581,17 @@ south). Preacher selected by click, then a click on a warrior.
 
 ### How this was traced (method, reusable)
 
-1. **Find the step in the script, not by playing.** Dumped the tutorial script (`cpscr057.dat`, see "Which level is
-   the tutorial") with open-populous `ai_script_info --source`, and the English texts by splitting
-   `language/lang00.dat` (UTF-16LE, NUL-separated) and grepping "Preacher": text 564. `CREATE_MSG_INFORMATION n`
-   shows text `n + 515`, so message 49 = 564, which sits in the `$1 == 6` branch: the preacher step is `$1` 5 -> 6.
+1. **Find the step in the script, not by playing.** Dumped the tutorial script (see "Which level is the tutorial")
+   to stdout with open-populous `ai_script_info --source`, and the texts by splitting `language/lang00.dat`
+   (UTF-16LE, NUL-separated). `CREATE_MSG_INFORMATION n` shows text `n + 515`, which locates the step's branch and
+   the variable value that enters it (read, then discarded).
 2. **Answer "does the tutorial change it" statically first.** The conversion roll (`0x4D83B0`) and the timer setter
    (`0x4D8300`) both test `0x89C668 & 0x4`; functions.tsv's `setup_tutorial` row already said that bit is the tutorial
    flag. `grep 0x5aa500 dis.txt` (the setup.sh disassembly) gives every reader of `PREACHEE_CONV_FREQ`: just those
    two functions.
 3. **Jump to the step by poking a script variable.** The script-variable write primitive `0x48C650` gives the
-   address `0x9607B2 + 4*(var + 3138*tribe)`; dumping red's block right after the tutorial started showed the init
-   values (`$1`=1, `$29`=4, ...), which proved the mapping. Writing `$1` = 5 runs the step's own code on the next
+   address `0x9607B2 + 4*(var + 3138*tribe)`; dumping red's block right after the tutorial started matched the script's
+   initial values, which proved the mapping. Writing the step's value runs the step's own code on the next
    16-turn tick.
 4. **When the step's units don't appear, look at the triggers.** `list_things.py` near the expected spot showed the
    preacher and warriors dormant (state 0, height 0) and trigger things (class 6 type 6) next to them; reading each
@@ -1616,10 +1616,9 @@ south). Preacher selected by click, then a click on a warrior.
 Question: in the tutorial's Blast step the shaman is moved up a ridge and must blast the second-last red brave;
 open-populous computes range 7.46 cells against 7.78 to the brave and falls short. Is the original different?
 
-**Scene** (cpscr057 `$30` = 6): four red braves on islands at markers 10-13 = #1776 (16.5,3.5), #1775 (19.5,8.5),
-#1774 (22.5,15.5), #1773 (25.5,23.5). When the first two are gone the script runs `MOVE_SHAMAN_TO_MARKER 123`
-(`0x4F2890`: plain move to the marker cell centre, (27.5,9.5)) on the ridge below blue's Guard Tower #623
-(31.6,13.4, h 872). Marker 122 (24.5,6.5) is used one brave earlier.
+**Scene** (the tutorial's Blast step): four red braves (#1776, #1775, #1774, #1773) on small islands. When the first
+two are gone the script moves the shaman with `MOVE_SHAMAN_TO_MARKER` (`0x4F2890`: plain move to the marker cell
+centre) onto the ridge below blue's Guard Tower #623 (h 872); another marker is used one brave earlier.
 
 **Live reads** (`scripts/blast_range.py`, tutorial at turn 19-831):
 - `SP_W_RANGE_BLAST` 3072 (`levels/constant.dat`; the exe's own default 2048 never applies).
@@ -1691,7 +1690,7 @@ ground seen behind it; clicking empty ground aims at the exact sub-cell point.
    (115.5,20.5) (select her, click it), which clones totem #1804 as #1587 at (118.5,15.5); firing #1587 fires the
    teleport effect (7/88, effect state 73) -> she lands at (36.6,115.6).
 4. Fire #1832 (16.5,124.5) -> copy #1448 of #1786; fire #1448 -> the 3 island braves; fire #1838 -> marker 13 brave.
-5. `$30` = 6, `$60` = `$62` = 0 (red's script vars, `0x9607B2 + 4*(N+3138)`).
+5. Red's script variables set to the step's values (`0x9607B2 + 4*(N+3138)`; read from the script on stdout).
 6. Blast charges: the LOW nibble of `0x96071E + spell + 0x38*tribe` (spell 2 -> `0x960720` = 3);
    `GIVE_ONE_SHOT` is `0x4C2CD0`, +1 there. The high nibble does nothing for this.
 7. Spells tab locked in the tutorial: `TURN_PANEL_ON 1` only sets widget `0x26` `+0x8` = 1 and `0x27`/`0x28` = 0

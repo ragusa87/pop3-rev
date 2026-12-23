@@ -77,23 +77,10 @@ drawn frames. Curve fits below that assumed turn units are off by the rig's fps/
 Open question #1 is closed. Ran the existing `cargo run -p pop3-ai-script --example ai_script_info --
 <path to cpscr010.dat>` dumper (the user's own hint: "use the command to dump level info" - level 1's `.hdr`
 byte 89 gives AI script number 10 for the red tribe, i.e. `cpscr010.dat`) against the real script file and
-read the parsed AST directly instead of curve-fitting captured motion. The flyby's own gating, read straight
-from the compiled script:
-
-```text
-Every { period: 8 }:                           # checked only on turns where turn % 8 == 0
-  If INT_GAME_TURN > 70:
-    If $57 == 0:
-      DO CREATE_MSG_INFORMATION(78)             # the reincarnation-centre intro message
-      DO SET_MSG_AUTO_OPEN_DLG
-      DO SET_MSG_DELETE_ON_OK
-      DO ENABLE_USER_INPUTS
-      $57 = 1
-      <the whole FLYBY_CREATE_NEW..FLYBY_START sequence, folded into one AST node>
-```
-
-The first turn where `turn % 8 == 0 AND turn > 70` is **turn 72** - exact, not an estimate, straight from the
-script's own logic (no live memory needed at all). This also nails down the mechanism: the flyby starts in
+read the parsed AST directly instead of curve-fitting captured motion. The flyby is started by a once-only
+`EVERY` block gated on the game turn, in the same block that shows the intro message and re-enables user input
+(read on stdout, not transcribed). Engine side: an `EVERY` block with period P runs on turns where
+`turn % P == 0`, so the flyby starts on the first such turn past the gate: **turn 72** on level 1. This also nails down the mechanism: the flyby starts in
 the exact same script tick that pops up the intro message and calls `ENABLE_USER_INPUTS`, confirming "the
 reincarnation centre's intro plays turns 0-70, flyby starts right after" down to the turn.
 
@@ -1117,9 +1104,8 @@ complete, sufficient, confirmed explanation for an asymmetry that's X-specific a
 secondary lead, not a gap in the main finding.
 
 ## Open questions / next steps
-1. ~~Pin `FLYBY_START`'s turn exactly~~ **SOLVED** this session: **turn 72**, read straight from the compiled
-   script's own `Every{period:8} / IF INT_GAME_TURN>70 / IF $57==0` gate via the `ai_script_info` example
-   tool - see "FLYBY_START's turn - SOLVED EXACTLY" above. No live memory needed.
+1. ~~Pin `FLYBY_START`'s turn exactly~~ **SOLVED** this session: **turn 72**, read from the compiled
+   script's own gate via the `ai_script_info` example tool - see "FLYBY_START's turn - SOLVED EXACTLY" above. No live memory needed.
 2. ~~Solve `+0x28`'s raw-to-pitch-degrees transform~~ **STRENGTHENED DEAD END**, a later session: a
    same-capture regression against the matrix's own `M21` (`cam7.txt`) gets R²=0.395 at best, lag
    search included - confirmed NOT a memoryless function (even lagged) of current pitch, with a
