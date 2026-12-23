@@ -619,7 +619,10 @@ and dies exactly the way anyone falling from a height dies in this game - **ther
 belonging to the angel itself, and no self-damage cost charged to the angel for the kill either (also corrected
 from an earlier draft); the fall is what kills, through the same mechanism Whirlwind's own lifted victims die
 from.** No sprite exists for "being held in the angel's mouth or claws" - the victim most likely just keeps
-whatever pose they already had while being dragged along, rather than switching to a dedicated carried pose.
+whatever pose they already had while being dragged along, rather than switching to a dedicated carried pose; it
+hangs at the angel's mouth point, 46 units below it (never below the ground). The throw is a velocity kick
+(400 along the angel's heading, 138 up) that turns the victim into an ordinary blown person, so the horizontal
+part is clipped to 192 per axis on its first physics step.
 (exe refs: person state 28/0x4DB980 - case-5 hunt/engage and the engagement-gate helper `0x4DADA0` - the
 carry/release step `0x4E0A30`, the held-victim state 40/0x4E0760 + 0x4E05E0 - `person_states.tsv` rows 28 and 40.)
 
