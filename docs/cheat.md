@@ -2093,3 +2093,15 @@ counted its guards.
   lacking the stay-aboard flag), walked on, and with no enemy there took a board order (kind 22) back to the
   balloon 3 turns later and stopped aboard. So the old "a rider gets off as his order starts" is wrong (live);
   attack orders put riders off near their destination.
+- **An AI boat attack, level 18** (new game, star map poke `set_star_map_level.py 18`, `SAVE/` backed up first;
+  `scripts/watch_boat_attack.py 1 880`, `mesurements/level18_red_boat_attack.log`): red's script launches its boat
+  attacks once its `$2` is 1 (set by blue's kills); poked `$2` = 1 at 1488 (dword `0x9607B2 + 4 x (2 + 3138)`), the
+  script's slow block took it at 1985 (`$2` -> 2). Red's first boat (#1452) came out of its boat hut at 1350, a
+  brave crew member (#1473) left aboard. Attack on boat #1452: two preachers then a spy got in one at a time (kind
+  22, 2156 / 2209 / 2342); the pilot (the brave already aboard) got a move (kind 3) at 2352, crossed in 282 turns,
+  slowed and parked (state 3 -> 1) at (125.5, 9.5) by blue's shore at 2655. At 2676-2679 the riders got their
+  attack orders aboard (spy kind 19, preachers kind 17); the boat then moved on 2 cells to the shore in 14 turns
+  (the pilot's seat followed it) and all three were off on the same 2 turns (2691-2692) about 2 cells inland, the
+  pilot still aboard. 3 turns later the pilot got a move and drove the boat home (at red's base by 3023): red runs
+  `STATE_FETCH_FAR_VEHICLE` (task 19), not the attack's retreat (no retreat had happened; the spy died at 2816).
+  The boat was then owned by blue (`+0x2F` 0, `+0xA1` 1): the disguised spy's tribe, taken when he drove it.
