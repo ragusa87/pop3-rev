@@ -2084,3 +2084,12 @@ counted its guards.
   behind the brave (sub 3, rank 1, 22979). Gate 0 at 22986, brave admitted 22987, a head swap and a failed walk-in
   of the warrior (sub 8 at 23005: someone entering), brave inside 23009, trained 68 turns, out 23077 as a warrior;
   the first warrior admitted 23090, back inside 23116. So: put out within 16 turns, then back in after the training.
+- **A balloon rider given an order** (save "laurent2", row 3, blue balloon #1626 with rider #1666;
+  `scripts/watch_riders.py`, `mesurements/balloon_rider_move.log`, `balloon_rider_attack.log`): a move (kind 3) to
+  land cell (29, 38), full land all the way (terrain record 0): the rider stayed aboard (`+0x9F` kept, `+0x14`
+  0x40104, bit 0x80 never set), drove the balloon there (speed up to 110), the order ended (state 30) aboard, the
+  balloon hovering past the point. An attack at a place (kind 19) on cell (33, 38): he drove it 10 turns, then got
+  off 1.8 cells short of the cell centre (within 1040 per axis: the flight state's put-off 0x4EB9A0, his order kind
+  lacking the stay-aboard flag), walked on, and with no enemy there took a board order (kind 22) back to the
+  balloon 3 turns later and stopped aboard. So the old "a rider gets off as his order starts" is wrong (live);
+  attack orders put riders off near their destination.
