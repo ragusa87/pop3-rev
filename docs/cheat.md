@@ -1972,3 +1972,47 @@ empty breeding steps of 2 from `target - 54`, the just-completed start, so a lev
 Each newborn stands idle by the door and is pulled in (occupied at turns 160 and 178). Next births: first hut 1321,
 2273, 3208 (grown to medium at 3138), 3924; second hut 1532, 3614.
 
+
+## Hut with 3 people inside, live (2026-12-23)
+A save to test attacks on an occupied building: level 1 from save "3", red's big hut (#639, cell (2, 12)) holding
+3 people (warrior #1812, braves #1497 and #1687), red with no one else outside but its shaman (killing her ends
+level 1), 6 blue braves (#1532 #1536 #1542 #1603 #1664 #1675) standing at cells (3-4, 8), 4 cells north of the
+hut. Saved over the slot "cheating" (`SAVE/SAVGAM08.*`, the old one backed up in `game/save_backup/`).
+
+**Make it** (Docker rig, game running in any level): `scripts/docker/stage_hut3.sh`. It loads save "3" (list row 4,
+`scripts/docker/load_save.sh`), runs `scripts/cheat_hut3.py ai off` (the cheat menu's Computer Player Off,
+`level_flags_2` 0x895DA4 bit 0x100000), `thin 639 3 --clear-outside` (life 0 for the 2 extra occupants and red's
+people outside: a housed person killed this way dies cleanly, the hut's count drops), pauses (Escape), `teleport 0 6
+3 8 2` (relinks each brave in the cell thing lists as the exe's position commit 0x4EE580 does: cell +6 head,
+person +0x20 next / +0x22 prev; height from the 4 corner heights at cell +4), points the camera and saves to row 8.
+
+**Use it**: `scripts/docker/attack_hut3.sh [SECONDS] [LOG]`: loads "cheating", switches the AI off again (the flag
+is NOT kept in a save: a load restores 0xB0809712), frames the hut (`cam_focus.py 3 9`, `cam_yaw.py 1954`: braves
+in the middle, the big hut at window (410, 118), the Dakini warriors' hut to its right), Ctrl + clicks the followers
+panel's brave icon (the 5 braves nearest the camera's cell; a plain click takes one) and clicks the hut, while
+`cheat_hut3.py watch 639` logs every turn: the hut's occupants and every person within 6 cells, state/sub-state,
+order kind `+0xA7`, life, position. Act within ~15 s of the load: even with the AI off the hut breeds a brave about
+250 turns in, which walks out and starts a fight; with the AI on (a plain load) red's warrior is sent out at
+~turn 7720 (order kind 11).
+
+Dead ends: setting red's controller byte (`tribe+0xC1F`) to 2 ("human") freezes the turn counter (the turn waits
+for that tribe's input); braves teleported 2-3 cells from the hut's south side were spotted at once (below).
+
+**What it shows** (`mesurements/hut3_*.log`):
+- The occupants spot enemies themselves, from inside. A housed person has `+0x9F` = 0 (only `+0xE` bit 0x80 marks
+  it inside), so the auto-attack gate 0x4D44E0 lets its scan run; centred on the cell where it is stored (here
+  (2.1, 13.5)), 2 cells round it for a brave or warrior. A hit is an ordinary self-issued attack (kind 21), and a
+  housed person starting an order leaves the building at once (0x43D510 -> 0x409ED0, unless the kind keeps it in).
+- Blue braves teleported to (1-2, 15) (`hut3_close_braves.log`): the next turn 3 of them gave themselves an attack
+  on the hut (kind 21, sub-state 3: idle braves' own scan matches enemy buildings), and the 3 occupants came out
+  one per turn (turns 7306-7309, each on its own scan phase), all on kind 21, before any brave reached the hut.
+- At (3-4, 8) (`hut3_far_braves.log`): nothing for 250 turns, the hut keeps its 3.
+- 5 braves ordered to attack the hut (`hut3_attack_5braves.log`, `hut3_attack_1brave.log` the same with 1): they
+  walk in at about 1.3 cells a second; when the leaders reach z 11 (2 cells from the occupants' (2, 13) cell), all 3
+  occupants come out in 3 turns (7407: #1497, out on kind 8 and back in the next turn, unexplained; 7409: #1497 and
+  #1812 on kind 21; 7410: #1687). Nobody is pulled out: the occupants challenge the attackers (pre-fight 29, the
+  attacker in sub-state 1, the occupant in 2), and the challenged braves are thrown back from (2.1, 13.5) to about
+  (2.1, 8.8) over ~15 turns (pre-fight sub-state 3, the "target at its building" throw), then ordinary fights (25)
+  from turn 7443.
+So against occupants who can fight, the door's 16-turn shake and the one-per-32-turns pull-out never happen: the
+people inside come out on their own first. The pull-out is for occupants who do not see the attacker (not tried).
