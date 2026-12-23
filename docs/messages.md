@@ -50,7 +50,9 @@ timeout).
 ### Icon drawing (`0x49F9C0`, per slot, from `messages_frame`)
 Small-button 9-slice frame (hfx 1005-1013 normal, 1014-1022 pressed: slot flag 0x2, or its dialog open or
 growing), the picture above centred on it; slot flag 0x20 (has a zoom target) adds hfx 177 near the right edge;
-slot `+0x1F` (tribe + 1) draws that tribe's colour on the icon (shape not read).
+slot `+0x1F` (tribe + 1) draws that tribe's colour on the icon: a translucent bar along the bottom, inset
+max(3, w/16) from the sides and bottom, max(5, h/8) high, with a 1-px opaque outline (`0x49f9c0` row). Ported to
+open-populous 2026-12-23: rev/ui.md "Alerts, group numbers and tower coverage".
 
 ### Who creates them
 - Level scripts: `CREATE_MSG_NARRATIVE` / `_OBJECTIVE` / `_INFORMATION` (kinds 1 / 2 / 3; text = u16 table

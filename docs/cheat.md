@@ -2038,3 +2038,21 @@ wear `+0x9E`, class counter; each person's attack step `+0xA8` and fight/pre-fig
   kind 30 2 turns after its target was gone or its fight won. With full-strength occupants every guard and the
   shaman died (a "the shaman was killed" dialog then pauses the turn counter: OK at (232, 180)); the occupants that
   won took kind 8 and walked back into their hut.
+
+### More open questions by cheating (same day)
+- **Shaman's priest look** (`priest_look_*.log`, `scripts/watch_units.py SECONDS ID...`: per-turn state, order kind,
+  attack step, opponent, controller): "cheating" loaded, AI off, blue's shaman teleported to (4, 9), portrait
+  click (33, 130), then the Dakini hut at window (560, 135): she hacks it from its walk-in point. Paused, red's
+  shaman teleported onto her cell (`teleport 1 1 6 13 7`), resumed: she switched (kind 21, pre-fight, duel) 48
+  turns later, on her first look between hacking spots (none while she hacks). She lost; the "shaman killed"
+  dialog pauses the game (OK at (232, 180)).
+- **Guard post** (not achieved): the build tab is the house icon (16, 97), the guard post the bottom icon
+  (22, 450) with followers selected; a ground click did not place one (a prayer charge flipped the panel to the
+  spells tab meanwhile). The ring and scatter rest on the static trace (open-populous rev/orders.md).
+- **Training queue** (`train_queue*.log`, `scripts/watch_queue.py SECONDS BUILDING [ID...]`): save "clemence" (row
+  2, level with a blue warriors' hut #610 and no braves): the 4 warriors poked to braves (`poke_thing.py ID 0x2b 1
+  2`), teleported to (85, 119), camera `cam_focus.py 85.6 121`, Ctrl + brave icon, the hut at (435, 205). One
+  trainee at a time; the head waits with every admission term true but one: the live building table's slot
+  count (type `+0x20`, 0x5A745C for the warriors' hut) is 1 for types 5-8 (the exe file says 5). Poked warriors
+  came out as type 1 (an artefact of the poke, not the original's output). Turning into braves also loses their
+  flags: use real braves when the output type matters.

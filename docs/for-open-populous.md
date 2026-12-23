@@ -232,6 +232,9 @@ if an earlier log entry here says it was "written directly" into that repo.
 
 ## 1. `tribe_cmd` opcodes queued from `process_cmd` (0x14, 0x15, 0x17, 0x1f, 0x20, 0x28, 0x29, 0x5f) - RESOLVED
 
+Ported to open-populous 2026-12-23: rev/ui.md "Pause, game speed and cheat-mode keys" (tribe_cmd 0x15 is the game
+speed stepper, 0x1D/0x1F/0x20 the pause; the cheat-mode bindings listed there).
+
 Update (2026-10-30, later same day): all 7 original handlers (plus a newly-found companion,
 0x20) have now been traced in `docs/commands.tsv`.
 
@@ -293,6 +296,9 @@ flag's real-world effect confirmed before it's spec-ready.
 
 ## 2. Notification "clear/dismiss all" (ui_cmd 0xb7 / 0xb8)
 
+Ported to open-populous 2026-12-23: not a dismiss-all; holding the key shows the group numbers, a cheat-mode-only
+binding (rev/ui.md "Alerts, group numbers and tower coverage", "Pause, game speed and cheat-mode keys").
+
 `ui_cmd 0xb7` sets 6 bytes at `0x89d168-0x89d16d` to 0xff; `ui_cmd 0xb8` zeroes them. This is the
 same table functions.tsv's `0x40bd20` row (watchtower rally) ties to rev/README.md's
 existing "Notifications" feature. If confirmed as a real player action, this reads like
@@ -301,6 +307,9 @@ existing "Notifications" feature. If confirmed as a real player action, this rea
 TODO.md entry there if not. Not independently confirmed as a live keybind this session.
 
 ## 3. UI-state bitmask `0x98e908`/`0x98e909` - probably skip, but confirm first
+
+Ported to open-populous 2026-12-23: held-key states read by the keymap's conditions, not a debug-overlay mask
+(rev/ui.md "Pause, game speed and cheat-mode keys").
 
 A cluster of `ui_cmd` ids (0x47/0x48, 0x4f/0x50, 0xa0/0xa1/0xa2/0xa3, 0xa4-0xab, 0xbb/0xbc,
 0xbd/0xbe) just set/clear individual bits of one 16-bit word. Reads like a HUD/debug-overlay
@@ -312,6 +321,9 @@ build it.
 
 ## 4. Camera/zoom stepper commands (ui_cmd 0x32-0x3f) - cross-check against `camera.md`
 
+Ported to open-populous 2026-12-23: cheat-mode render-tuning offsets read only by the landscape drawer
+(rev/ui.md "Pause, game speed and cheat-mode keys").
+
 Two min/max byte pairs (`0x89ce3f`/`0x89ce40`, enforcing a minimum-3 gap) and two signed
 offset axes (`0x89ce45`, `0x89ce49`, step 200, range ±28160), plus two unclamped byte counters
 (`0x89ce41`, `0x89ce42`). Possibly a free/debug camera control scheme. `docs/camera.md` already
@@ -320,6 +332,9 @@ these globals overlap with anything already found there before this goes anywher
 `open-populous`.
 
 ## 5. More debug/cheat-cluster candidates (ui_cmd 0x3e/0x3f, 0x40-0x42) - partly confirmed
+
+Ported to open-populous 2026-12-23: ui_cmd 0x3e/0x3f are the game speed stepper, refused in a networked game
+unless cheat mode is on (rev/ui.md "Pause, game speed and cheat-mode keys", rev/turn.md).
 
 Resolved by section 1's update: `ui_cmd 0x40-0x42` (-> tribe_cmd 0x28/0x29) are now fairly
 strongly tied to the BYRNE cheat text-entry subsystem (shared message template with `ui_cmd
@@ -1658,6 +1673,8 @@ accordingly, then trim this section.
 
 ## 16. Camera zoom-preset index advancement resolved (2026-11-06)
 
+Ported to open-populous 2026-12-23: rev/camera.md "Flyby zoom presets (VCONFIG0.DAT)".
+
 `docs/camera.md`'s long-running investigation had decoded the camera-preset table (`vconfig_dat_mem`/`0x88F0C0`,
 `backup.xml`'s own name - this is the "VCONFIG0.DAT" data source `open-populous3`'s own `TODO.md` note on
 `zoom_to_pitch` points at) but left one open question: what actually advances the "current preset" index during a
@@ -1703,6 +1720,8 @@ stepper. See `pop3-rev`'s `docs/camera.md` "Camera zoom presets resolved" for ev
 `0x417338`/`0x417510`/`0x41c700`/`0x479f00` rows for the full code-level trace.
 
 ## 17. Screen-origin `origin_x`/`origin_y` asymmetry resolved: a real, deliberate UI-panel inset (2026-11-06)
+
+Ported to open-populous 2026-12-23: rev/camera.md "Landscape projection".
 
 `open-populous3`'s own `TODO.md`/`rev/camera.md` "Landscape projection" flags an open item left over from
 the per-axis screen-scale trace: `origin_x`/`origin_y` (the screen-center terms added after the perspective
