@@ -2104,3 +2104,12 @@ counted its guards.
   pilot still aboard. 3 turns later the pilot got a move and drove the boat home (at red's base by 3023): red runs
   `STATE_FETCH_FAR_VEHICLE` (task 19), not the attack's retreat (no retreat had happened; the spy died at 2816).
   The boat was then owned by blue (`+0x2F` 0, `+0xA1` 1): the disguised spy's tribe, taken when he drove it.
+
+## Level 1: the guard by the pyramid (2026-12-25)
+`scripts/docker/start_level1.sh`, Escape / Return through the intro and the star map, OK on the first dialog
+(`click.sh 232 147`), then `scripts/docker/capture.sh scripts/watch_idle_person.py --ids 1810 --tribe 1 --secs 90`.
+- Red's lone brave (#1810) by the pyramid: state 10 at turn 0, 19 at turn 1, held (14) at turn 2 with `+0xAF` = 99,
+  back to 19 at turn 5. `+0xAF` stayed 99 and the idle counter `+0x87` stayed 0 to turn 738 (end of the run); it never
+  left its cell. Red's housing switch was on (task mask 0x12066b) and its large hut had free places (0 to 4 people up
+  to turn 737, 5 at turn 738).
+- Starting a new game deleted `SAVGAM00.L23` and rewrote `SAVGAM00.HDR`: back `SAVE/` up first, restore after.
