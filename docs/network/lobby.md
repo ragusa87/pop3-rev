@@ -72,6 +72,12 @@ and up whose count equals the players connected (`0x96EABF`), selects the first 
 the player table's fill (`0x410490`) each time the count changes. No match: level -1, no Start. Release: 5 levels
 each for 2, 3 and 4 players.
 
+**Adding a level** (tested live, 2026-12-25): put `levl2NNN.hdr`, `.ver`, `.dat` in `levels/` on **every** machine before
+starting the host's game, NNN 080-253, header byte 88 = players; `.ver` version 10 or more. Names are a fixed table by
+number (`0x4C3C40`): 134 is free and has one; other free numbers give a blank row that clicks do not select. Nothing is
+transferred: a client without the header sends 0x1A every 500 ms and cannot get ready; copying the files over while
+the lobby is open is enough. Only the header's existence is checked (`0x486840`), not the content.
+
 ### Restrictions
 
 `0x89BC2A` (u32) and `0x89BC2E` (u32) are two availability bit masks. Each row of the restrictions list has a
