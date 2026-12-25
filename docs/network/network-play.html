@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Populous network play</title>
+<meta name="claude:search" content="An interactive explainer of how Populous: The Beginning plays over a network. Step through sequence diagrams for joining, the lobby, turns, lost packets, desync recovery and leaving, see the bytes of a turn bundle, and filter the full message catalogue. Drawn as a sea chart with the host and players as islands. Also: network protocol diagram, lockstep netcode, packet reference.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0e3140);--deep:light-dark(#a5d3e2,#0a2632);--land:light-dark(#fbfbf2,#2b2a22);--ink:light-dark(#13242e,#eef3ee);--soft:light-dark(#41535d,#b9c6c4);--brown:light-dark(#a8551b,#dc9a62);--hot:light-dark(#c30d6a,#ff6db5);--onhot:light-dark(#fff,#2a0418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1160px)/2))}
+.land{background:var(--land)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.hero text{font-size:var(--f,17px);font-weight:600;fill:var(--ink);text-anchor:middle}
+.hero .way{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:3 7;stroke-linecap:round}
+.hero .way.up{stroke:var(--hot)}
+figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:600 15px/1.2 Overpass,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:6px;min-height:44px;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--land)}
+.go{background:var(--hot);border-color:var(--hot);color:var(--onhot);min-width:96px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.seq{position:relative;background:var(--sea);border-radius:10px;overflow:hidden;--c:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);max-width:1000px}
+.head,.seq li{display:grid;grid-template-columns:var(--c);position:relative}
+.shore{position:absolute;inset:0;display:grid;grid-template-columns:var(--c)}
+.shore i{background:var(--deep)}.shore i:nth-child(2){background:none}
+.head{font-weight:800;font-size:18px;text-align:center;padding:14px 0 6px}
+.seq ol{list-style:none;margin:0;padding:0 0 14px;position:relative}
+.seq li{padding:7px 0;transition:opacity .2s}
+.playing li{opacity:.22}.playing li.done{opacity:1}
+.note{background:var(--land);border-radius:7px;margin:0 8px;padding:8px 10px;font-size:14px;line-height:1.35;align-self:center}
+.note.c{grid-column:3}.note.b{grid-column:1/-1;text-align:center;margin-inline:clamp(8px,12%,130px)}
+.msg{grid-column:2;text-align:center;padding:0 8px;font-size:14px;line-height:1.35}
+.msg b{font-weight:800;font-size:15px}
+.msg small{display:block;font-size:13px;color:var(--soft)}
+.id{display:inline-block;font-weight:600;font-size:13px;padding:1px 6px;border-radius:4px;background:var(--ink);color:var(--land);text-decoration:none;margin-right:4px}
+.ln{position:relative;height:16px;margin:3px 0}
+.ln::before{content:"";position:absolute;inset:7px 0 auto;border-top:2.5px solid var(--ink)}
+.ln::after{content:"";position:absolute;top:2px;border:6px solid transparent}
+.r .ln::after{right:-3px;border-left:11px solid var(--ink);border-right:0}
+.l .ln::after{left:-3px;border-right:11px solid var(--ink);border-left:0}
+.lost .ln::before{border-color:var(--hot);border-top-style:dashed}
+.lost.r .ln::before{right:45%}.lost.l .ln::before{left:45%}
+.lost .ln::after{content:"lost";border:0;top:-3px;color:var(--hot);font-weight:800;font-size:15px;line-height:20px}
+.lost.r .ln::after{right:26%}.lost.l .ln::after{left:26%}
+.dot{display:none;position:absolute;top:1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--hot)}
+.playing .now .dot{display:block}
+@media(prefers-reduced-motion:no-preference){.playing .now.r .dot{animation:go .8s linear forwards}.playing .now.l .dot{animation:go .8s linear reverse forwards}.playing .now.lost.r .dot{animation-name:sink}.hero .p{offset-rotate:0deg;animation:sail 2.6s linear infinite}}
+@media(prefers-reduced-motion:reduce){.hero .p{display:none}.dot{left:50%}}
+@keyframes go{from{left:0}to{left:100%}}@keyframes sink{from{left:0}to{left:55%}}
+@keyframes sail{from{offset-distance:0}to{offset-distance:100%}}
+.now .note{box-shadow:0 0 0 3px var(--hot)}
+.zoom{margin:22px 0 0}
+.zoom h3{font-size:17px;margin:20px 0 6px}
+.strip{display:flex;gap:3px}
+.strip div{flex:var(--g) 1 0;background:var(--deep);padding:9px 8px;font-size:14px;line-height:1.3;border-radius:4px}
+.strip b{display:block;font-size:19px}
+.strip .k{background:var(--hot);color:var(--onhot)}
+@media(max-width:640px){.strip{flex-wrap:wrap}.strip div{flex:1 1 28%}}
+#time{width:100%;height:230px;display:block;overflow:visible;margin-top:18px}
+#time text{font-size:14px;fill:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--soft);padding:8px 10px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--deep);vertical-align:top}
+td:first-child,td:nth-child(3){white-space:nowrap}
+tr:target{background:var(--sea)}
+.un{color:var(--brown);font-weight:600}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--deep)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--soft)}}
+</style></head><body>
+
+<header class="band hero">
+<div><h1>Populous network play</h1>
+<p>Every player's machine runs the whole game. Only orders cross the network, and they all go through one player's machine, the host.</p>
+<p>The host sends everyone a bundle of orders 12 times a second and never waits for anybody. A player may run a turn only once its bundle has arrived.</p></div>
+<figure style="margin:0"><svg id="map" viewBox="0 0 640 430" role="img" aria-label="The host island in the middle exchanges packets with three player islands. Players never talk to each other."></svg>
+<figcaption>Pink: a player's order, sent only when there is one. The other line: the turn bundle, to every player, every turn. Players never talk to each other. All of it is UDP on port 7575, with no guaranteed delivery.</figcaption></figure>
+</header>
+
+<main>
+<section class="band land"><h2>Follow a conversation</h2>
+<p>Pick a situation, then play it or step through it. Each number links to its entry in the catalogue; T marks the transport's own packets.</p>
+<div class="tabs" id="tabs"></div>
+<p id="about"></p>
+<div class="tabs"><button class="go" id="play">Play</button><button id="back">Back</button><button id="next">Next step</button><button id="all">Show all</button></div>
+<div class="seq" id="seq"><div class="shore"><i></i><i></i><i></i></div><div class="head"><span>Host</span><span></span><span>Player</span></div><ol id="rows"></ol></div>
+</section>
+
+<section class="band"><h2>Three turns travel in every bundle</h2>
+<p>A bundle repeats the two turns before it, so one lost packet can be made good by the next ones. The fields below are in wire order; widths are not to scale.</p>
+<div class="zoom land" style="padding:4px 16px 20px;border-radius:10px">
+<h3>One packet: 13 bytes of transport header, then the 189-byte bundle</h3>
+<div class="strip" id="s1"></div>
+<h3>One turn: 60 bytes, one record per player slot</h3>
+<div class="strip" id="s2"></div>
+<h3>One record: 15 bytes, the order itself</h3>
+<div class="strip" id="s3"></div>
+</div>
+<p style="margin-top:16px">The game tries to compress each bundle before sending it. For two idle players the host sends about 1.2 KB a second and the other player 0.6 packets a second.</p>
+</section>
+
+<section class="band land"><h2>Checks every 32 turns, a checkpoint every 256</h2>
+<p>Each record carries one byte of the random generator on every 32nd turn. If the players' bytes differ, their games have drifted apart, and everyone reloads their own last good checkpoint.</p>
+<svg id="time" role="img" aria-label="Timeline of turns 0 to 288. Checkpoints at turns 10 and 256, checks every 32 turns, an example mismatch at turn 224 that returns the game to the state of turn 10."></svg>
+<p>Example: the bytes differ at turn 224. The last good checkpoint is the one from turn 10, so 214 turns are lost, about 18 seconds. Turn numbers on the network carry on; only the game state goes back. Mismatches less than 5 seconds apart count up, and above 4 the check is switched off for the rest of the game.</p>
+</section>
+
+<section class="band land" style="padding-top:0"><h2>Every message</h2>
+<p>Game messages travel inside transport packet T3. Entries marked <span class="un">not seen</span> were read in the game's code but never appeared in the two-player capture. Number 0x05 exists but does nothing.</p>
+<div class="tabs" id="filt"></div>
+<table class="stack"><thead><tr><th>Number</th><th>Message</th><th>Direction</th><th>What it does</th></tr></thead><tbody id="cat"></tbody></table>
+</section>
+</main>
+<footer class="band"><p style="margin:0">Sources: the game's code, and a packet capture between two running games. Not tested: three or four players, and play across the internet. What is shown for players 3 and 4 follows from the code.</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),h='h',c='c',b='b';
+const m=(d,id,name,sub='',lost=0)=>({d,id,name,sub,lost}),n=(who,text)=>({who,text});
+const S=[
+['Join','Six packets, 6 ms in the capture. A refusal (game full, closed or wrong password) is silent: the player simply gets no answer.',[
+ m('<','T5','Session query','every 250 ms while looking'),m('>','T6','Session reply','name, players, host address'),
+ m('<','T7','Join request','every 500 ms, for up to 15 s'),n(h,'Takes the first free slot'),
+ m('>','T8','Join accept','your player number'),m('>','T11','Player table','who is here'),m('<','T12','Ack'),n(b,'Both are in the lobby')]],
+['Lobby and start','The host owns the settings. Each player chooses only a side and whether they are ready.',[
+ m('>','08','Lobby settings','on every change, and every 2 s'),m('<','0F','Ping','every 2 s'),m('>','11','Latencies'),
+ m('<','17','Choose side'),m('>','19','Everyone\u2019s sides'),m('<','16','Ready'),m('>','18','Everyone\u2019s ready state'),
+ n(h,'Presses Start. Works only if all are ready'),m('>','06','Game setup','level, options, sides'),n(c,'Loads the level'),m('<','07','Loaded'),n(b,'Turns begin, 12 a second. Pings stop.')]],
+['Normal turns','An order usually runs on the very turn it was given. A late one slips to a later turn, and nobody waits for it.',[
+ n(c,'Gives an order, stamped turn 100'),m('<','02','Order for turn 100'),n(h,'Puts it in turn 100'),m('>','01','Bundle 100','also holds 99 and 98'),n(b,'Both run turn 100. Measured: 30 to 110 ms after the order was sent.'),
+ n(c,'No order: sends nothing'),m('>','01','Bundle 101'),n(c,'Gives an order, stamped turn 102'),m('>','01','Bundle 102','closed without the order'),m('<','02','Order for turn 102','too late'),n(h,'Puts it in turn 103'),m('>','01','Bundle 103','with the late order')]],
+['One bundle lost','Repaired without asking, as long as both bundles after it arrive.',[
+ m('>','01','Bundle 200','',1),n(c,'Waits for turn 200'),m('>','01','Bundle 201','also holds 200 and 199'),n(c,'Nothing was pending, so it keeps only 201 and throws 200 away'),
+ m('>','01','Bundle 202','also holds 201 and 200'),n(c,'Now it reads the older turns: 200 is found'),n(b,'The player runs 200, 201 and 202 and has caught up')]],
+['Two bundles lost','When the next two do not both arrive, the player has to ask.',[
+ m('>','01','Bundle 200','',1),m('>','01','Bundle 201'),n(c,'Keeps only 201'),m('>','01','Bundle 202','',1),m('>','01','Bundle 203','also holds 202 and 201'),n(c,'202 is found, 200 is still missing'),
+ m('>','01','Bundle 204'),n(c,'Holds a turn more than 3 ahead of the one it needs'),m('<','0B','Resend turn 200','at most once per turn length'),n(h,'Keeps the last 200 bundles'),m('>','01','Bundle 202 again','holds 202, 201 and 200'),n(b,'The player runs 200 to 204 and has caught up')]],
+['Games drift apart','Nothing large is transferred: every machine reloads its own file. Forced in the capture, it took 0.4 s.',[
+ n(b,'A turn divisible by 32'),m('<','02','Order with check byte'),m('>','01','Bundle','both players\u2019 check bytes'),n(b,'Each machine compares the bytes: they differ'),
+ n(h,'Puts \u201creload checkpoint\u201d in its own slot'),m('>','01','Bundle','with command 0x29'),n(b,'Each reloads its own last good checkpoint'),m('>','06','Game setup'),m('<','07','Loaded'),n(b,'Turns carry on. What was played since the checkpoint is gone.')]],
+['Player quits','',[m('<','T10','Leave request'),m('>','T9','Remove player','to everyone, at once'),n(h,'The last one left: wins')]],
+['Host quits','The host agrees on a last turn, then hands over its role.',[
+ n(h,'Picks a stop turn a little ahead'),m('>','0D','Hold at turn'),n(c,'Runs up to that turn'),m('<','0E','At hold'),m('>','T9','Remove player','the host itself'),m('>','T15','You are host','every 0.5 s for 4 s'),n(c,'Becomes the host. The last one left: wins')]],
+['Player goes silent','The game never stops for a player whose machine has died.',[
+ m('<','02','Last order'),n(c,'Machine or line dies'),n(h,'Plays on at full speed, with no orders from that player'),n(h,'60 s after the last packet: puts \u201cplayer dropped\u201d (0x1C) in that slot, every turn'),n(h,'The last one left: wins')]]
+];
+const G=['Joining','Lobby','Turns','Recovery','Leaving','Recording'],H='Host to all',P='Player to host',O='Host to one player',A='Any, through the host';
+const C=[
+['01','Turn bundle',H,2,'Orders of all 4 slots for this turn and the two before it, plus the last turn on which all checks agreed.'],
+['02','Order',P,2,'One 15-byte record. Sent only with an order or a check byte, so about every 2.7 s when idle.'],
+['03','Empty bundle',H,2,'A turn number with no orders.',1],['04','Sparse bundle',H,2,'One player\u2019s records for up to 3 turns.',1],
+['06','Game setup',H,1,'Level, allowed spells and buildings, options, sides, ready states. Starts the game, or restarts it after a reload.'],
+['07','Loaded',P,1,'The level is loaded, ready for turns.'],
+['08','Lobby settings',H,1,'Same content as game setup. Sent on every change and every 2 s.'],
+['09','State chunk',O,3,'400 bytes of the whole game state, 2,147 chunks in all.',1],['0A','State request',P,3,'Asks for the whole game state. What triggers it is not known.',1],
+['0B','Resend turn',P,3,'Asks for a missing turn. The answer is the stored bundle two turns later.'],
+['0C','No such turn',O,3,'The turn asked for is no longer kept. Also sent to a player who lags.',1],
+['0D','Hold at turn',H,4,'Stop at this turn: the host is leaving.'],['0E','At hold',P,4,'The stop turn is reached.'],
+['0F','Ping','Either way',1,'Every 2 s in the lobby, never in the game.'],['10','Pong',P,1,'Answers the host\u2019s ping with the same number.'],['11','Latencies',O,1,'Average delay of each player. Also the answer to a player\u2019s ping.'],
+['12','Start recording',H,5,'Game setup, and record the game.',1],['13','Start playback',H,5,'Game setup, and play a recording.',1],['14','Stop recording',H,5,'Closes the recording.',1],
+['15','Alive',P,2,'Sent every 6 s, in the lobby and in the game.'],
+['16','Ready',P,1,'This player\u2019s ready state.'],['17','Choose side',P,1,'This player\u2019s side. Same side means allied at the start.'],['18','Ready states',H,1,'The ready state of all 4 slots.'],['19','Sides',H,1,'The side of all 4 slots.'],
+['1A','Cannot load level',P,1,'Sets the ready state to \u201clevel missing\u201d.',1],['1B','Player notice','Any, to all',1,'A chat line naming a player, such as one who is not ready at Start.',1],
+['T1','Add player','Host to others',0,'Announces a new player.',1],['T3','Game data',A,2,'Carries every game message above. No delivery guarantee.'],['T4','Chat',A,1,'A line of text.'],
+['T5','Session query','Player to host or broadcast',0,'Looks for games, every 250 ms.'],['T6','Session reply',O,0,'Game name, players, address of the host.'],['T7','Join request',P,0,'Name and password, every 500 ms for up to 15 s.'],['T8','Join accept',O,0,'The new player\u2019s number.'],
+['T9','Remove player',H,4,'A player is gone.'],['T10','Leave request',P,4,'Repeated every second, for up to 4 s, until T9 comes back.'],['T11','Player table',O,0,'Everyone already in the game.'],['T12','Ack',P,0,'Confirms T1, T9, T11 and T14, which are repeated every second until then.'],
+['T13','Guaranteed data',A,2,'Available in the transport, never used by the game.',1],['T14','New host','New host to all',4,'Tells the others who hosts now.',1],['T15','You are host','Leaving host to one player',4,'Every 0.5 s for 4 s.'],['T16','Guaranteed ack',A,2,'Goes with T13.',1]
+];
+const key=i=>'m-'+i.toLowerCase(),num=i=>i[0]=='T'&&i.length>1?i:'0x'+i;
+let s=2,at=-1,timer=0;
+const stop=()=>{clearInterval(timer);timer=0;$('play').textContent='Play'};
+const paint=()=>{$('seq').classList.toggle('playing',at>=0);[...$('rows').children].forEach((e,i)=>{e.classList.toggle('done',i<=at);e.classList.toggle('now',i==at)})};
+const step=d=>{const L=S[s][2].length;at=Math.max(0,Math.min(L-1,at+d));paint();if(at==L-1)stop()};
+const show=i=>{stop();s=i;at=-1;
+ $('tabs').innerHTML=S.map((x,j)=>`<button aria-pressed="${j==s}" data-i="${j}">${x[0]}</button>`).join('');
+ $('about').textContent=S[s][1]||'The simplest exit: two packets and it is over.';
+ $('rows').innerHTML=S[s][2].map(r=>r.who?`<li><div class="note ${r.who}">${r.text}</div></li>`:
+ `<li class="${r.d=='>'?'r':'l'}${r.lost?' lost':''}"><div class="msg"><a class="id" href="#${key(r.id)}">${num(r.id)}</a><b>${r.name}</b><div class="ln"><span class="dot"></span></div>${r.sub?`<small>${r.sub}</small>`:''}</div></li>`).join('');paint()};
+$('tabs').onclick=e=>{const t=e.target.closest('button');if(t){const i=+t.dataset.i;show(i);$('tabs').children[i].focus()}};
+$('play').onclick=()=>{if(timer)return stop();if(at>=S[s][2].length-1)at=-1;$('play').textContent='Pause';timer=setInterval(()=>step(1),1300);step(1)};
+$('next').onclick=()=>{stop();step(1)};$('back').onclick=()=>{stop();step(-1)};$('all').onclick=()=>{stop();at=-1;paint()};
+show(2);
+
+let f=-1;
+const cat=()=>{$('filt').innerHTML=['All',...G].map((g,i)=>`<button aria-pressed="${i-1==f}" data-i="${i-1}">${g}</button>`).join('');
+ $('cat').innerHTML=C.filter(r=>f<0||r[3]==f).map(r=>`<tr id="${key(r[0])}"><td data-l="Number"><b>${num(r[0])}</b></td><td data-l="Message"><b>${r[1]}</b></td><td data-l="Direction">${r[2]}</td><td data-l="What it does">${r[4]}${r[5]?' <span class="un">Not seen</span>':''}</td></tr>`).join('')};
+$('filt').onclick=e=>{const t=e.target.closest('button');if(t){f=+t.dataset.i;cat();$('filt').children[f+1].focus()}};
+$('rows').addEventListener('click',e=>{if(e.target.closest('a')&&f>=0){f=-1;cat()}});
+cat();
+
+const strip=(id,a)=>$(id).innerHTML=a.map(([g,t,x,k])=>`<div style="--g:${g}"${k?' class="k"':''}><b>${t}</b>${x}</div>`).join('');
+strip('s1',[[2,'13','transport header'],[1.3,'1','message number'],[1.3,'4','turn number'],[1.8,'4','last turn all agreed on'],[3,'60','this turn',1],[3,'60','the turn before'],[3,'60','two turns before']]);
+strip('s2',[[1,'15','player 1',1],[1,'15','player 2'],[1,'15','player 3'],[1,'15','player 4']]);
+strip('s3',[[2.4,'4','first argument'],[2.4,'4','second argument'],[1.7,'1','command, 0 for none',1],[1.2,'1','extra'],[2.2,'4','turn number'],[2,'1','check byte, every 32 turns']]);
+
+const isle=(x,y,r,t)=>{const p=k=>{let d='';for(let i=0;i<9;i++){const a=i/9*6.283,q=r*k*(1+.13*Math.sin(i*2.4+x));d+=(i?'L':'M')+(x+q*1.25*Math.cos(a)).toFixed(1)+' '+(y+q*.8*Math.sin(a)).toFixed(1)}return d+'Z'};
+ return `<path d="${p(1.22)}" fill="var(--deep)" stroke="var(--deep)" stroke-width="16" stroke-linejoin="round"/><path d="${p(1)}" fill="var(--land)" stroke="var(--land)" stroke-width="14" stroke-linejoin="round"/>`+[.86,.68].map(k=>`<path d="${p(k)}" fill="none" stroke="var(--brown)" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/>`).join('')+`<text x="${x}" y="${y}" dominant-baseline="middle">${t}</text>`};
+const ways=[['M205 85Q265 95 295 155','M270 185Q190 175 165 125'],['M500 95Q430 90 385 155','M405 185Q490 185 525 130'],['M300 335Q275 300 298 262','M360 262Q385 300 362 335']];
+$('map').innerHTML=ways.map(([u,d],i)=>`<path class="way up" d="${u}"/><path class="way" d="${d}"/><circle class="p" r="7" fill="var(--hot)" style="offset-path:path('${u}');animation-delay:${-i*.9}s"/>`+[0,1,2].map(k=>`<circle class="p" r="6" fill="var(--ink)" style="offset-path:path('${d}');animation-delay:${-k*.87}s"/>`).join('')).join('')+isle(335,208,68,'Host')+isle(125,75,50,'Player 2')+isle(540,75,50,'Player 3')+isle(330,375,46,'Player 4');
+
+const line=()=>{const v=$('time'),W=v.clientWidth,x=t=>24+t/288*(W-48),y=120;let o='';
+ const T=(a,q,t,e='middle',st='')=>`<text x="${a}" y="${q}" text-anchor="${e}" ${st}>${t}</text>`,hot='style="fill:var(--hot);font-weight:800"';
+ o+=`<rect x="${x(10)}" y="${y-13}" width="${x(224)-x(10)}" height="26" fill="var(--deep)"/><line x1="${x(0)}" x2="${x(288)}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="3"/>`;
+ for(let t=32;t<=288;t+=32)o+=`<circle cx="${x(t)}" cy="${y}" r="7" fill="${t==224?'var(--hot)':'var(--land)'}" stroke="${t==224?'var(--hot)':'var(--ink)'}" stroke-width="2.5"/>`+(t%64==32||t==224&&0?T(x(t),y+32,t):'');
+ for(const t of[10,256])o+=`<path d="M${x(t)} ${y}V${y+52}" stroke="var(--brown)" stroke-width="3"/><rect x="${x(t)-9}" y="${y+48}" width="18" height="18" fill="var(--brown)"/>`;
+ o+=T(Math.max(0,x(10)-10),y+86,'Checkpoint, turn 10','start')+T(W,y+86,'Next one, turn 256','end');
+ o+=`<path d="M${x(224)} ${y-14}C${x(224)} 30 ${x(10)} 30 ${x(10)} ${y-16}" fill="none" stroke="var(--hot)" stroke-width="3"/><path d="M${x(10)-7} ${y-24}h14l-7 13z" fill="var(--hot)"/>`+T(x(117),36,'Everyone goes back','middle',hot)+T(W,y-62,'Bytes differ,','end',hot)+T(W,y-44,'turn 224','end',hot);
+ v.innerHTML=o};
+const ro=new ResizeObserver(()=>{line();const w=$('map').clientWidth;$('map').style.setProperty('--f',Math.max(17,14*640/w)+'px')});ro.observe($('time'));ro.observe($('map'));
+}
+</script></body></html>
