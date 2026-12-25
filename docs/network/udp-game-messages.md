@@ -114,7 +114,7 @@ In memory (`0x89D18C`) the turn number moves to the front: `{turn, A, B, id, ext
 | 0x09 | SNAPSHOT_CHUNK | H->C | 0x199 | `+1` u32 byte offset, `+5` u32 chunk index, `+9` 400 bytes of the game state | copied into the state block at `0x89D178`; done when all 0x863 chunks are in |
 | 0x0A | SNAPSHOT_REQUEST | C->H | - | - | host serialises (`0x4434E0`) and streams the whole state block (0xD1964 = 858 468 bytes, 2147 chunks) as id 0x09 (`0x415750`) |
 | 0x0B | RESEND_TURN | C->H | 5 | `+1` u32 turn | host resends that bundle from its ring, else 0x0C |
-| 0x0C | NO_TURN / HURRY | H->C | 1 | - | sets `0x89C661` bit 0x20 (meaning not read; same bit as 0x0E) |
+| 0x0C | NO_TURN / HURRY | H->C | 1 | - | sets `0x89C661` bit 0x20 = leave the game at the next frame (`0x4A4CC1` -> `0x445430(1)`); same bit as 0x0E |
 | 0x0D | HOLD_AT | H->* | 5 | `+1` u32 turn | clients stall (`0x486C80(1)`), set `0x89C661` bit 0x40, remember the turn (`0x8956A6`) |
 | 0x0E | AT_HOLD | C->H | 1 | - | host marks the sender as arrived (`0x8956A2`); all arrived -> `0x89C661` bit 0x20 |
 | 0x0F | PING | any | 2 | `+1` u8 sequence | host answers 0x11 (latency table), a client answers 0x10 with the same sequence |

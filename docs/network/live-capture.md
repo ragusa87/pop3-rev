@@ -9,14 +9,15 @@ What two real instances say to each other, captured 2026-12-25 (build `3a5065c7â
 | command | does |
 |---|---|
 | `just mp` | containers `mp1` (host), `mp2` (joiner) and `sniffer`; creates each player's Wine prefix and game copy once (`~/.wine-pop3-mp1`, `-mp2`, reflinks), so the host install and its saves are not touched |
-| `just mp-lobby NAME` | (re)starts both games in one lobby, capture in `captures/NAME.pcap` (gitignored) |
+| `just mp-lobby NAME [PLAYERS]` | (re)starts 2 (default) to 4 games (`mp1` host, `mp2`-`mp4`) in one lobby, capture in `captures/NAME.pcap` (gitignored) |
 | `just mp-play NAME` | same, then Ready + Start: a running match about 25 s later |
 | `just mp-decode NAME` | one line per packet, turns uncompressed; `--summary` counts, `--hex N` |
 | `just stop` | stops every Populous container, the single-player rig included |
 
 VNC: `localhost:5901` and `:5902`. `scripts/mp/click.sh mp1 X Y`, `snap.sh mp1 out.png`; `netem.sh mp2 loss 20%`
 (or `delay 150ms`, `off`) degrades one player's outgoing packets; `desync.py` (as root in a player's container)
-flips bits of that game's random seed. The sniffer sits in the host's network namespace: the session is a star, so it
+flips bits of that game's random seed; `state.sh 4` prints every player's turn, seed, flags, alliances and tribes side by
+side; `freeze.sh mp1 14` stops a game for 14 s; `poke.py ADDRESS HEX` (as root) writes its memory. The sniffer sits in the host's network namespace: the session is a star, so it
 sees everything, but a packet dropped by `netem` on `mp1` never reaches it.
 
 **`/externip` is required** on the host with this DLL, even on a LAN: without it the session reply advertises
@@ -70,6 +71,20 @@ Cost for 2 players, idle: host 12 packets/s, 1.2 KB/s with IP/UDP headers; clien
 
 A game started by `/h` or `/j` closes when its player quits.
 
+## Three and four players
+
+- 4 players, two sides: tribes 0-3 in slot order, relation masks 3, 3, 12, 12. One client quit, then the host: the
+  "you are host" went to the first remaining player only, and the fourth followed it (turns went on, no gap).
+- The two left were allied both ways: both won at the next check.
+- P from a joiner: all paused on the same turn (net turn goes on, game turn stops); another joiner unpaused.
+- F9 from one joiner, F8 from another: all four reloaded that save, turn ~510 -> ~390.
+- Host leaves the lobby: next player gets host controls, ready 0.
+- Lobby slot gap (0, 2, 3): player table clicks go by slot, not by drawn row (`0x410730`), so the last player cannot get
+  ready; sides are read by tribe number from the slot table (`0x516EB0`), so they land on the wrong tribes.
+- Both of 2 players on one side: both won by turn 97 (first check at turn 32).
+- Client frozen 21 s: caught up in under 3 s, asking for a few turns (0x0B), no 0x0C. Host frozen 14 s: clients show the
+  connection dialog after 10 s, then resume. Host killed: both clients left the game 60 s later, no new host.
+
 ## Oddities worth knowing
 
 - **Uninitialised memory leaks**: unused bytes of fixed-size packets are sent as they are. The first system ack of every
@@ -81,5 +96,5 @@ A game started by `/h` or `/j` closes when its player quits.
 
 ## Not covered
 
-3-4 players, NAT, spectating a resync that fails repeatedly, messages 0x03, 0x04, 0x09, 0x0A, 0x0C, 0x12-0x14, 0x1A,
-0x1B, packet types 1, 2, 13, 14, 16, and the TCP result report.
+NAT, one of several clients dropped by silence in detail, spectating a resync that fails repeatedly, messages 0x03, 0x04, 0x09, 0x0A, 0x0C, 0x12-0x14, packet
+types 1, 2, 13, 14, 16, and the TCP result report.

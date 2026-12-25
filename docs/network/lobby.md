@@ -135,7 +135,15 @@ Leaves the session through `MLDPlay` (`0x4C38C6`), clears the lobby state and th
 to the menus. Otherwise, with the network service still selected (`0x5998D0` == 1), it restarts networking
 (`0x414130`, `0x413F90`), defaults the level to 1 when none, and switches to the caller page (`0x5D468C`).
 
+## When a player leaves (live, 3 players)
+
+- Host: the first other player becomes host with all its controls, ready 0; the lobby goes on.
+- A middle slot: stays empty until someone joins. The table is drawn without the gap, but `0x410730` compares the clicked
+  **row** with the player's **slot**: later players must click one row lower, and the last has no row to click.
+  The sides (`0x8956B7`) stay by slot while tribes are renumbered, so `0x516EB0` gives them to the wrong tribes.
+- Host only: a click on any row's Ready cell flips the host's own flag (`0x4107C0`, static).
+
 ## Open
 
-- Whether the options survive a game or a new session; what a client sees when the host leaves the lobby.
+- Whether the options survive a game or a new session.
 - The host resends the settings every 2 s anyway; `0x96EABF` is the number of players (`0x415FB0` counts it).
