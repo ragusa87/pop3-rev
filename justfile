@@ -8,7 +8,7 @@ mp:
 
 # Stop every Populous container (single-player rig, two-player rig, sniffer)
 stop:
-    {{mp}} stop
+    {{mp}} stop -t 3
 
 # Both games in one lobby, captured in captures/NAME.pcap
 mp-lobby name="mp": mp
