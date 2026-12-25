@@ -1,3 +1,14 @@
+x-mp: &mp
+  image: pop3-rev-pop3
+  profiles: ["mp"]
+  cap_add:
+    - SYS_PTRACE
+  # A fresh /tmp at every start: no stale X lock after a stop.
+  tmpfs:
+    - /tmp:exec,mode=1777
+  tty: true
+  stdin_open: true
+
 services:
   pop3:
     build:
@@ -20,3 +31,28 @@ services:
       - SYS_PTRACE
     tty: true
     stdin_open: true
+
+  # Two-player rig (just mp): each player has its own prefix and game copy (scripts/mp/init.sh), so the host's
+  # install and saves are never written. VNC on localhost only.
+  mp1:
+    <<: *mp
+    volumes:
+      - ~/.wine-pop3-mp1:/home/laurent/.wine
+      - .:/work
+    ports:
+      - "127.0.0.1:5901:5900"
+  mp2:
+    <<: *mp
+    volumes:
+      - ~/.wine-pop3-mp2:/home/laurent/.wine
+      - .:/work
+    ports:
+      - "127.0.0.1:5902:5900"
+  # In the hosting player's network namespace: the session is a star, so it sees every packet.
+  sniffer:
+    build: ./docker/sniffer
+    profiles: ["mp"]
+    network_mode: "service:mp1"
+    volumes:
+      - ./captures:/captures
+    command: ["-i", "any", "-U", "-w", "/captures/${CAPTURE:-mp}.pcap", "port 7575"]
