@@ -68,7 +68,8 @@ are the game's spell and building object types, so `0x89BC2A` = spells allowed, 
   value; the host also flips its own entry directly. The host stores a client's value and rebroadcasts all four as
   0x18.
 - **Per-player choice** (`0x8956B7[slot]`, 0..2): clicking column 1 of your own row (`0x410755`) cycles it, sends
-  **0x17**; host stores and rebroadcasts as 0x19. It is the team ("Camp"): 1 neutral (the default), 2 evil, 0 good (inferred).
+  **0x17**; host stores and rebroadcasts as 0x19. It is the team ("Camp"): 1 neutral (the default), 2 evil, 0 good (inferred). At the start of
+  the game players with the same side are allied, neutral ones with nobody (`0x516EB0`).
 - **Level missing**: a client whose selected level is not loadable (`0x486840` != 1) sends **0x1A** to the host
   every 500 ms (`0x457EF0`); the host sets that player's ready state to **2**. Selecting another level resets
   every 2 back to 0 (`0x40F79A`). So ready is 0 = not ready, 1 = ready, 2 = cannot load the level (2 inferred
@@ -106,7 +107,6 @@ to the menus. Otherwise, with the network service still selected (`0x5998D0` == 
 
 ## Open
 
-- What the team choice and "forge world" change in the game.
 - The panel opened by buttons 7/8; the player table's columns other than 1 and 3.
 - Whether clients' setting controls are disabled; `0x486840` exactly ("level present and loadable" inferred).
 - The host resends the settings every 2 s anyway; `0x96EABF` is the number of players (`0x415FB0` counts it).
