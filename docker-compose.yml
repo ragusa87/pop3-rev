@@ -48,6 +48,20 @@ services:
       - .:/work
     ports:
       - "127.0.0.1:5902:5900"
+  mp3:
+    <<: *mp
+    volumes:
+      - ~/.wine-pop3-mp3:/home/laurent/.wine
+      - .:/work
+    ports:
+      - "127.0.0.1:5903:5900"
+  mp4:
+    <<: *mp
+    volumes:
+      - ~/.wine-pop3-mp4:/home/laurent/.wine
+      - .:/work
+    ports:
+      - "127.0.0.1:5904:5900"
   # In the hosting player's network namespace: the session is a star, so it sees every packet.
   sniffer:
     build: ./docker/sniffer

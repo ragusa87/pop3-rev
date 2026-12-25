@@ -1,8 +1,9 @@
 #!/bin/bash
-# Create the two players' Wine prefixes as reflink copies of the container prefix, each with its own game folder.
+# Create the players' Wine prefixes (2 by default, up to 4) as reflink copies of the container prefix, each with its own game folder.
+# Usage: init.sh [PLAYERS]
 set -euo pipefail
 GAME="drive_c/Program Files (x86)/Bullfrog"
-for n in 1 2; do
+for n in $(seq "${1:-2}"); do
 	DST="$HOME/.wine-pop3-mp$n"
 	[ -e "$DST" ] && continue
 	cp -a --reflink=auto "$HOME/.wine-pop3" "$DST"
