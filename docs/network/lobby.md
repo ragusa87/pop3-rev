@@ -25,8 +25,8 @@ open-populous); the names in "Role" are ours.
 | # | type | text | callbacks | Role |
 |---|---|---|---|---|
 | 4 | 7 table | - | free rows `0x410440`, click `0x410730` | **player table**: one row per player; columns below |
-| 6 | 6 list | - | `0x40F680` (refresh), select `0x40F6C0` | **level list** (20 rows shown) |
-| 7, 8 | 5 button | 442, 227 | `0x40FA00` | open / close a panel (flips its visibility bit 0x80; panel content not read) |
+| 6 | 6 list | - | `0x40F680` (refresh), select `0x40F6C0` | **level list** (box 20 x 9 tiles, 7 rows shown) |
+| 7, 8 | 5 button | 442, 227 | `0x40FA00` | **Level List** / OK: open / close the level list (flips bit 0x80 of the page's hook record); host only |
 | 11, 12 | 5 button | 441, 227 | `0x40FA10` | open / close the **restrictions** panel (bit 0x100); opening refills the list, closing sends the settings (0x08) |
 | 13 | 5 button | 444 | `0x4101F0` | **reset restrictions** to the level's own: reads the level header (`0x486910`) into the masks, sends 0x08 |
 | 15 | 6 list | - | init `0x40F4F0` | **chat log** (8 rows of 0x214 bytes; clears `0x894E2A` and `0x894EAA`) |
@@ -36,12 +36,15 @@ open-populous); the names in "Role" are ours.
 | 19 | 11 toggle | 379 | get `0x40FC60`, set `0x40FC80` | flag 0x01 of `0x89BC61` = **fog of war** |
 | 20 | 10 cycle | 388 | get `0x40FD10`, set `0x40FD60` | **shaman** lives, 4 values: flag 0x20 of `0x89BC61` with `0x89BC60` = 1, 4 or 10; or off = unlimited |
 | 21 | 11 toggle | 446 | get `0x40FCB0`, set `0x40FCD0` | flag 0x40 of `0x89BC61` = **force 640x480** (setting it also copies `0x89D15E` to `0x749CF0`, refreshes via `0x4C4F40`) |
-| 22 | 10 cycle | 435 | get `0x40FDD0` (always 0), set `0x40FDE0` (empty) | shown, does nothing in this build |
+| 22 | 10 cycle | 435 | get `0x40FDD0` (always 0), set `0x40FDE0` (empty) | Start Mana (off, 25, 50, 75%): **never shown** (the frame hook hides every widget and never brings this one back) |
 | 23 | 11 toggle | 440 | get `0x40FDF0`, set `0x40FE10` | flag 0x80 of `0x89BC61` = **forge world** |
+| 1, 2, 3 | label / text | 479, 481 | `0x40FA50` | status while creating / connecting; connection state text (`0x8956DF`) |
+| 5 | 3 text | - | `0x40FA90` | name of the chosen level |
+| 10 | 3 text | - | `0x40D7C0` | this machine's address, on the TCP/IP services only |
 | 24 | 5 button | 328 | `0x4C3970` (the page's back handler) | **Back**: leave the session |
 | 25 | 5 button | 318 | `0x40F7C0` | **Start** (host only) |
 
-Labels, positions and frames (types 1-3) not listed. `docs/frontend-navigation.md` has the page's layout.
+Labels 9 and 14 (titles of the two panels) not listed. `docs/frontend-navigation.md` has the page's layout.
 The option names above were matched live (2026-12-25) by clicking each control and reading the 0x08 it sent; an
 earlier reading had fog of war on flag 0x40.
 
@@ -49,20 +52,40 @@ Cycle 18 is locked when the selected level's header has flag 0x10 (byte `+0x62` 
 such a level sets `0x749D08` bit 0x1, the cycle reads as off, and trying to change it sends a fixed text through
 `MLDPlay` (`0x40FC19`) instead.
 
+### What is shown (`0x40EC80`, every frame)
+
+It hides all widgets, then shows some by state; bits of the hook record `0x5D7358`:
+
+| state | shown |
+|---|---|
+| 0x10 creating (host), 0x20 connecting | status text, Back |
+| restrictions panel, 0x100 | 4, 14, 17, 12, and on the host 13 (Reset); no chat, no Back |
+| level list, 0x80, host | 4, 9, 6, 8, chat |
+| main | 4, 5, 11, 18-21, 23, 24, chat; on the host 7, and 25 (Start) when a level is chosen |
+
+On a client, widgets 17-21 and 23 get flag 0x10 (disabled): clicks on them did nothing live.
+
+### Level list (`0x4C3990`, `0x4C3A00`)
+
+`0x4C3990` reads the headers of levels 1-253 once (player count = header byte 88). `0x4C3A00` keeps those numbered 80
+and up whose count equals the players connected (`0x96EABF`), selects the first one and loads its masks: run again by
+the player table's fill (`0x410490`) each time the count changes. No match: level -1, no Start. Release: 5 levels
+each for 2, 3 and 4 players.
+
 ### Restrictions
 
 `0x89BC2A` (u32) and `0x89BC2E` (u32) are two availability bit masks. Each row of the restrictions list has a
 kind and a bit number (`0x40FF50`): kind 11 rows flip a bit of `0x89BC2A`, kind 2 rows a bit of `0x89BC2E`. 11 and 2
-are the game's spell and building object types, so `0x89BC2A` = spells allowed, `0x89BC2E` = buildings allowed
-(inferred from the type codes). Selecting a level or Reset loads both from the level's header; every click sends
+are the game's spell and building object types, so `0x89BC2A` = spells allowed, `0x89BC2E` = buildings allowed. 25 rows:
+17 spells (bits 2, 17, 19, 9, 5, 6, 12, 3, 7, 4, 11, 15, 14, 10, 8, 13, 16), then 8 buildings (1, 4, 7, 5, 6, 8, 13, 15). Selecting a level or Reset loads both from the level's header; every click sends
 0x08.
 
 ## Who changes what
 
 - **Settings** (level, both masks, `0x89BC61` flags, `0x89BC60`): every setter writes the globals and calls
   `0x416440`, which broadcasts **0x08 LOBBY_SETTINGS** (0x55 bytes) to everyone. Clients apply a received 0x08
-  only while on this page. Whether a client's controls are greyed out was not read; a client that changed one
-  would broadcast its own 0x08 (as far as read, nothing on the receiving side checks the sender is the host).
+  only while on this page. A client's controls are disabled; as far as read, nothing on the receiving side checks
+  that the sender is the host.
 - **Ready** (`0x8956BB[slot]`): clicking the ready column of **your own** row (column 3, `0x41078D`) needs the
   selected level to be loadable here (`0x486840(level)` = 1), then sends **0x16** to the host with the toggled
   value; the host also flips its own entry directly. The host stores a client's value and rebroadcasts all four as
@@ -83,9 +106,10 @@ are the game's spell and building object types, so `0x89BC2A` = spells allowed, 
 
 Does nothing unless `0x89569D` (host). Then:
 
-1. For every slot in use: if its ready state is not 1, the host sends **0x1B PLAYER_NOTICE** with that slot
+1. The first slot in use whose ready state is not 1: the host sends **0x1B PLAYER_NOTICE** with that slot
    (straight through `MLDPlay`, broadcast) and adds the same line to its own chat log (fixed text `0x973040` with
-   the player's name). Start stops there.
+   a player's name). Start stops there. Live: the host's own line shows the **host's** name (it uses the local slot),
+   the clients' line the right one.
 2. All ready: clears `0x89C665` bit 0x80000 and `0x895DA8` bit 0x8, sets the lobby state `0x894CF9` = 5, builds the
    replay file name (`0x4FFFE0`, `0x5999E0`/`0x5999EC`). Message id: 0x12 START_RECORD when recording
    (`0x89C66B` bit 0x40, opens the file), 0x13 START_PLAYBACK when playing back (bit 0x80), else **0x06
@@ -107,6 +131,5 @@ to the menus. Otherwise, with the network service still selected (`0x5998D0` == 
 
 ## Open
 
-- The panel opened by buttons 7/8; the player table's columns other than 1 and 3.
-- Whether clients' setting controls are disabled; `0x486840` exactly ("level present and loadable" inferred).
+- Whether the options survive a game or a new session; what a client sees when the host leaves the lobby.
 - The host resends the settings every 2 s anyway; `0x96EABF` is the number of players (`0x415FB0` counts it).
