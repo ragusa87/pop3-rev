@@ -67,6 +67,7 @@ Add `/d<server:port>` to have the result reported to a Matchmaker server at the 
 
 ## Open
 
+- **`/externip` is not optional for a host with this DLL**: [live-capture.md](live-capture.md) "The rig".
 - `/l` meaning; whether the joiner waits or retries when the host is not up yet (the join request repeats every
   500 ms for 15 s, [udp-transport.md](udp-transport.md)).
 - The DirectPlay lobby path in detail.

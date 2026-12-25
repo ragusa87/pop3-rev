@@ -32,19 +32,18 @@ open-populous); the names in "Role" are ours.
 | 15 | 6 list | - | init `0x40F4F0` | **chat log** (8 rows of 0x214 bytes; clears `0x894E2A` and `0x894EAA`) |
 | 16 | 9 entry | - | `0x40F560` (empty) | **chat input**, buffer `0x894E2A`, 63 characters |
 | 17 | 7 table | - | fill `0x410250`, click `0x410340` | **restrictions list**: 25 rows (`0x40FE40` gives each row's text), one per spell or building |
-| 18 | 10 cycle | 377 | get `0x40FB40`, set `0x40FBB0` | 5 values: off, or one of flags 0x02 / 0x08 / 0x04 / 0x10 of `0x89BC61` (exclusive) |
-| 19 | 11 toggle | 379 | get `0x40FC60`, set `0x40FC80` | flag 0x01 of `0x89BC61` |
-| 20 | 10 cycle | 388 | get `0x40FD10`, set `0x40FD60` | 4 values: flag 0x20 of `0x89BC61` with `0x89BC60` = 1, 4 or 10; or off |
-| 21 | 11 toggle | 446 | get `0x40FCB0`, set `0x40FCD0` | flag 0x40 of `0x89BC61` = **fog of war** (setting it also copies `0x89D15E` to `0x749CF0`, refreshes via `0x4C4F40`) |
+| 18 | 10 cycle | 377 | get `0x40FB40`, set `0x40FBB0` | **special spells**, 5 values: off, or one of flags 0x02 Teleport / 0x08 Armageddon / 0x04 Bloodlust / 0x10 random of `0x89BC61` (exclusive) |
+| 19 | 11 toggle | 379 | get `0x40FC60`, set `0x40FC80` | flag 0x01 of `0x89BC61` = **fog of war** |
+| 20 | 10 cycle | 388 | get `0x40FD10`, set `0x40FD60` | **shaman** lives, 4 values: flag 0x20 of `0x89BC61` with `0x89BC60` = 1, 4 or 10; or off = unlimited |
+| 21 | 11 toggle | 446 | get `0x40FCB0`, set `0x40FCD0` | flag 0x40 of `0x89BC61` = **force 640x480** (setting it also copies `0x89D15E` to `0x749CF0`, refreshes via `0x4C4F40`) |
 | 22 | 10 cycle | 435 | get `0x40FDD0` (always 0), set `0x40FDE0` (empty) | shown, does nothing in this build |
-| 23 | 11 toggle | 440 | get `0x40FDF0`, set `0x40FE10` | flag 0x80 of `0x89BC61` |
+| 23 | 11 toggle | 440 | get `0x40FDF0`, set `0x40FE10` | flag 0x80 of `0x89BC61` = **forge world** |
 | 24 | 5 button | 328 | `0x4C3970` (the page's back handler) | **Back**: leave the session |
 | 25 | 5 button | 318 | `0x40F7C0` | **Start** (host only) |
 
-Labels, positions and frames (types 1-3) not listed. `docs/frontend-navigation.md` names the page's controls as
-Fog of War / Force 640x480 / Forge World toggles and Guest Spells / Shaman / Start Mana cycles: matching each of
-19/23 and 18/20/22 to one of those names needs the text file and was not done here (21 = fog of war is certain
-from the code).
+Labels, positions and frames (types 1-3) not listed. `docs/frontend-navigation.md` has the page's layout.
+The option names above were matched live (2026-12-25) by clicking each control and reading the 0x08 it sent; an
+earlier reading had fog of war on flag 0x40.
 
 Cycle 18 is locked when the selected level's header has flag 0x10 (byte `+0x62` of the header buffer): selecting
 such a level sets `0x749D08` bit 0x1, the cycle reads as off, and trying to change it sends a fixed text through
@@ -69,7 +68,7 @@ are the game's spell and building object types, so `0x89BC2A` = spells allowed, 
   value; the host also flips its own entry directly. The host stores a client's value and rebroadcasts all four as
   0x18.
 - **Per-player choice** (`0x8956B7[slot]`, 0..2): clicking column 1 of your own row (`0x410755`) cycles it, sends
-  **0x17**; host stores and rebroadcasts as 0x19. Meaning not read.
+  **0x17**; host stores and rebroadcasts as 0x19. It is the team ("Camp"): 1 neutral (the default), 2 evil, 0 good (inferred).
 - **Level missing**: a client whose selected level is not loadable (`0x486840` != 1) sends **0x1A** to the host
   every 500 ms (`0x457EF0`); the host sets that player's ready state to **2**. Selecting another level resets
   every 2 back to 0 (`0x40F79A`). So ready is 0 = not ready, 1 = ready, 2 = cannot load the level (2 inferred
@@ -107,8 +106,7 @@ to the menus. Otherwise, with the network service still selected (`0x5998D0` == 
 
 ## Open
 
-- Which texts 377, 379, 388, 435, 440 are (the name of each cycle and toggle), what flags 0x01/0x02/0x04/0x08/
-  0x10/0x80 of `0x89BC61` and the value `0x89BC60` do in the game.
+- What the team choice and "forge world" change in the game.
 - The panel opened by buttons 7/8; the player table's columns other than 1 and 3.
 - Whether clients' setting controls are disabled; `0x486840` exactly ("level present and loadable" inferred).
-- What `0x96EABF` is (its change makes the host resend the settings).
+- The host resends the settings every 2 s anyway; `0x96EABF` is the number of players (`0x415FB0` counts it).

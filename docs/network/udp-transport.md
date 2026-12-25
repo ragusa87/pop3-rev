@@ -71,7 +71,7 @@ Player record, 0x4F bytes: name (16 UTF-16), `+0x20` id, `+0x2C`/`+0x30` guarant
 
 Session descriptor (0xA4, in type 6): `+0x04` session GUID, `+0x14` app GUID, `+0x24` max, `+0x28` players, `+0x3C`
 flags (0x10 closed, 0x200 password, 0x4 host migration allowed), `+0x40..` four user dwords, `+0x50` host
-address, `+0x64` session name (32 UTF-16). The password stays on the host.
+address (port big-endian, 4 other bytes, IPv4 at `+0x56`), `+0x64` session name (32 UTF-16). The password stays on the host.
 
 ### Behaviour
 
@@ -110,7 +110,8 @@ address, `+0x64` session name (32 UTF-16). The password stays on the host.
 - Clients send everything to the host and the host relays (star), so a client only needs outbound UDP; the
   **host** must receive unsolicited UDP on 7575 (port forward or open NAT). Inferred from the topology, not tested.
 - The address a host advertises (session descriptor `+0x50`) is its own view of itself: behind NAT a private
-  address. The patched `/externip` / `/boundip` code ([cmdline.md](cmdline.md)) puts the public address there.
+  address. The patched `/externip` / `/boundip` code ([cmdline.md](cmdline.md)) puts the public address there. Without either switch the patched DLL
+  sends 0.0.0.0 and nobody can join, not even on a LAN (tested 2026-12-25).
 
 ## Open
 

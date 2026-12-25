@@ -2,7 +2,8 @@
 
 How *Populous: The Beginning* (v1.03, `D3DPOPTB.EXE` build `3a5065c7…`) plays over a network, and what a
 matchmaking service has to do to start a game now that the original servers are gone. Static reading of the exe and
-of the two DLLs of the user's install (2026-12-18); no live capture yet.
+of the two DLLs of the user's install (2026-12-18), checked by a live capture of two games
+(2026-12-25, [live-capture.md](live-capture.md)).
 
 ## TCP and UDP: the split
 
@@ -25,7 +26,7 @@ The game itself never opens a TCP connection for play. The DirectPlay, IPX, mode
 3. **In-game lobby** ([lobby.md](lobby.md)): the game skips its intro and menus and opens the multiplayer lobby page
    (page 8): level, restrictions and options (set by the host), ready flags, chat. The host presses Start.
 4. **Game** ([udp-game-messages.md](udp-game-messages.md)): host-relayed lockstep, one 15-byte command per player
-   per turn, over unreliable UDP datagrams.
+   per turn, over unreliable UDP datagrams; the host never waits for a client.
 5. **Result** ([tcp-matchmaker.md](tcp-matchmaker.md)): at the end the game hands a short text to `WEANETR.DLL`,
    which sends it to the Matchmaker server over TCP (only when a `/d` address was given). Then back to the lobby page.
 
@@ -43,6 +44,8 @@ Started without a lobby, the same session is made by hand on the Multiplayer pag
 - [cmdline.md](cmdline.md): the multiplayer command line (`/h`, `/j`, `/n`, `/g`, `/l`, `/d`, `/externip`,
   `/boundip`).
 - [lobby.md](lobby.md): the in-game lobby page: controls, who may change what, ready flags, the Start sequence.
+- [live-capture.md](live-capture.md): the two-player Docker rig (`just mp`) and what the capture showed: turn timing,
+  packet loss, desync recovery, leaving.
 - [matchmaker-irc.md](matchmaker-irc.md): the external IRC matchmaker (community tool), what it does as reported,
   and what the game requires of it (host election, port 7575, NAT).
 
@@ -57,6 +60,5 @@ based at 0x10000000) and are catalogued in `docs/network_dll_functions.csv` (col
 
 ## Open (all files)
 
-- No live capture: two instances under Wine with a logging `weanetr.dll` shim would confirm the packet and
-  message tables.
+- What the capture did not cover: [live-capture.md](live-capture.md) "Not covered".
 - See each file's "Open" list.

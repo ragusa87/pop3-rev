@@ -132,7 +132,8 @@ Agents working from this repo analyse the original game and document it. They ne
   exe's 27 message ids, host-relayed lockstep, 15-byte command record). TCP: `tcp-matchmaker.md` (`MSAPI.DLL`
   Matchmaker Service client, result reporting, the exe's matchmaker hooks). `cmdline.md` (lobby launch switches
   `/h`, `/j`, `/n`, `/d`, `/externip`...), `lobby.md` (the in-game lobby page 8), `matchmaker-irc.md` (the external
-  IRC matchmaker, reported behaviour vs what the game requires).
+  IRC matchmaker, reported behaviour vs what the game requires), `live-capture.md` (the two-player Docker rig,
+  `just mp-play`, and what a real session showed on the wire).
 - `docs/network_dll_functions.csv`: address catalog of `WEANETR.DLL` and `MSAPI.DLL` (both based at 0x10000000;
   the `dll` column says which), same `status` vocabulary as `functions.tsv`; never mix these addresses into it.
 - `docs/weanetr-dll.md`: import catalog for `weanetr.dll`, the exe's external multiplayer-networking library

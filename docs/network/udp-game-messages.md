@@ -1,7 +1,7 @@
 # UDP: the game messages (`D3DPOPTB.EXE`)
 
 What `D3DPOPTB.EXE` itself puts on the wire, in the in-game lobby and in the game. Static reading only (build
-`3a5065c7…`, the v1.03 zip; no live capture yet). Everything here is the **payload** the game hands to
+`3a5065c7…`, the v1.03 zip; checked live 2026-12-25, [live-capture.md](live-capture.md)). Everything here is the **payload** the game hands to
 `MLDPlay::SendData` and gets back in its receive callback. The transport below it, `WEANETR.DLL` (UDP port 7575,
 13-byte `0xBF` header, host-relayed), is in [udp-transport.md](udp-transport.md). Every game message goes out as
 that transport's type-3 datagram: UDP, unreliable, so the redundancy below is the game's. The lobby page that
@@ -43,7 +43,9 @@ the host's own is set and `0x486C80(0)` releases the turn stall.
 ## Game message framing
 
 - Byte 0 = message id (1..27). Bit 0x80 set = the rest is compressed: the receiver decompresses bytes 1.. with
-  `0x527820` into a fixed buffer (`0x5FCA08`) and clears the bit.
+  `0x527820` into a fixed buffer (`0x5FCA08`) and clears the bit. The compressed part is a 28-byte header (`BILZ`,
+  u32 uncompressed size, u32 compressed size header included, u32 15, u32 9, 8 zero bytes), then a zlib stream. The
+  game sends one byte too few: the last checksum byte is always missing.
 - The sender (`0x4160D0`, `fn(dest, buf, len, flags, out)`) tries compression (`0x527700`) only for ids 1, 2, 4
   and 5 (id 3 and ids above 5 always go raw), and only keeps it when it returned a size > 0.
 - `dest`: a player number, `0xFFFFFFFF` = everyone, `0xFFFFFFFE` = the host (clients use it for everything they
@@ -58,19 +60,22 @@ returning 0x1000).
 1. Each turn (`0x43E480`, turn counter `0x89D184`, multiplayer when `0x89C661` bit 0x8), the local player pops one
    command from their own ring (`0x8979D3`, 100 entries) into their slot of the active table (`0x89D18C`, 4 slots
    x 15 bytes). Every 32nd turn (`turn & 0x1F == 0`) the slot's last byte carries a sync value (`0x89D178`), else 0.
-2. **Client**: sends id 2 (its command) to the host, then waits until the host's bundle for that turn arrives
+2. **Client**: sends id 2 (its command) to the host only when it has a command or a sync byte (`0x414810`; idle:
+   once every 32 turns), then waits until the host's bundle for that turn arrives
    (`0x414A20`); only then the turn advances.
 3. **Host**: collects the clients' id 2 messages per player in turn order (`0x414490`), fills a player silent for
    60 s (`0xEA60` ms) with command 0x1C / argument 4 (drop), builds the turn (`0x4142C0`) and broadcasts the
-   bundle (`0x4143C0`, id 1), which carries this turn **and the two before it**: a lost bundle is covered by the
-   next two. Sent bundles are kept in a 200-entry ring (`0x5FCE18`) for resends.
+   bundle (`0x4143C0`, id 1), without waiting for anyone. It carries this turn **and the two before it**, but an
+   up-to-date client (empty pending list) only stores the newest (`0x4148A0`): a lost bundle is repaired only when
+   both bundles after it arrive. Sent bundles are kept in a 200-entry ring (`0x5FCE18`) for resends.
 4. Laggards: the host sends id 0x0C to any player it has not heard from for this turn, at most every 100 ms,
    and substitutes a placeholder command for them (`0x415660`).
 5. Missing turn: a client that holds turns more than 3 ahead of the one it needs sends id 0x0B (resend turn N)
    to the host, at most once per `1000 / turns-per-second` ms (byte `0x89D161`); the host answers with the stored
-   bundle, or id 0x0C when it is no longer in the ring.
-6. Sync check: a received record with a non-zero sync byte goes through `0x414BF0` (not read: compare with the
-   local value; a mismatch presumably starts the resync, ids 10/9).
+   bundle of turn N+2 (which holds N), or id 0x0C when it is no longer in the ring.
+6. Sync check: a received record with a non-zero sync byte is stored by `0x414BF0` in a list by turn; `0x414F20` compares the players once per turn.
+   All equal: the host records the turn as agreed. Different: everyone reloads the last agreed checkpoint
+   ([live-capture.md](live-capture.md) "Sync check and recovery"). The value is the low byte of the random seed.
 
 Turn rate: `0x89D161` turns per second (5-20; the spinner is hidden in this build).
 
@@ -98,7 +103,7 @@ In memory (`0x89D18C`) the turn number moves to the front: `{turn, A, B, id, ext
 
 | id | name (ours) | dir | size | payload after the id byte | receiver |
 |---|---|---|---|---|---|
-| 0x01 | TURN_BUNDLE | H->* | 0xBD | `+1` u32 turn T, `+5` u32 (stored at `0x6841F8`, role not read), `+9` 3 blocks of 60 bytes (turn T, T-1, T-2), each 4 players x 15-byte command | inserts the missing turns into the pending list (`0x4148A0`) |
+| 0x01 | TURN_BUNDLE | H->* | 0xBD | `+1` u32 turn T, `+5` u32 last turn whose sync bytes all agreed (`0x6841F8`), `+9` 3 blocks of 60 bytes (turn T, T-1, T-2), each 4 players x 15-byte command | inserts the missing turns into the pending list (`0x4148A0`) |
 | 0x02 | PLAYER_CMD | C->H | 0x15 | `+1` u8 player, `+2` u32 turn, `+6` 15-byte command | host queues it per player by turn (`0x414490`) |
 | 0x03 | EMPTY_BUNDLE | H->* | - | `+1` u32 turn; all commands empty | as 0x01 with no commands |
 | 0x04 | SPARSE_BUNDLE | H->* | - | `+1` u32 turn, `+9` u8 player, `+10` u8 mask of the 3 turn blocks present, then one 15-byte command per set bit | expanded to a full bundle, then as 0x01 |
@@ -128,7 +133,7 @@ In memory (`0x89D18C`) the turn number moves to the front: `{turn, A, B, id, ext
 
 The two per-player lobby byte tables (one byte per player, set by 0x16/0x17, carried in 0x06/0x08):
 `0x8956BB` is the **ready** state (0 no, 1 yes, 2 see [lobby.md](lobby.md)), `0x8956B7` a per-player choice
-cycling 0-2 (meaning not read). Both read from the lobby page's handlers ([lobby.md](lobby.md)).
+cycling 0-2: the team ("Camp"; 1 neutral, 2 evil, so 0 good). Both read from the lobby page's handlers ([lobby.md](lobby.md)).
 
 ## Other network bits
 
@@ -138,6 +143,5 @@ cycling 0-2 (meaning not read). Both read from the lobby page's handlers ([lobby
 
 ## Open
 
-- `0x414BF0` (sync byte check), `0x4142C0` (bundle build, choice between ids 1/3/4), `0x486C80` (turn stall),
-  the `+5` u32 of id 0x01, events 12/14: not read.
-- What the per-player choice `0x8956B7` (0-2) means.
+- Who sends ids 0x03 and 0x04 (`0x4142C0` always builds 0x01, the only one captured); when the snapshot (0x0A) is
+  requested; events 12/14.
