@@ -46,6 +46,8 @@ Started without a lobby, the same session is made by hand on the Multiplayer pag
 - [lobby.md](lobby.md): the in-game lobby page: controls, who may change what, ready flags, the Start sequence.
 - [live-capture.md](live-capture.md): the two-player Docker rig (`just mp`) and what the capture showed: turn timing,
   packet loss, desync recovery, leaving.
+- [compatibility.md](compatibility.md): could another program play with the original: the protocol yes, a shared match
+  only with an exact copy of the simulation.
 - [network-play.html](network-play.html): interactive diagrams of the above (open in a browser): conversations step by
   step, bundle layout, checkpoint timeline, message list. A summary: the `.md` files are the reference.
 - [matchmaker-irc.md](matchmaker-irc.md): the external IRC matchmaker (community tool), what it does as reported,
