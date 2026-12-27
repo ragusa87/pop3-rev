@@ -145,6 +145,7 @@ Agents working from this repo analyse the original game and document it. They ne
 - `docs/camera.md`: working log for the camera/flyby investigation (raw addresses, candidate tribe_struct
   fields, confidence levels, dead ends, tools) - the fuller record behind what's written into `open-populous`
   `docs/specs/rev/camera.md` "Camera flyby state (tribe_struct)".
+- `docs/lighting.md`: gamma setting and ramp, model face shading (sun side, depth darkening, measured), sky layers.
 - `docs/trace-backlog.md`: queued tracing targets for a future session, one topic at a time (currently Angel of
   Death and native-AI/AI-scripting follow-ups) - each item names the concrete exe lead to chase, found by reading
   what `open-populous`'s own TODO.md/specs left open after building on a prior session's findings here. Check
