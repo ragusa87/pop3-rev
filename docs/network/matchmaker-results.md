@@ -26,7 +26,8 @@ process handle with full access:
 
 plus `/allres`, `/frameratemouse` by option. **Every address is the local machine**, for joiners too: the game only
 talks to its own matchmaker, which must carry the packets between the players (inferred from the arguments and the
-"relay" names; its own wire format was not read). `popmm.dll` (`poptb_exe`) also patches the running process.
+"relay" names; its own wire format was not read). The process is created suspended,
+patched in memory by `popmm.dll`, then resumed: [popmm-patches.md](popmm-patches.md).
 
 ## What it reads (MM read helper 0xA17FF4, address table 0xAFE820)
 
@@ -105,5 +106,4 @@ model, sent when the level-end check decides, not at exit.
 ## Open
 
 - The relay between the matchmakers, and what stops it with a flag (status 5).
-- What each `popmm.dll` patch changes.
 - The server side: rating formula, handling of disagreeing or missing reports.

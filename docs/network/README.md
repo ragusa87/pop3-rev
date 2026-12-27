@@ -54,6 +54,8 @@ Started without a lobby, the same session is made by hand on the Multiplayer pag
   and what the game requires of it (host election, port 7575, NAT).
 - [matchmaker-results.md](matchmaker-results.md): how that matchmaker knows who won, to rank players: it reads the
   game's memory (win/lose bits), then posts the result to its web server.
+- [popmm-patches.md](popmm-patches.md): every change that matchmaker makes to the game in memory at launch (cheats off,
+  chat during a pause, frame rate, resolution, anti-cheat).
 
 Addresses: plain ones are in `D3DPOPTB.EXE` (catalogued in `docs/functions.tsv`); DLL addresses say which DLL (both
 based at 0x10000000) and are catalogued in `docs/network_dll_functions.csv` (columns `dll`, `address`, `name`,
