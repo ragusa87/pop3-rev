@@ -23,6 +23,19 @@ matchmaker 2.3.3.0 (see [network/matchmaker-results.md](network/matchmaker-resul
 A difference between 1.5 and 1.03 can therefore come from the alpha branch as well as from a deliberate change:
 1.5 is not evidence of what 1.03 does.
 
+## Clean-room warning: 1.5 is off-limits for implementation
+
+1.5 appears to be built from Bullfrog's own source: the site calls it a branch of the alpha code, the exe carries the
+debug path of a source build, and its internal names look like the studio's. That is an inference. How the authors
+got the code, and whether they had permission, is not known: nothing read here says.
+
+- Do not disassemble 1.5 to learn how the game works, and do not use it to settle a question about 1.03.
+- Do not copy its internal names, constants or script API into the catalogs, the specs or `open-populous`. Those
+  below only record what this version is.
+- What a player sees, as the site describes it, may be referred to.
+- Multiverse patches the original exe and does not appear to depend on that source. Its DLL is still its authors'
+  work: take leads from their notes, then confirm them in the 1.03 exe.
+
 ## 1.5: what is new for the player [site]
 
 - **Eight tribes**: cyan, pink (magenta), black and orange join blue, red, yellow and green. Up to eight players.

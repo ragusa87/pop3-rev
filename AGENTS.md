@@ -136,6 +136,7 @@ Agents working from this repo analyse the original game and document it. They ne
   `just mp-play`, and what a real session showed on the wire).
 - `docs/thebeginning.uk.md`: the community versions (1.5 Enhanced Edition, Multiverse Launcher), what is new and how
   they work. **Not the original game**: keep every 1.5/Multiverse finding in that file, never in the catalogs or specs.
+  1.5 appears to be built from Bullfrog's source, with unknown permission: see "Clean-room boundary".
 - `docs/network_dll_functions.csv`: address catalog of `WEANETR.DLL` and `MSAPI.DLL` (both based at 0x10000000;
   the `dll` column says which), same `status` vocabulary as `functions.tsv`; never mix these addresses into it.
 - `docs/weanetr-dll.md`: import catalog for `weanetr.dll`, the exe's external multiplayer-networking library
@@ -189,6 +190,12 @@ function catalog (`pop3-rev/docs/functions.tsv`), the state catalogs
 (`person_states.tsv`/`effect_states.csv`/`controller_states.csv`), the sound catalog
 (`sound.tsv`), the command catalog (`commands.tsv`, all via the `exe-function-map` skill) and the implementable spec
 (`rev/README.md`, via the `original-game-spec` skill) alike.
+
+**The community version 1.5 (`pop3.exe`) is off-limits for implementation.** It appears to be built from Bullfrog's
+alpha source (an inference; how it was obtained is unknown). Do not disassemble it to learn how the game works, use it
+as evidence for 1.03, or copy its internal names, constants or script API into the catalogs, the specs or
+`open-populous`. Its player-visible features, as its authors' site describes them, may be referred to. Details:
+`docs/thebeginning.uk.md`.
 
 **Level content is the original's expression too.** The AI scripts (`cpscrNNN.dat`), the levels (`levl2NNN.dat`:
 markers, triggers, placements) and the language texts are Bullfrog's creative content, read by `open-populous`
