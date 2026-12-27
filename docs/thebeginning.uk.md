@@ -169,20 +169,22 @@ Read from the exe's own help texts. Short forms in brackets.
 
 ## 1.5: release history [site]
 
-| Build | Main points |
-|---|---|
-| [3541](https://thebeginning.uk/populous-enhanced-edition-v1-5-3541/) | new path finding, spell keys, `/surrender`, new wood search |
-| [3545](https://thebeginning.uk/populous-enhanced-edition-v1-5-3545/) | sharing of discoveries limited to vaults |
-| [3553](https://thebeginning.uk/populous-enhanced-edition-v1-5-3553/) | eight-player Armageddon |
-| [3564](https://thebeginning.uk/populous-enhanced-edition-v1-5-3564/) | faster fog; towers reveal spies and ring the bell |
-| [3604](https://thebeginning.uk/populous-enhanced-edition-v1-5-3604/) | large speed-up, legacy mouse; shared discoveries removed (they caused desyncs), older script systems removed |
-| [3776](https://thebeginning.uk/populous-enhanced-edition-v1-5-3776/) | population limit, building and shaman keys, wild respawn and swarm options, Blast put back to 1.03 behaviour |
-| [3812](https://thebeginning.uk/populous-enhanced-edition-v1-5-3812/) | team colours on the minimap, old path finding removed, Land Bridge reworked |
-| [3930](https://thebeginning.uk/populous-enhanced-edition-v1-5-3930/) | FPS display, deselect keys, spell size constants, hill and coast penalties |
-| [3950](https://thebeginning.uk/populous-enhanced-edition-v1-5-3950/) | more Lua, mods up to 69 levels, deleting allies' plans |
-| [4010](https://thebeginning.uk/populous-enhanced-edition-v1-5-4010/) | difficulty levels, permanently damaged land fixed, flybys above 30 FPS |
-| [4120](https://thebeginning.uk/populous-enhanced-edition-v1-5-4120/) (April 2022) | AI fixes, Lightning uncovers fog only for its owner and allies, shore and Land Bridge fixes |
-| 4479 (October 2025) | no notes found |
+One blog post per build, all 11 in the [Populous category](https://thebeginning.uk/category/news/populous/).
+
+| Build | Post | Main points |
+|---|---|---|
+| [3541](https://thebeginning.uk/populous-enhanced-edition-v1-5-3541/) | 2021-01-01 | new path finding, spell keys, `/surrender`, new wood search |
+| [3545](https://thebeginning.uk/populous-enhanced-edition-v1-5-3545/) | 2021-01-02 | sharing of discoveries limited to vaults |
+| [3553](https://thebeginning.uk/populous-enhanced-edition-v1-5-3553/) | 2021-01-05 | eight-player Armageddon |
+| [3564](https://thebeginning.uk/populous-enhanced-edition-v1-5-3564/) | 2021-02-05 | faster fog; towers reveal spies and ring the bell |
+| [3604](https://thebeginning.uk/populous-enhanced-edition-v1-5-3604/) | 2021-03-01 | large speed-up, legacy mouse; shared discoveries removed (they caused desyncs), older script systems removed |
+| [3776](https://thebeginning.uk/populous-enhanced-edition-v1-5-3776/) | 2021-05-18 | population limit, building and shaman keys, wild respawn and swarm options, Blast put back to 1.03 behaviour |
+| [3812](https://thebeginning.uk/populous-enhanced-edition-v1-5-3812/) | 2021-06-06 | team colours on the minimap, old path finding removed, Land Bridge reworked |
+| [3930](https://thebeginning.uk/populous-enhanced-edition-v1-5-3930/) | 2021-09-17 | FPS display, deselect keys, spell size constants, hill and coast penalties |
+| [3950](https://thebeginning.uk/populous-enhanced-edition-v1-5-3950/) | 2021-10-05 | more Lua, mods up to 69 levels, deleting allies' plans |
+| [4010](https://thebeginning.uk/populous-enhanced-edition-v1-5-4010/) | 2021-12-03 | difficulty levels, permanently damaged land fixed, flybys above 30 FPS |
+| [4120](https://thebeginning.uk/populous-enhanced-edition-v1-5-4120/) | 2022-04-03 | AI fixes, Lightning uncovers fog only for its owner and allies, shore and Land Bridge fixes |
+| 4479 | 2025-10-21 (exe) | no notes on the blog |
 
 ## Multiverse Launcher 3.7.1
 
@@ -218,6 +220,25 @@ From the [feature page](https://thebeginning.uk/multiverse/) and the
 - New unit art, archers and ghouls, for campaign makers.
 - A separate [World Editor](https://thebeginning.uk/multiverse-world-editor/) handles 1.01, 1.5 and Multiverse levels.
 
+### Release history [site]
+
+Posts of the [Multiverse category](https://thebeginning.uk/category/news/multiverse/); the changelog page repeats
+their patch notes in one place.
+
+| Version | Post | Main points |
+|---|---|---|
+| [3.00](https://thebeginning.uk/multiverse-changelog/) | 2021-02-09 | first of the current launcher: campaigns, 60 FPS, 20,000 objects, two-level fog, tribe skins, Lua, new sound engine, replays, in-game map editor, larger Armageddon |
+| [3.1.5](https://thebeginning.uk/multiverse-launcher-v3-1-5/) | 2021-05-14 | building keys, mods by other people, spies that burn followers (mod), training-hut and AI spell crashes |
+| [3.2.3](https://thebeginning.uk/multiverse-launcher-v3-2-3/) | 2021-06-29 | mod system rebuilt, limit of a preacher's listeners adjustable, prison and Armageddon fixes for shamans |
+| [3.3.8](https://thebeginning.uk/multiverse-launcher-v3-3-8/) | 2021-11-25 | speedrun mode, tutorial restored, 8 tribe colours in one level, AI spy fixes, second way to inject the DLL |
+| [3.4.1](https://thebeginning.uk/multiverse-launcher-v3-4-1/) | 2022-06-03 | own level format, AI expands more, autosave optional, saves separate per campaign, many crash fixes |
+| [3.5.4](https://thebeginning.uk/multiverse-launcher-v3-5-4/) | 2023-02-11 | flybys at 60 FPS, archers and ghouls for every campaign, per-tribe AI spell, hut and training rates, Firewarrior fixes |
+| [3.6.0](https://thebeginning.uk/multiverse-launcher-v3-6-0/) | 2023-07-18 | achievements, "Eagle Call" spy command, permanent fog, Ascension campaign |
+| [3.7.1](https://thebeginning.uk/multiverse-launcher-v3-7-1/) | 2026-01-21 | 1920×1080 menus, adjustable Firewarrior shots, population limit per tribe, shamans that do not return (both by Lua) |
+
+Archers, as described with 3.6.0: faster than other units, high damage to one target, pierce Magical Shield, a
+burning long-range shot that sets buildings alight, and a chance to miss.
+
 ### Bugs of the original it names [site]
 
 Leads for this repo, **not confirmed** in the 1.03 exe:
@@ -227,11 +248,17 @@ Leads for this repo, **not confirmed** in the 1.03 exe:
 - The AI fills all its action slots with building orders when no space is left, and then does nothing else.
 - Firewarriors run endlessly along shorelines, and miss targets they should hit.
 - The shaman goes on reincarnating after god mode is switched on.
+- Followers ordered to patrol in a circle run on the spot and do not guard.
+- Units stay inside a hut damaged by Tornado.
+- A spell cast at the moment the shaman dies uses up its charge.
+- Problems with spells linked to a trigger, with camera tracking after a level restart, and with modifier keys
+  sticking after Alt+Tab.
+- AI attack option 3 (`INT_ATTR_GROUP_OPTION`) can leave the attackers waiting for ever.
 - A buffer overflow during the victory dance; the wrong sound for an order given to several units.
 
 ## Open
 
-- What changed in 1.5 after build 4120, and which builds have `/statsport` and `/spectator`.
+- What changed in 1.5 after build 4120 (the blog has no later post), and which builds have `/statsport` and `/spectator`.
 - The meaning of the options listed by name only.
 - 1.5's wire format, and how its resynchronisation works.
 - Whether 1.5's `constant.dat` differs from the original's (needs an original install's file).
