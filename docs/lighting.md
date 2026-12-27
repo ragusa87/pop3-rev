@@ -38,6 +38,7 @@ Traced on `3a5065c7…` (D3D build), measured in the Docker rig (`mp1`, a level 
   `x0 = 18183 * 40 / (35.10 - row)`, `u = x0 * (40 - col) / 40`, `v = 2751 - 1.7857 * x0`; 65 536 = one repeat.
 - Drift: frame time `0x5CA85C` = ms * 64 (0x49CA8F), times (17, 9) >> 9 = (2.125, 1.125) units per ms. Live: 992 units in 5
   turns, 1002 computed. It goes on while the game is paused (turn frozen at 1599, scroll moving).
+  The ms are wall-clock time between frames, so game speed does not change it either (from the code).
 - `sky_rows` = render block `+0x2E` (0x88F032), from `VCONFIG0.DAT` (row = resolution, sub = preset 0 default, 1, 2 zoomed
   out, 3 zoomed in, 4 planet), eased with the preset. Row 0 (640x480): 195, 222, 0, 343, 222; live 195.
 - Textures: PNG, 8 bits a channel. X1, X2 512x512 RGBA (one X1 is RGB); Xb RGB, 128x128 (three are 512x512).
