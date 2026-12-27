@@ -56,6 +56,7 @@ Started without a lobby, the same session is made by hand on the Multiplayer pag
   game's memory (win/lose bits), then posts the result to its web server.
 - [popmm-patches.md](popmm-patches.md): every change that matchmaker makes to the game in memory at launch (cheats off,
   chat during a pause, frame rate, resolution, anti-cheat).
+- [../thebeginning.uk.md](../thebeginning.uk.md): the community versions (1.5, Multiverse), kept apart from the original.
 
 Addresses: plain ones are in `D3DPOPTB.EXE` (catalogued in `docs/functions.tsv`); DLL addresses say which DLL (both
 based at 0x10000000) and are catalogued in `docs/network_dll_functions.csv` (columns `dll`, `address`, `name`,

@@ -134,6 +134,8 @@ Agents working from this repo analyse the original game and document it. They ne
   `/h`, `/j`, `/n`, `/d`, `/externip`...), `lobby.md` (the in-game lobby page 8), `matchmaker-irc.md` (the external
   IRC matchmaker, reported behaviour vs what the game requires), `live-capture.md` (the two-player Docker rig,
   `just mp-play`, and what a real session showed on the wire).
+- `docs/thebeginning.uk.md`: the community versions (1.5 Enhanced Edition, Multiverse Launcher), what is new and how
+  they work. **Not the original game**: keep every 1.5/Multiverse finding in that file, never in the catalogs or specs.
 - `docs/network_dll_functions.csv`: address catalog of `WEANETR.DLL` and `MSAPI.DLL` (both based at 0x10000000;
   the `dll` column says which), same `status` vocabulary as `functions.tsv`; never mix these addresses into it.
 - `docs/weanetr-dll.md`: import catalog for `weanetr.dll`, the exe's external multiplayer-networking library

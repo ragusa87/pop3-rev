@@ -12,7 +12,7 @@ runs (`ReadProcessMemory`), looking at the two bits the game itself sets when th
 player's matchmaker then posts its own player's result to the web server (`end_game.php`). The original result path
 (`/d`, `SendMSResults`, TCP, [tcp-matchmaker.md](tcp-matchmaker.md)) is not used: no `/d` switch is ever passed.
 
-The newer community builds of the game (1.5) do tell it, over local UDP: "The stats feed" below.
+The matchmaker also accepts a report over local UDP from 1.5 builds that support it: "The stats feed" below.
 
 ## Launch (MM `LaunchGame` 0xA51DDC, `LaunchGameProcess` 0xA1AB18)
 
@@ -91,9 +91,12 @@ missing or contradictory reports, or a status 4, cannot be known from here.
 Trust rests on the client, hence its checks: it compares the game's code in memory with a reference during play,
 looks for a changed player number, and closes the game (status 8) on a mismatch.
 
-## The stats feed (game builds 1.5 and later)
+## The stats feed (some 1.5 builds)
 
-Those builds are started with `/statsport <port>`; the matchmaker listens there on UDP and gets JSON objects
+Read in the matchmaker only: the public 1.5 build 4479 has neither the switch nor the messages
+([../thebeginning.uk.md](../thebeginning.uk.md)).
+
+1.5 is started with `/statsport <port>`; the matchmaker listens there on UDP and gets JSON objects
 instead of reading memory. `type` is `status`, `match_start`, `telemetry` (population, followers, buildings, spells
 per player) or `match_end`. `match_end` carries `result` = `won` / `lost`, `game_turn`, `my_allies`,
 `final_population` and the same statistics; it sets the same flags and goes through the same verdict code.
