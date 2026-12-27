@@ -52,6 +52,8 @@ Started without a lobby, the same session is made by hand on the Multiplayer pag
   step, bundle layout, checkpoint timeline, message list. A summary: the `.md` files are the reference.
 - [matchmaker-irc.md](matchmaker-irc.md): the external IRC matchmaker (community tool), what it does as reported,
   and what the game requires of it (host election, port 7575, NAT).
+- [matchmaker-results.md](matchmaker-results.md): how that matchmaker knows who won, to rank players: it reads the
+  game's memory (win/lose bits), then posts the result to its web server.
 
 Addresses: plain ones are in `D3DPOPTB.EXE` (catalogued in `docs/functions.tsv`); DLL addresses say which DLL (both
 based at 0x10000000) and are catalogued in `docs/network_dll_functions.csv` (columns `dll`, `address`, `name`,
