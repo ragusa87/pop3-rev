@@ -2113,3 +2113,20 @@ counted its guards.
   left its cell. Red's housing switch was on (task mask 0x12066b) and its large hut had free places (0 to 4 people up
   to turn 737, 5 at turn 738).
 - Starting a new game deleted `SAVGAM00.L23` and rewrote `SAVGAM00.HDR`: back `SAVE/` up first, restore after.
+
+## Magical Shield, live (2026-12-29)
+Level 25, save list row 7 (`load_save` clicks from the main menu), `cheat_hut3.py ai off`, then `scripts/shield_check.py trial`:
+one process that picks the cell with the most idle people, brings it under the pointer, shields every other person, casts
+with a real click and logs each turn. The player has no shaman there and needs none (tribe `+0x93F` bit 0x8): any spell,
+anywhere the camera looks. Logs: `mesurements/shield_*.txt`.
+- **Real shield cast** (spell 19): six people get `+0x14` bit 0x8000 and `+0xA5` = 180, one off every 8 turns. The trials
+  below write the same two fields.
+- **Hypnotism** on six red braves in one cell, 4 shielded: all six gone 5 turns after the effect, six new blue braves with the
+  same life, flag `+0x10` 0x4000, no shield.
+- **Whirlwind** on six of the player's warriors, 3 shielded: the other 3 in state 24 on the first turn, the shielded never.
+  Same on six enemy braves shielded as the effect appeared (`--after`).
+- **Whirlwind at a cell with shielded enemies**: the shot (tribe 0) arrives, a shot of tribe 2 leaves, 3 turns later the
+  whirlwind appears 8.06 cells away, owned by tribe 0.
+- **Traps**: a click over a building casts on the building's centre, so check the cast point `0x87CAE2`, not only the cell
+  `0x87CABE`; separate `docker exec` calls are too slow, people walk off. Loading a save rewrites slot 0
+  (`SAVGAM00.HDR` and a copy of the loaded level): back `SAVE/` up first.
