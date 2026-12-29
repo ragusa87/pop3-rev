@@ -1,8 +1,9 @@
 # The external matchmaker (IRC lobby)
 
 The community "Populous Matchmaker" that still gets games going with the original servers offline. It is a
-separate program, **not part of the game install analysed here**: nothing in this file comes from its code.
-Two sources, kept apart:
+separate program. How it launches the game and learns the result was later read in its code:
+[matchmaker-results.md](matchmaker-results.md). Nothing else in this file comes from its code. Two sources, kept
+apart:
 
 - **Reported** by the user (2026-12-18): what the matchmaker does.
 - **Required** by the game: what the traced command line and transport force any matchmaker to do
@@ -44,6 +45,7 @@ offline and is only needed for results.
 
 ## Open
 
-- How the matchmaker tests the port (an outside echo service? a peer probe?), whether it passes `/externip` and
-  `/boundip`, whether it ships the patched `WEANETR.DLL`.
+- How the matchmaker tests the port (an outside echo service? a peer probe?), whether it ships the patched
+  `WEANETR.DLL`. (Answered: it passes both `/externip` and `/boundip`, always as `127.0.0.1`, and a joiner's `/j tcp`
+  is `127.0.0.1` too, [matchmaker-results.md](matchmaker-results.md) "Launch".)
 - Behaviour when the host leaves mid-game (the transport has host migration, packet types 14/15).
