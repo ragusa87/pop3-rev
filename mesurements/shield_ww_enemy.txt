@@ -1,0 +1,266 @@
+target (54, 81) aimed True in cell [817, 1174, 1218, 1250, 1290, 1768] to shield [817, 1218, 1290] turn 24093
+24095
+  #817 t2 tribe2 st19/5 life938 [S] (54.50,81.77) h29
+  #831 t2 tribe2 st21/0 life894 [] (53.50,79.37) h128
+  #1119 t2 tribe2 st21/0 life782 [] (53.50,79.37) h128
+  #1174 t2 tribe2 st19/5 life804 [] (54.26,81.63) h47
+  #1218 t2 tribe2 st19/7 life809 [S] (54.50,81.23) h99
+  #1234 t2 tribe2 st19/5 life853 [] (53.50,81.34) h84
+  #1250 t2 tribe2 st19/5 life972 [] (54.74,81.36) h81
+  #1255 t2 tribe2 st19/5 life959 [] (53.50,81.66) h44
+  #1290 t2 tribe2 st19/5 life776 [S] (54.26,81.36) h82
+  #1360 t2 tribe2 st21/0 life876 [] (53.50,79.38) h128
+  #1768 t3 tribe2 st19/5 life1565 [] (54.74,81.64) h46
+  #1782 t2 tribe2 st21/0 life838 [] (53.50,79.37) h128
+24097
+    shot #1308 t2 tribe0 (60.5,71.5)
+    spell #1207 t4 tribe0 (54.7,81.4)
+24098
+    shot #1308 t2 tribe0 (59.6,73.1)
+24099
+    shot #1308 t2 tribe0 (58.6,74.7)
+24100
+    shot #1308 t2 tribe0 (57.6,76.4)
+24101
+    shot #1308 t2 tribe0 (56.6,78.1)
+24102
+    shot #1308 t2 tribe0 (55.5,80.0)
+24103
+    shot #1140 t1 tribe2 (54.7,81.4)
+  gone   shot #1308 t2 tribe0 (55.5,80.0)
+24104
+    shot #1140 t1 tribe2 (56.6,79.4)
+24105
+    shot #1140 t1 tribe2 (58.5,77.5)
+24106
+    whirlwind #1003 tribe0 (60.4,75.7)
+  gone   shot #1140 t1 tribe2 (58.5,77.5)
+  gone   spell #1207 t4 tribe0 (54.7,81.4)
+24107
+    whirlwind #1003 tribe0 (60.3,75.5)
+24108
+    whirlwind #1003 tribe0 (60.2,75.3)
+24109
+  #1218 t2 tribe2 st19/5 life809 [S] (54.50,81.23) h99
+    whirlwind #1003 tribe0 (60.1,75.0)
+24110
+    whirlwind #1003 tribe0 (60.0,74.8)
+24111
+    whirlwind #1003 tribe0 (59.9,74.6)
+24112
+  #1250 t2 tribe2 st19/6 life972 [] (54.74,81.36) h81
+    whirlwind #1003 tribe0 (60.0,74.8)
+24113
+  #1250 t2 tribe2 st19/7 life972 [] (54.74,81.36) h81
+    whirlwind #1003 tribe0 (60.2,74.9)
+24114
+    whirlwind #1003 tribe0 (60.2,75.1)
+24115
+    whirlwind #1003 tribe0 (60.1,75.3)
+24116
+  #1218 t2 tribe2 st19/6 life809 [S] (54.50,81.23) h99
+    whirlwind #1003 tribe0 (60.0,75.6)
+24117
+  #1218 t2 tribe2 st19/7 life809 [S] (54.50,81.23) h99
+    whirlwind #1003 tribe0 (59.9,75.8)
+24118
+    whirlwind #1003 tribe0 (59.8,76.0)
+24119
+    whirlwind #1003 tribe0 (59.8,76.2)
+24120
+    whirlwind #1003 tribe0 (60.0,76.1)
+24121
+    whirlwind #1003 tribe0 (60.2,76.1)
+24122
+  #1255 t2 tribe2 st19/6 life959 [] (53.50,81.66) h44
+    whirlwind #1003 tribe0 (60.4,76.0)
+24123
+  #1174 t2 tribe2 st19/6 life804 [] (54.26,81.63) h47
+  #1250 t2 tribe2 st19/5 life972 [] (54.74,81.36) h81
+  #1255 t2 tribe2 st19/7 life959 [] (53.50,81.66) h44
+    whirlwind #1003 tribe0 (60.6,75.9)
+24124
+  #1174 t2 tribe2 st19/7 life804 [] (54.26,81.63) h47
+    whirlwind #1003 tribe0 (60.8,75.8)
+24125
+    whirlwind #1003 tribe0 (61.1,75.7)
+24126
+    whirlwind #1003 tribe0 (61.3,75.7)
+24127
+    whirlwind #1003 tribe0 (61.1,75.5)
+24128
+    whirlwind #1003 tribe0 (60.9,75.6)
+24129
+    whirlwind #1003 tribe0 (60.7,75.7)
+24130
+    whirlwind #1003 tribe0 (60.4,75.7)
+24131
+  #1290 t2 tribe2 st19/6 life776 [S] (54.26,81.36) h82
+    whirlwind #1003 tribe0 (60.2,75.8)
+24132
+  #1290 t2 tribe2 st19/7 life776 [S] (54.26,81.36) h82
+    whirlwind #1003 tribe0 (60.0,75.8)
+24133
+    whirlwind #1003 tribe0 (59.7,75.9)
+24134
+    whirlwind #1003 tribe0 (59.5,75.9)
+24135
+    whirlwind #1003 tribe0 (59.3,76.0)
+24136
+    whirlwind #1003 tribe0 (59.5,76.0)
+24137
+    whirlwind #1003 tribe0 (59.8,76.0)
+24138
+    whirlwind #1003 tribe0 (60.0,75.9)
+24139
+  #1218 t2 tribe2 st19/5 life809 [S] (54.50,81.23) h99
+    whirlwind #1003 tribe0 (60.2,75.9)
+24140
+    whirlwind #1003 tribe0 (60.4,75.9)
+24141
+  #1255 t2 tribe2 st19/5 life959 [] (53.50,81.66) h44
+    whirlwind #1003 tribe0 (60.7,75.9)
+24142
+    whirlwind #1003 tribe0 (60.9,75.9)
+24143
+  #1174 t2 tribe2 st19/5 life804 [] (54.26,81.63) h47
+    whirlwind #1003 tribe0 (60.7,75.7)
+24144
+    whirlwind #1003 tribe0 (60.6,75.6)
+24145
+  #1290 t2 tribe2 st19/5 life776 [S] (54.26,81.36) h82
+    whirlwind #1003 tribe0 (60.3,75.6)
+24146
+    whirlwind #1003 tribe0 (60.4,75.9)
+24147
+    whirlwind #1003 tribe0 (60.5,76.1)
+24148
+    whirlwind #1003 tribe0 (60.6,76.3)
+24149
+    whirlwind #1003 tribe0 (60.6,76.5)
+24150
+    whirlwind #1003 tribe0 (60.7,76.7)
+24151
+    whirlwind #1003 tribe0 (60.8,77.0)
+24152
+    whirlwind #1003 tribe0 (60.8,77.2)
+24153
+    whirlwind #1003 tribe0 (60.7,77.0)
+24154
+  #1255 t2 tribe2 st19/6 life959 [] (53.50,81.66) h44
+    whirlwind #1003 tribe0 (60.6,76.8)
+24155
+  #1174 t2 tribe2 st19/10 life804 [] (54.26,81.63) h47
+  #1255 t2 tribe2 st19/7 life959 [] (53.50,81.66) h44
+    whirlwind #1003 tribe0 (60.5,76.6)
+24156
+    whirlwind #1003 tribe0 (60.4,76.3)
+24157
+    whirlwind #1003 tribe0 (60.5,76.1)
+24158
+  #1234 t2 tribe2 st19/6 life853 [] (53.50,81.34) h84
+    whirlwind #1003 tribe0 (60.6,75.9)
+24159
+  #1234 t2 tribe2 st19/7 life853 [] (53.50,81.34) h84
+    whirlwind #1003 tribe0 (60.7,75.7)
+24160
+    whirlwind #1003 tribe0 (60.8,75.5)
+24161
+    whirlwind #1003 tribe0 (60.9,75.3)
+24162
+  #1255 t2 tribe2 st19/5 life959 [] (53.50,81.66) h44
+    whirlwind #1003 tribe0 (60.7,75.4)
+24163
+  #1290 t2 tribe2 st19/6 life776 [S] (54.26,81.36) h82
+    whirlwind #1003 tribe0 (60.5,75.5)
+24164
+  #1234 t2 tribe2 st19/5 life853 [] (53.50,81.34) h84
+  #1290 t2 tribe2 st19/7 life776 [S] (54.26,81.36) h82
+    whirlwind #1003 tribe0 (60.5,75.7)
+24165
+    whirlwind #1003 tribe0 (60.2,75.6)
+24166
+    whirlwind #1003 tribe0 (60.0,75.5)
+24167
+    whirlwind #1003 tribe0 (59.8,75.4)
+24168
+  #1174 t2 tribe2 st19/5 life804 [] (54.26,81.63) h47
+    whirlwind #1003 tribe0 (59.6,75.3)
+24169
+    whirlwind #1003 tribe0 (59.4,75.2)
+24170
+    whirlwind #1003 tribe0 (59.2,75.1)
+24171
+    whirlwind #1003 tribe0 (59.4,75.2)
+24172
+    whirlwind #1003 tribe0 (59.6,75.1)
+24173
+    whirlwind #1003 tribe0 (59.9,75.1)
+24174
+    whirlwind #1003 tribe0 (60.1,75.1)
+24175
+    whirlwind #1003 tribe0 (60.3,75.0)
+24176
+  #1250 t2 tribe2 st19/6 life972 [] (54.74,81.36) h81
+    whirlwind #1003 tribe0 (60.4,75.2)
+24177
+  #1250 t2 tribe2 st19/7 life972 [] (54.74,81.36) h81
+    whirlwind #1003 tribe0 (60.4,75.5)
+24178
+    whirlwind #1003 tribe0 (60.5,75.7)
+24179
+    whirlwind #1003 tribe0 (60.5,75.9)
+24180
+  #1218 t2 tribe2 st19/10 life809 [S] (54.50,81.23) h99
+    whirlwind #1003 tribe0 (60.6,76.2)
+24181
+    whirlwind #1003 tribe0 (60.4,76.0)
+24182
+    whirlwind #1003 tribe0 (60.3,75.8)
+24183
+  #1250 t2 tribe2 st19/5 life972 [] (54.74,81.36) h81
+    whirlwind #1003 tribe0 (60.4,75.6)
+24184
+    whirlwind #1003 tribe0 (60.6,75.5)
+24185
+    whirlwind #1003 tribe0 (60.7,75.3)
+24186
+    whirlwind #1003 tribe0 (60.9,75.1)
+24187
+    whirlwind #1003 tribe0 (61.0,74.9)
+24188
+    whirlwind #1003 tribe0 (61.2,74.7)
+24189
+    whirlwind #1003 tribe0 (61.3,74.6)
+24190
+  #1234 t2 tribe2 st19/6 life853 [] (53.50,81.34) h84
+  #1290 t2 tribe2 st19/5 life776 [S] (54.26,81.36) h82
+    whirlwind #1003 tribe0 (61.2,74.8)
+24191
+  #1234 t2 tribe2 st19/7 life853 [] (53.50,81.34) h84
+    whirlwind #1003 tribe0 (61.1,75.0)
+24192
+    whirlwind #1003 tribe0 (61.0,75.2)
+24193
+  #1218 t2 tribe2 st19/5 life809 [S] (54.50,81.23) h99
+    whirlwind #1003 tribe0 (60.9,75.4)
+24194
+    whirlwind #1003 tribe0 (60.7,75.5)
+24195
+    whirlwind #1003 tribe0 (60.4,75.6)
+24196
+    whirlwind #1003 tribe0 (60.2,75.6)
+24197
+    whirlwind #1003 tribe0 (60.0,75.7)
+24198
+    whirlwind #1003 tribe0 (59.8,75.8)
+24199
+    whirlwind #1003 tribe0 (59.6,75.9)
+24200
+    whirlwind #1003 tribe0 (59.8,75.9)
+24201
+    whirlwind #1003 tribe0 (60.0,75.9)
+24202
+    whirlwind #1003 tribe0 (60.3,75.9)
+24203
+    whirlwind #1003 tribe0 (60.5,76.0)
