@@ -1,0 +1,7 @@
+[package]
+name="lvstats"
+version="0.1.0"
+edition="2024"
+[workspace]
+[dependencies]
+pop3-ai-script={path="../../../open-populous/crates/pop3-ai-script"}
