@@ -70,7 +70,7 @@ open-populous 2026-12-23: rev/ui.md "Alerts, group numbers and tower coverage".
 | `SET_MSG_RETURN_ON_OK` | 0x400 | |
 | `SET_MSG_DELETE_ON_RMB_ZOOM` | 0x800 | |
 | `SET_MSG_OPEN_DLG_ON_RMB_ZOOM` | 0x1000 | |
-| `SET_MSG_CREATE_RETURN_MSG_ON_RMB_ZOOM` | 0x100 | right-click zoom also creates a Return Zoom icon |
+| `SET_MSG_CREATE_RETURN_MSG_ON_RMB_ZOOM` | 0x100 | after a right-click zoom the same icon becomes a return one (0x200000): the next right click restores the view of when it was created, then deletes it |
 | `SET_MSG_OPEN_DLG_ON_RMB_DELETE` | 0x4000 | |
 | `SET_MSG_ZOOM_ON_LMB_OPEN_DLG` | 0x2000 | |
 | `SET_MSG_AUTO_OPEN_DLG` | 0x20000 | the dialog opens by itself once the icon has arrived (68 uses: most story messages) |
