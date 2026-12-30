@@ -1764,3 +1764,81 @@ every exact address/offset, and what a live memory read would still need (just `
 function's own cached return value) to pin the exact "~50px" figure precisely rather than just its mechanism. See
 `docs/functions.tsv`'s `0x416f50`/`0x417270`/`0x417510`/`0x41ebf0`/`0x44bb80`/`0x46de00` rows for the full
 code-level trace.
+
+## 18. `INT_MY_MANA` (internal variable 1048): the computer's bank, as last turn left it (2026-12-30)
+
+**Target**: a `rev/ai.md` section of this name, the `ai-scripts.md` "Internal variables" notes, and two
+`docs/todo/ai.md` / `mana.md` code items (below). Read against `open-populous3` at `ef15ce4`.
+
+### INT_MY_MANA and the spell costs in a script [exe, measured]
+```text
+INT_MY_MANA (1048)        = bank of the tribe running the script       # signed 32-bit, 0..MAX_MANA, unscaled
+INT_<colour>_MANA (11-14) = bank of tribe 0 / 1 / 2 / 3                # same field, by colour
+INT_M_SPELL_x_COST (1049..1064) = SPELL_x cost of spell id - 1048      # 1 Burn .. 16 Volcano, unscaled
+INT_M_SPELL_WRATH_OF_GOD_COST (1065) = the cost of Armageddon (spell 18)
+```
+- **It is only the bank.** Not counted: the turn's undistributed `incoming`, the delayed `reservoir`, mana stored in
+  training buildings, mana poured into spells, and charges. It is not a percentage of `MAX_MANA`, and
+  `COMPUTER_MANA_ADJUST` is already in it (applied to the income, not to the reading).
+- **Read-only, no side effect.** `SET`, `INCREMENT`, `DECREMENT`, `MULTIPLY` and `DIVIDE` write an internal variable
+  only for ids 1000..1047; with 1048 as destination the statement does nothing. As a source it is copied whole to a
+  user variable; to an attribute only its low byte is kept.
+- Comparisons are signed 32-bit. `INT_MY_MANA >= INT_M_SPELL_x_COST` is thus the engine's own "can pay" test
+  (`cost <= bank`), without its charge, learned and bucket checks.
+- **Human tribes read 0**: they never bank, so `INT_BLUE_MANA` is 0 when blue is the player. The scripts themselves
+  only run for computer tribes (controller type 1).
+
+When it changes, in turn order:
+```text
+script of the tribe (reads the bank)  ->  its native AI  ->  the turn: units, income  ->  distribution (writes the bank)
+
+distribution, controller type 1:
+    training buildings take their share of a positive incoming, or give back part of a debt
+    bank = clamp(bank + incoming, 0, MAX_MANA);  incoming = 0
+```
+- A script always sees the bank **as the previous turn closed it**. `GIVE_MANA_TO_PLAYER`, income, a cast's cost and
+  the shaman-death loss all go through `incoming`, so none shows before the script's next turn. Two reads in one
+  pass of a script give the same number.
+- **Turn 0 reads 0**: `START_MANA` waits in `incoming` and is banked by the first distribution. Setup code that
+  tests the mana sees 0; from the next turn it sees about 30 000.
+- With no debt it grows once per income turn (every 4 turns), or by up to 100 a turn for each training building
+  handing its store back.
+- A cast paid by a charge leaves it alone. A cast paid from the bank lowers it by the cost, less what the buildings
+  now training give back first (up to half of the cost in all, each capped at its store).
+- Full at once (`MAX_MANA`, no distribution needed): effect 92 "fill spell one-shots" and the "all spells" cheat.
+
+| Seen | Player's bank | Red's bank |
+|---|---|---|
+| level 1, turn 0 (`mesurements/ai_level1.log`) | 0 | 0 |
+| level 1, turn 64 | 0 | 30 391 |
+| level 1, turn 128 | 0 | 30 787 |
+| a saved game, turn 7176 | 0 | 135 436 |
+
+The bank values are measured; the script's reading of them is from the disassembly, not watched live.
+
+### What differs in ours
+- `ScriptEnv::int_var` does not know 1048, 11-14 or 1049-1065: they fall to its "own token id" default. So
+  `INT_MY_MANA` is the constant **1048**, and Lightning's cost is 1051: every "enough mana for x" test is false for
+  ever, and every "less than" test true.
+- **Fix 1048 and the costs together.** With 1048 alone, a bank of 30 000 against a "cost" of 1051 passes nearly
+  every test, the opposite error.
+- `ManaPool::distribute`, computer branch: the whole `debt` comes out of `bank`. The original first takes up to half
+  of it back from the buildings that are training, as ours already does for a human (`production::take_back`).
+- Already right: `load_original` queues `START_MANA` as `incoming`, so the bank is 0 in the turn-0 setup pass, and
+  `tend_ai_scripts` runs before the mana tick, so a script reads last turn's bank.
+
+Code items to add:
+- [ ] `int_var`: 1048 -> the tribe's `mana.bank`; 11-14 -> the bank of blue, red, yellow, green; 1049..1064 -> the
+  cost of spell id 1..16 from the loaded balance; 1065 -> Armageddon's (rev/ai.md "INT_MY_MANA and the spell costs in
+  a script").
+- [ ] A computer's debt: up to half from its training buildings, the rest from the bank (rev/economy.md "Mana
+  distribution and cast cost").
+
+Acceptance:
+- A computer tribe with 30 000 banked: `INT_MY_MANA > INT_M_SPELL_BLAST_COST` holds, and stops holding on the turn
+  after its bank falls to the cost or below.
+- `GIVE_MANA_TO_PLAYER` to the script's own tribe: the same pass still reads the old value, the next turn the new one.
+- `SET INT_MY_MANA n` changes nothing.
+
+Correction for `ai-scripts.md`: its `int_var` note calls the token-id default "safe"; that holds for identifiers
+(`INT_WARRIOR`...), not for these numeric ones.
