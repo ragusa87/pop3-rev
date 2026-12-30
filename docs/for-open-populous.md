@@ -1842,3 +1842,44 @@ Acceptance:
 
 Correction for `ai-scripts.md`: its `int_var` note calls the token-id default "safe"; that holds for identifiers
 (`INT_WARRIOR`...), not for these numeric ones.
+
+## 19. Which building a computer's spy burns, and how often (2026-12-30)
+
+**Target**: rev/orders.md "Spy disguise and infiltration" (the two AI arson paths), rev/ai.md "Worker selection and
+building sites", units.md "Spies". Static trace, not watched live. Corrects two statements of the 2026-11-27 trace.
+
+### Sabotage raid (task 13, needs `STATE_SABOTAGE`)
+```text
+asked: in the tribe's goal sweep, every 64 turns (5.3 s), and only if no goal placed before it queued a task
+gate:  running raid tasks < MAX_SPY_ATTACKS, and the tribe has a spy
+tribe:    random; own and allied ones are never kept, but the walk to the rolled place keeps the last enemy passed
+building: roll = random mod (that tribe's building count); walk its list, keep the last non-wall one passed
+who:      the first available spy, by availability tier then list order (0x4F7DC0 with count 0: no distance)
+orders:   disguise as the owner, go to its door (kind 9), arson (kind 15), walk home (kind 3)
+task over one run after the orders are given; no spy available -> dropped, asked again at a later sweep
+```
+- The choice ignores distance, type, damage and whether it burns already (then nothing more is lit). A fireproof
+  one (types 18, 19) is chosen too and does not burn.
+- Because of the "last one passed" walk, a wall's roll goes to the building before it in the list.
+- **Correction: `MAX_SPY_ATTACKS` does not cap the spies out burning.** The slot is freed once the orders are
+  given (5 runs of the task; one of at most 10 slots runs per turn), long before the fire. It is mostly an on/off
+  switch: any value >= 1 gives at most one new raid per sweep, as long as spies are available.
+- Correction: the one-person search's count-0 mode does have a caller, this one.
+
+### Spies of an attack party (task 20, script `ATTACK`)
+```text
+each run of the attack sweep: list = enemy buildings (any tribe not own or allied, walls included) on the target
+    cell, then ring by ring out to 7 cells, the first 10 found
+a spy's first order: the attack's own target building if it has one and it is not burning,
+                     else the first of the list not burning
+afterwards, each time it is at rest: the first of the list not burning; empty list -> it is sent home
+```
+- So no fixed period: one building after the other, about 66 turns (5.5 s) of aim, windup, fire and pause each, plus
+  the walk.
+- The attack's target goes first, then the nearest rings. All spies of the party take the same first
+  building not burning yet.
+
+### Ours
+- [ ] `ai_spy.rs` / `ai_task_spies`: sends every idle spy up to `MAX_SPY_ATTACKS` at once and counts spies out; the
+  original sends one per sweep and does not count those already sent.
+- [ ] `ai_spy.rs`: an attack party's spies burn the target building, then the nearest not burning within 7 cells.
