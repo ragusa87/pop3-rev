@@ -2130,3 +2130,17 @@ anywhere the camera looks. Logs: `mesurements/shield_*.txt`.
 - **Traps**: a click over a building casts on the building's centre, so check the cast point `0x87CAE2`, not only the cell
   `0x87CABE`; separate `docker exec` calls are too slow, people walk off. Loading a save rewrites slot 0
   (`SAVGAM00.HDR` and a copy of the loaded level): back `SAVE/` up first.
+
+## How close two huts stand, live (2027-01-02)
+Level 1, new game (`start_level1.sh`, or click "Nouvelle partie" when its keys fire too early). `scripts/plan_gap.py` holds
+a plan by memory (input mode `0x89C6E7` = 7, panel slot `0x895DE0`), moves the camera under a still pointer and reads the
+game's own ghost check (ghost cell `0x895DD4`, tribe reason bits `+0x93D`). Logs: `mesurements/plan_gap_*`.
+- **Stamped cells** (cell record `+8`, `plan_gap.py cells`): a small hut, a large hut and a warrior hut each hold exactly
+  3 x 3 cells, no ring. In the level file, red's large hut and warrior hut stand 4 cells apart: one free column.
+- **Small hut plan round a small hut**: Too Close at 1, 2 and 3 cells on x and z (and diagonally), accepted at 4.
+- **Packed block**: plans at (2, 107) and (126, 103) beside the huts at (126, 107) and (2, 103), all four 4 cells apart.
+  Both were built; the free lanes x = 0 and z = 105 are one cell wide.
+- **Walking**: people use the lanes while the site is building and after. Five braves ordered across (order kind 3) went
+  down x = 0 and along z = 105, several in the same lane at once, without stepping on a hut's cells there.
+- **Traps**: the plan goes to the cell corner nearest the pointer (the ghost cell), not the cell under it. A stale X lock
+  stops the container at once: `docker compose up -d --force-recreate pop3`.
